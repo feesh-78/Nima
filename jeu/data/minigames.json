@@ -1,0 +1,35 @@
+{
+  "rewards": { "coins": [0, 12, 22, 35], "xp": [0, 1, 2, 3] },
+  "memory": {
+    "title": "Memory des potins", "place": "cafe", "emoji": "🧁",
+    "symbols": ["👗", "👠", "👜", "💄", "🕶️", "👒", "💍", "🧥", "👛", "🎀"],
+    "pairs": 8, "stars": { "three": 12, "two": 16, "one": 24 }
+  },
+  "shooting": {
+    "title": "Shooting photo", "place": "studio", "emoji": "📸",
+    "shots": 5, "stars": { "three": 13, "two": 9, "one": 5 }
+  },
+  "rush": {
+    "title": "Rush des soldes", "place": "boutique", "emoji": "🛍️",
+    "duration": 40,
+    "good": ["👗", "👠", "👜", "🧥", "🕶️", "👒", "💄", "👚"],
+    "bad": ["🧦", "🩴", "🧢"],
+    "stars": { "three": 20, "two": 13, "one": 7 }
+  },
+  "merge": {
+    "title": "Atelier de couture", "place": "atelier", "emoji": "✂️",
+    "cols": 5, "rows": 5, "maxEnergy": 24, "energyEverySec": 60,
+    "chain": [
+      { "emoji": "🧵", "name": "Bobine de fil" },
+      { "emoji": "🪡", "name": "Aiguille" },
+      { "emoji": "✂️", "name": "Ciseaux" },
+      { "emoji": "📏", "name": "Patron" },
+      { "emoji": "👚", "name": "Chemisier" },
+      { "emoji": "👗", "name": "Robe" },
+      { "emoji": "👑", "name": "Pièce de créateur" }
+    ],
+    "orderCoins": [0, 0, 6, 14, 30, 60, 120, 250],
+    "orderXp": [0, 0, 1, 1, 2, 2, 3, 3],
+    "clients": ["ines", "colette", "sacha", "victoire"]
+  }
+}

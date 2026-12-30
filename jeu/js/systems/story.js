@@ -1,0 +1,57 @@
+/* =======================================================================
+   Histoire : une suite d'objectifs décrits dans data/story.json.
+   Le jeu signale ce qui se passe (visite d'un lieu, mini-jeu réussi…)
+   et ce module dit si l'objectif en cours est atteint. Logique pure.
+
+   Types d'objectif :
+   - visit      { place }                : entrer dans un lieu
+   - minigame   { game, minStars }       : réussir un mini-jeu
+   - mission    { mission, minStars }    : réussir une mission de style
+   - own_style  { style }                : posséder une tenue de ce style
+   - deliver    {}                       : livrer une commande à l'atelier
+   - rank       { rank }                 : atteindre un grade
+   ======================================================================= */
+
+export function currentStep(save, story) {
+  return story.steps[save.story.step] || null;
+}
+
+/* event : { type, ... } ; ctx : { save, outfits, rankId } */
+export function goalMet(goal, event, ctx) {
+  switch (goal.type) {
+    case "visit":
+      return event?.type === "visit" && event.place === goal.place;
+    case "minigame":
+      return event?.type === "minigame" && event.game === goal.game && event.stars >= (goal.minStars || 1);
+    case "mission":
+      return event?.type === "mission" && event.mission === goal.mission && event.stars >= (goal.minStars || 1);
+    case "deliver":
+      return event?.type === "deliver";
+    case "own_style":
+      return ctx.outfits.some((o) => ctx.save.wardrobe.includes(o.id) && o.tags.includes(goal.style));
+    case "rank":
+      return ctx.rankId >= goal.rank;
+    default:
+      return false;
+  }
+}
+
+/* Renvoie l'étape terminée par cet événement (ou null). Ne modifie rien. */
+export function completedStep(save, story, event, ctx) {
+  const step = currentStep(save, story);
+  if (!step) return null;
+  return goalMet(step.goal, event, ctx) ? step : null;
+}
+
+export function advance(save) {
+  return { ...save, story: { ...save.story, step: save.story.step + 1 } };
+}
+
+export function markIntroSeen(save) {
+  return { ...save, story: { ...save.story, introSeen: true } };
+}
+
+/* Remplace {name} par le prénom de la joueuse. */
+export function fillName(text, name) {
+  return text.replaceAll("{name}", name);
+}

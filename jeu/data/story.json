@@ -1,0 +1,129 @@
+{
+  "chapters": [
+    { "id": 1, "title": "Chapitre 1 · Bienvenue à Nini City" }
+  ],
+  "steps": [
+    {
+      "id": "arrivee", "chapter": 1,
+      "label": "Retrouve Inès au Café Paillettes", "emoji": "☕",
+      "goal": { "type": "visit", "place": "cafe" },
+      "intro": "intro",
+      "outro": "cafe-accueil",
+      "reward": { "coins": 10 }
+    },
+    {
+      "id": "memory", "chapter": 1,
+      "label": "Au Café, réussis une partie de Memory", "emoji": "🧁",
+      "goal": { "type": "minigame", "game": "memory", "minStars": 1 },
+      "outro": "ines-agence",
+      "reward": { "coins": 20 }
+    },
+    {
+      "id": "agence", "chapter": 1,
+      "label": "Présente-toi à l'Agence Étoile", "emoji": "⭐",
+      "goal": { "type": "visit", "place": "agence" },
+      "outro": "colette-rencontre",
+      "reward": { "xp": 1 }
+    },
+    {
+      "id": "tenue-classe", "chapter": 1,
+      "label": "Achète une tenue classe chez Glam & Co", "emoji": "🛍️",
+      "goal": { "type": "own_style", "style": "classe" },
+      "outro": "tenue-achetee",
+      "reward": { "xp": 1 }
+    },
+    {
+      "id": "premier-jour", "chapter": 1,
+      "label": "À l'Agence, réussis la mission « Premier jour »", "emoji": "💼",
+      "goal": { "type": "mission", "mission": "premier-jour", "minStars": 2 },
+      "outro": "victoire-entree",
+      "reward": { "coins": 30 }
+    },
+    {
+      "id": "atelier", "chapter": 1,
+      "label": "À l'Atelier, livre ta première commande", "emoji": "✂️",
+      "goal": { "type": "deliver" },
+      "outro": "atelier-bravo",
+      "reward": { "coins": 30 }
+    },
+    {
+      "id": "promotion", "chapter": 1,
+      "label": "Gagne des étoiles pour devenir Assistante styliste", "emoji": "🌟",
+      "goal": { "type": "rank", "rank": 2 },
+      "outro": "promotion",
+      "reward": { "sparkles": 3 }
+    },
+    {
+      "id": "shooting", "chapter": 1,
+      "label": "Au Studio Flash, réussis un shooting avec Sacha", "emoji": "📸",
+      "goal": { "type": "minigame", "game": "shooting", "minStars": 2 },
+      "outro": "fin-chapitre-1",
+      "reward": { "coins": 80, "sparkles": 5 }
+    }
+  ],
+  "dialogues": {
+    "intro": [
+      { "who": "narrateur", "text": "Nini City. La capitale de la mode. Ses vitrines, ses néons… et toi, deux valises à la main." },
+      { "who": "nima", "text": "Ça y est. J'y suis. Mon nouvel appart, ma nouvelle vie !" },
+      { "who": "ines", "text": "{name} !! Tu es enfin arrivée ?! Dis-moi que tu es arrivée !" },
+      { "who": "nima", "text": "Je viens de poser mes valises. L'appart est minuscule, mais la vue est dingue." },
+      { "who": "ines", "text": "Alors rejoins-moi au Café Paillettes, c'est juste à côté de chez toi. J'ai un potin ÉNORME." },
+      { "who": "narrateur", "text": "Touche un endroit de la ville pour t'y rendre. Touche un bâtiment pour y entrer." }
+    ],
+    "cafe-accueil": [
+      { "who": "ines", "text": "Ma {name} ! Regarde-toi, une vraie citadine. Bienvenue à Nini City !" },
+      { "who": "nima", "text": "Tu m'as manqué ! Alors, ce potin ?" },
+      { "who": "ines", "text": "Deux secondes, j'ai un coup de feu en salle. Aide-moi à retrouver les commandes et je te dis tout !",
+        "choices": [
+          { "text": "Avec plaisir, je gère !", "reply": [ { "who": "ines", "text": "Je savais que je pouvais compter sur toi. 💛" } ] },
+          { "text": "Seulement si tu m'offres un cupcake.", "reply": [ { "who": "ines", "text": "Deux cupcakes. Marché conclu. 🧁" } ] }
+        ] }
+    ],
+    "ines-agence": [
+      { "who": "ines", "text": "Tu as une mémoire d'éléphant, toi ! Bon, le potin…" },
+      { "who": "ines", "text": "L'Agence Étoile cherche une stagiaire. L'AGENCE ÉTOILE. Celle de Madame Colette !" },
+      { "who": "nima", "text": "Madame Colette ? La légende qui a habillé la moitié de la Fashion Week ?" },
+      { "who": "ines", "text": "Elle-même. File te présenter, c'est la grande tour rose au nord. Et reviens tout me raconter !" }
+    ],
+    "colette-rencontre": [
+      { "who": "colette", "text": "Vous devez être {name}. Inès m'a beaucoup parlé de vous. Beaucoup trop, même." },
+      { "who": "nima", "text": "Bonjour Madame Colette. Je rêve de travailler dans la mode depuis toujours." },
+      { "who": "colette", "text": "Tout le monde en rêve. Peu de gens ont l'œil. Vous commencez demain, comme stagiaire." },
+      { "who": "colette", "text": "Une chose : chez Étoile, on s'habille. Revenez dans une tenue classe, et montrez-moi ce que vous valez." },
+      { "who": "narrateur", "text": "La boutique Glam & Co vend des tenues classes. Tu peux gagner des pièces avec les mini-jeux et ton cadeau du jour, chez toi." }
+    ],
+    "tenue-achetee": [
+      { "who": "nima", "text": "Elle est parfaite. Madame Colette n'a qu'à bien se tenir !" },
+      { "who": "narrateur", "text": "Retourne à l'Agence Étoile et choisis la mission « Premier jour »." }
+    ],
+    "victoire-entree": [
+      { "who": "colette", "text": "Pas mal. Pas mal du tout. Vous avez l'œil, {name}." },
+      { "who": "victoire", "text": "Oh. C'est donc ÇA, la nouvelle stagiaire ? Mignon. On dirait moi à mes débuts, en moins bien." },
+      { "who": "nima", "text": "Enchantée… Victoire, c'est ça ? J'adore ton travail.",
+        "choices": [
+          { "text": "Rester polie.", "reply": [ { "who": "victoire", "text": "Évidemment que tu l'adores. Tout le monde l'adore." } ] },
+          { "text": "Lui répondre du tac au tac.", "reply": [ { "who": "nima", "text": "Surtout la collection de l'an dernier. Enfin… celle d'il y a deux ans." }, { "who": "victoire", "text": "…Je te garde à l'œil, la stagiaire." } ] }
+        ] },
+      { "who": "colette", "text": "Victoire, du calme. {name}, l'Atelier a besoin d'aide pour une commande. Montrez-leur ce que vous savez faire." }
+    ],
+    "atelier-bravo": [
+      { "who": "ines", "text": "Tu as livré ta première commande ?! Ma copine est une vraie couturière !" },
+      { "who": "nima", "text": "Fusionner, assembler, livrer… J'y prends goût." },
+      { "who": "ines", "text": "Continue comme ça et Madame Colette va te remarquer. Chaque étoile compte !" }
+    ],
+    "promotion": [
+      { "who": "colette", "text": "{name}, dans mon bureau." },
+      { "who": "nima", "text": "J'ai fait une bêtise ?" },
+      { "who": "colette", "text": "Au contraire. Vous n'êtes plus stagiaire : vous êtes Assistante styliste. Félicitations." },
+      { "who": "victoire", "text": "Déjà ? Moi j'ai mis… peu importe. Profite, ça ne durera pas." },
+      { "who": "colette", "text": "Sacha vous attend au Studio Flash pour un shooting. Ne le faites pas attendre, il déteste ça." }
+    ],
+    "fin-chapitre-1": [
+      { "who": "sacha", "text": "Ces photos sont dingues. Tu accroches la lumière comme personne, {name}." },
+      { "who": "nima", "text": "Merci Sacha ! C'était mon premier vrai shooting." },
+      { "who": "sacha", "text": "Sûrement pas le dernier. Je les envoie à Madame Colette… et peut-être à un magazine. Chut." },
+      { "who": "victoire", "text": "Un magazine ? Quel magazine ? SACHA. QUEL. MAGAZINE." },
+      { "who": "narrateur", "text": "Fin du chapitre 1. La suite arrive bientôt… En attendant, la ville est à toi : missions du jour, mini-jeux, shopping !" }
+    ]
+  }
+}

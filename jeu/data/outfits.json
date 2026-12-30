@@ -1,37 +1,14 @@
 {
   "outfits": [
-    {
-      "id": "basique",
-      "name": "Jean & t-shirt blanc",
-      "style": "Décontracté",
-      "price": 0,
-      "starter": true,
-      "image": "assets/outfits/basique.png",
-      "canva": "MAHYZlovxfg"
-    },
-    {
-      "id": "preppy",
-      "name": "Preppy chic",
-      "style": "Preppy",
-      "price": 60,
-      "image": "assets/outfits/preppy.png",
-      "canva": "MAHYZqiKOqM"
-    },
-    {
-      "id": "classe",
-      "name": "Trench & escarpins",
-      "style": "Classe",
-      "price": 90,
-      "image": "assets/outfits/classe.png",
-      "canva": "MAHYZp7EO3U"
-    },
-    {
-      "id": "soiree",
-      "name": "Robe de soirée en satin",
-      "style": "Soirée",
-      "price": 150,
-      "image": "assets/outfits/soiree.png",
-      "canva": "MAHYZnLWbBc"
-    }
+    { "id": "basique", "name": "Jean & t-shirt blanc", "style": "Décontracté", "tags": ["decontracte"], "colors": ["blanc", "bleu"], "price": 0, "starter": true, "image": "assets/outfits/basique.webp" },
+    { "id": "basique-rose", "name": "Jean & t-shirt rose", "style": "Décontracté", "tags": ["decontracte"], "colors": ["rose", "bleu"], "price": 40, "shop": "friperie", "image": "assets/outfits/basique-rose.webp" },
+    { "id": "basique-noir", "name": "Jean anthracite & top lilas", "style": "Rock", "tags": ["rock", "decontracte"], "colors": ["noir", "lilas"], "price": 55, "shop": "friperie", "image": "assets/outfits/basique-noir.webp" },
+    { "id": "preppy", "name": "Preppy chic", "style": "Preppy", "tags": ["preppy", "chic"], "colors": ["creme", "beige"], "price": 60, "shop": "friperie", "image": "assets/outfits/preppy.webp" },
+    { "id": "preppy-rose", "name": "Preppy rose bonbon", "style": "Preppy", "tags": ["preppy", "chic"], "colors": ["rose"], "price": 75, "shop": "boutique", "image": "assets/outfits/preppy-rose.webp" },
+    { "id": "classe", "name": "Trench & escarpins", "style": "Classe", "tags": ["classe", "chic"], "colors": ["beige", "noir"], "price": 90, "shop": "boutique", "image": "assets/outfits/classe.webp" },
+    { "id": "classe-rose", "name": "Trench rose poudré", "style": "Classe", "tags": ["classe", "chic"], "colors": ["rose", "noir"], "price": 120, "shop": "boutique", "image": "assets/outfits/classe-rose.webp" },
+    { "id": "soiree", "name": "Robe de soirée en satin noir", "style": "Soirée", "tags": ["soiree"], "colors": ["noir"], "price": 160, "shop": "boutique", "image": "assets/outfits/soiree.webp" },
+    { "id": "soiree-bordeaux", "name": "Robe de soirée bordeaux", "style": "Soirée", "tags": ["soiree"], "colors": ["rouge"], "price": 230, "shop": "luxe", "image": "assets/outfits/soiree-bordeaux.webp" },
+    { "id": "soiree-emeraude", "name": "Robe de soirée émeraude", "style": "Soirée", "tags": ["soiree"], "colors": ["vert"], "price": 250, "shop": "luxe", "image": "assets/outfits/soiree-emeraude.webp" }
   ]
 }

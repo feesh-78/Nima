@@ -1,0 +1,10 @@
+{
+  "characters": {
+    "nima": { "name": "{name}", "image": "assets/characters/nima.webp", "color": "#ff2e93" },
+    "ines": { "name": "Inès", "role": "Ta meilleure amie, serveuse au Café Paillettes", "image": "assets/characters/ines.webp", "color": "#f7b500" },
+    "colette": { "name": "Madame Colette", "role": "Directrice de l'agence Étoile", "image": "assets/characters/colette.webp", "color": "#7a2bd1" },
+    "victoire": { "name": "Victoire", "role": "Styliste star… et ta rivale", "image": "assets/characters/victoire.webp", "color": "#3aa0d8" },
+    "sacha": { "name": "Sacha", "role": "Photographe du Studio Flash", "image": "assets/characters/sacha.webp", "color": "#8b6bd9" },
+    "narrateur": { "name": "", "image": null, "color": "#8a4a78" }
+  }
+}

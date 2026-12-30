@@ -1,0 +1,43 @@
+{
+  "world": { "width": 1120, "height": 1960, "tile": 40 },
+  "spawn": { "x": 180, "y": 1850 },
+  "streets": [
+    { "x": 0, "y": 400, "w": 1120, "h": 80 },
+    { "x": 0, "y": 880, "w": 1120, "h": 80 },
+    { "x": 0, "y": 1360, "w": 1120, "h": 80 },
+    { "x": 0, "y": 1840, "w": 1120, "h": 80 },
+    { "x": 360, "y": 400, "w": 80, "h": 1520 },
+    { "x": 720, "y": 400, "w": 80, "h": 1520 }
+  ],
+  "lawns": [
+    { "x": 40, "y": 40, "w": 280, "h": 320 },
+    { "x": 800, "y": 40, "w": 280, "h": 320 },
+    { "x": 470, "y": 1010, "w": 220, "h": 320, "plaza": true }
+  ],
+  "places": [
+    { "id": "defile", "name": "Palais des Défilés", "emoji": "👑", "sprite": "assets/city/defile.webp", "x": 580, "y": 380, "width": 330, "minRank": 5, "soon": true },
+    { "id": "luxe", "name": "Maison Étoile", "emoji": "💎", "sprite": "assets/city/luxe.webp", "x": 180, "y": 860, "width": 250, "minRank": 3 },
+    { "id": "agence", "name": "Agence Étoile", "emoji": "⭐", "sprite": "assets/city/agence.webp", "x": 580, "y": 860, "width": 190, "minRank": 1 },
+    { "id": "studio", "name": "Studio Flash", "emoji": "📸", "sprite": "assets/city/studio.webp", "x": 960, "y": 860, "width": 240, "minRank": 2 },
+    { "id": "boutique", "name": "Glam & Co", "emoji": "🛍️", "sprite": "assets/city/boutique.webp", "x": 180, "y": 1340, "width": 270, "minRank": 1 },
+    { "id": "atelier", "name": "L'Atelier", "emoji": "✂️", "sprite": "assets/city/atelier.webp", "x": 960, "y": 1340, "width": 250, "minRank": 1 },
+    { "id": "appart", "name": "Chez toi", "emoji": "🏠", "sprite": "assets/city/appart.webp", "x": 180, "y": 1820, "width": 200, "minRank": 1 },
+    { "id": "cafe", "name": "Café Paillettes", "emoji": "☕", "sprite": "assets/city/cafe.webp", "x": 580, "y": 1820, "width": 260, "minRank": 1 },
+    { "id": "friperie", "name": "Vintage Mania", "emoji": "🕶️", "sprite": "assets/city/friperie.webp", "x": 960, "y": 1820, "width": 230, "minRank": 1 }
+  ],
+  "decor": [
+    { "sprite": "assets/city/fontaine.webp", "x": 580, "y": 1240, "width": 190, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 110, "y": 330, "width": 110, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 250, "y": 250, "width": 100, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 880, "y": 250, "width": 100, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 1020, "y": 330, "width": 110, "solid": true },
+    { "sprite": "assets/city/banc.webp", "x": 500, "y": 1320, "width": 90, "solid": true },
+    { "sprite": "assets/city/banc.webp", "x": 180, "y": 200, "width": 100, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 660, "y": 1100, "width": 90, "solid": true },
+    { "sprite": "assets/city/palmier.webp", "x": 500, "y": 1100, "width": 90, "solid": true }
+  ],
+  "cars": [
+    { "sprite": "assets/city/voiture.webp", "y": 930, "width": 110, "from": -120, "to": 1240, "duration": 14000 },
+    { "sprite": "assets/city/voiture.webp", "y": 1410, "width": 110, "from": 1240, "to": -120, "duration": 17000, "flip": true }
+  ]
+}
