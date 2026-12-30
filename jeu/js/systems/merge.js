@@ -112,6 +112,11 @@ export function deliver(state, orderIndex, cfg, rankId = 1, rnd = Math.random) {
   return { state: next, reward: { coins: cfg.orderCoins[order.level], xp: cfg.orderXp[order.level] } };
 }
 
+/* Recharge toute l'énergie d'un coup (payée en paillettes par l'interface). */
+export function refillEnergy(state, cfg, now = Date.now()) {
+  return { ...state, energy: cfg.maxEnergy, energyAt: now };
+}
+
 /* Jette un objet (libère une case). */
 export function discard(state, index) {
   if (!state.cells[index]) return state;

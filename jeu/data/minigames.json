@@ -18,7 +18,7 @@
   },
   "merge": {
     "title": "Atelier de couture", "place": "atelier", "emoji": "✂️",
-    "cols": 5, "rows": 5, "maxEnergy": 24, "energyEverySec": 60,
+    "cols": 5, "rows": 5, "maxEnergy": 24, "energyEverySec": 60, "refillSparkles": 3,
     "chain": [
       { "emoji": "🧵", "name": "Bobine de fil" },
       { "emoji": "🪡", "name": "Aiguille" },

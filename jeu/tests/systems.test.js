@@ -147,6 +147,8 @@ test("atelier : fournitures, fusion, commande, énergie", () => {
   empty = merge.regenEnergy(empty, cfg, cfg.energyEverySec * 1000 * 3 + 5);
   assert.equal(empty.energy, 3);
   assert.equal(merge.regenEnergy(empty, cfg, 1e12).energy, cfg.maxEnergy);
+  // recharge complète (payée en paillettes dans le jeu)
+  assert.equal(merge.refillEnergy({ ...s, energy: 0 }, cfg, 5).energy, cfg.maxEnergy);
   // plateau plein
   const full = { ...s, cells: s.cells.map(() => 1) };
   assert.equal(merge.spawn(full, cfg, rnd).error, "full");
