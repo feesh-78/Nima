@@ -133,6 +133,11 @@ export function spendCoins(save, amount) {
   return { ...save, wallet: { ...save.wallet, coins: save.wallet.coins - amount } };
 }
 
+export function spendSparkles(save, amount) {
+  if (save.wallet.sparkles < amount) throw new Error("pas encore assez de paillettes");
+  return { ...save, wallet: { ...save.wallet, sparkles: save.wallet.sparkles - amount } };
+}
+
 /* Achète une tenue (objet de data/outfits.json). Lève une erreur claire sinon. */
 export function buyOutfit(save, outfit) {
   if (save.wardrobe.includes(outfit.id)) throw new Error("tu as déjà cette tenue");

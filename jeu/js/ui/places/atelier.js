@@ -6,7 +6,8 @@ import { game } from "../../game.js";
 import * as merge from "../../systems/merge.js";
 import { buzz, escapeHtml } from "../dom.js";
 import { toast } from "../toast.js";
-import { showReward } from "../overlays.js";
+import { showReward, showModal } from "../overlays.js";
+import { spendSparkles } from "../../systems/save-format.js";
 
 export const atelierPlace = {
   render(view) {
@@ -151,16 +152,36 @@ export const atelierPlace = {
     view.body.querySelector("#merge-spawn").addEventListener("click", () => {
       state = merge.regenEnergy(state, cfg);
       const r = merge.spawn(state, cfg);
-      if (r.error === "energy") {
-        const sec = merge.nextEnergyIn(state, cfg);
-        return toast(`Plus d'énergie ⚡ Une fourniture revient dans ${Math.ceil(sec / 60)} min. En attendant, fusionne ou va jouer ailleurs !`);
-      }
+      if (r.error === "energy") return offerRefill();
       if (r.error === "full") return toast("Le plan de travail est plein : fusionne des objets ou jette-en un 🗑️");
       commit(r.state);
       buzz(8);
       renderAll();
       grid.querySelector(`[data-cell="${r.index}"] .merge-item`)?.classList.add("is-new");
     });
+
+    /* Plus d'énergie : on attend, ou on recharge tout de suite avec des paillettes. */
+    async function offerRefill() {
+      const sec = merge.nextEnergyIn(state, cfg);
+      const cost = cfg.refillSparkles;
+      const rich = game.save.wallet.sparkles >= cost;
+      const choice = await showModal({
+        emoji: "⚡",
+        title: "Plus d'énergie",
+        html: `<p>Une fourniture revient dans ${Math.ceil(sec / 60)} min.</p>
+          <p>${rich ? `Tu peux aussi tout recharger tout de suite pour 💎 ${cost}.` : `Avec 💎 ${cost}, tu pourrais tout recharger tout de suite. Les promotions et l'histoire en rapportent.`}</p>`,
+        buttons: rich
+          ? [{ label: `Recharger pour 💎 ${cost}`, value: "refill", primary: true }, { label: "J'attends", value: "wait" }]
+          : [{ label: "D'accord", value: "wait", primary: true }],
+      });
+      if (choice !== "refill") return;
+      game.update((s) => spendSparkles(s, cost));
+      commit(merge.refillEnergy(state, cfg));
+      buzz(25);
+      renderAll();
+      view.refreshHud();
+      toast("Énergie rechargée ⚡");
+    }
 
     view.body.querySelector("#merge-trash").addEventListener("click", () => {
       if (selected < 0 || !state.cells[selected]) return toast("Sélectionne d'abord l'objet à jeter (ou glisse-le sur la corbeille).");
