@@ -6,7 +6,7 @@
       "style": "Décontracté",
       "price": 0,
       "starter": true,
-      "image": "assets/outfits/basique.png",
+      "image": "assets/outfits/basique.webp",
       "canva": "MAHYZlovxfg"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Preppy chic",
       "style": "Preppy",
       "price": 60,
-      "image": "assets/outfits/preppy.png",
+      "image": "assets/outfits/preppy.webp",
       "canva": "MAHYZqiKOqM"
     },
     {
@@ -22,7 +22,7 @@
       "name": "Trench & escarpins",
       "style": "Classe",
       "price": 90,
-      "image": "assets/outfits/classe.png",
+      "image": "assets/outfits/classe.webp",
       "canva": "MAHYZp7EO3U"
     },
     {
@@ -30,7 +30,7 @@
       "name": "Robe de soirée en satin",
       "style": "Soirée",
       "price": 150,
-      "image": "assets/outfits/soiree.png",
+      "image": "assets/outfits/soiree.webp",
       "canva": "MAHYZnLWbBc"
     }
   ]

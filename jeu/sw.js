@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -28,10 +28,10 @@ const PRECACHE = [
   "js/ui/screens.js",
   "js/ui/toast.js",
   "data/outfits.json",
-  "assets/outfits/basique.png",
-  "assets/outfits/classe.png",
-  "assets/outfits/preppy.png",
-  "assets/outfits/soiree.png",
+  "assets/outfits/basique.webp",
+  "assets/outfits/classe.webp",
+  "assets/outfits/preppy.webp",
+  "assets/outfits/soiree.webp",
   "vendor/phaser-3.90.0.min.js",
   "assets/icons/icon-180.png",
   "assets/icons/icon-192.png",
