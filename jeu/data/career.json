@@ -1,0 +1,12 @@
+{
+  "ranks": [
+    { "id": 1, "title": "Stagiaire", "xp": 0 },
+    { "id": 2, "title": "Assistante styliste", "xp": 8 },
+    { "id": 3, "title": "Styliste", "xp": 22 },
+    { "id": 4, "title": "Styliste star", "xp": 45 },
+    { "id": 5, "title": "Directrice artistique", "xp": 80 },
+    { "id": 6, "title": "Créatrice de sa marque", "xp": 130 },
+    { "id": 7, "title": "Icône de la Fashion Week", "xp": 200 }
+  ],
+  "rankUpBonus": { "coins": 50, "sparkles": 2 }
+}

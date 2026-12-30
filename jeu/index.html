@@ -68,60 +68,62 @@
       </form>
     </section>
 
-    <!-- ============ CHEZ TOI (hub) ============ -->
-    <section class="screen screen--game" id="screen-hub">
-      <header class="topbar">
-        <button class="icon-btn" id="btn-home" aria-label="Retour à l'accueil">⌂</button>
-        <div class="topbar-name" id="hub-name"></div>
+    <!-- ============ LA VILLE (barre du haut, objectif, menu) ============ -->
+    <section class="screen screen--city" id="screen-city">
+      <header class="hud-top">
+        <button class="hud-avatar" id="btn-profile" aria-label="Mon profil et mes objectifs">
+          <img src="assets/characters/nima.webp" alt="" />
+        </button>
+        <div class="hud-id">
+          <b class="js-name"></b>
+          <span class="js-rank"></span>
+          <div class="xpbar"><i class="js-xpbar"></i><em class="js-xp"></em></div>
+        </div>
         <div class="wallet">
           <span class="chip">💰 <b class="js-coins"></b></span>
           <span class="chip">💎 <b class="js-sparkles"></b></span>
         </div>
       </header>
 
-      <div class="stage">
-        <img class="heroine" id="hub-heroine" alt="Ton personnage" />
-        <div class="podium"></div>
+      <div class="hud-bottom">
+        <button class="objective" id="btn-objective">
+          <span class="objective-emoji" id="objective-emoji">🎯</span>
+          <span class="objective-text" id="objective-text"></span>
+          <span class="objective-go">›</span>
+        </button>
+        <button class="icon-btn" id="btn-menu" aria-label="Menu">☰</button>
       </div>
-
-      <p class="hub-caption" id="hub-caption"></p>
-
-      <nav class="hub-menu">
-        <button class="menu-btn" id="btn-wardrobe"><span>👗</span>Dressing</button>
-        <button class="menu-btn" id="btn-shop"><span>🛍️</span>Boutique</button>
-        <button class="menu-btn" id="btn-gift"><span>🎁</span>Cadeau</button>
-      </nav>
-      <p class="hub-soon">🏙️ Bientôt : la ville à explorer et des mini-jeux pour gagner des pièces.</p>
     </section>
 
-    <!-- ============ DRESSING ============ -->
-    <section class="screen screen--game" id="screen-wardrobe">
+    <!-- ============ INTÉRIEUR D'UN LIEU ============ -->
+    <section class="screen screen--game screen--place" id="screen-place">
       <header class="topbar">
-        <button class="icon-btn js-back" aria-label="Retour">‹</button>
-        <h2 class="topbar-title">Mon dressing</h2>
-        <div class="wallet"><span class="chip">💰 <b class="js-coins"></b></span></div>
+        <button class="icon-btn" id="place-back" aria-label="Retour">‹</button>
+        <h2 class="topbar-title" id="place-title"></h2>
+        <div class="wallet">
+          <span class="chip">💰 <b class="js-coins"></b></span>
+          <span class="chip">⭐ <b class="js-xp-short"></b></span>
+        </div>
       </header>
-
-      <div class="stage stage--small">
-        <img class="heroine" id="wardrobe-preview" alt="Aperçu de la tenue" />
-        <div class="podium"></div>
-      </div>
-      <p class="outfit-label" id="wardrobe-label"></p>
-
-      <div class="thumbs" id="wardrobe-list"></div>
-      <button class="btn btn--primary" id="btn-wear">Porter cette tenue</button>
-    </section>
-
-    <!-- ============ BOUTIQUE ============ -->
-    <section class="screen screen--game" id="screen-shop">
-      <header class="topbar">
-        <button class="icon-btn js-back" aria-label="Retour">‹</button>
-        <h2 class="topbar-title">La Boutique</h2>
-        <div class="wallet"><span class="chip">💰 <b class="js-coins"></b></span></div>
-      </header>
-      <div class="shop-grid" id="shop-list"></div>
+      <div class="place-body" id="place-body"></div>
     </section>
   </main>
+
+  <!-- Dialogues de l'histoire -->
+  <div class="dialogue" id="dialogue" hidden>
+    <img class="dialogue-portrait" id="dialogue-portrait" alt="" />
+    <div class="dialogue-box">
+      <span class="dialogue-name" id="dialogue-name"></span>
+      <p class="dialogue-text" id="dialogue-text"></p>
+      <div class="dialogue-choices" id="dialogue-choices"></div>
+      <span class="dialogue-next" id="dialogue-next">▼</span>
+    </div>
+  </div>
+
+  <!-- Popups (résultats, promotions, objectifs, menu) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
 
   <!-- Aide « Ajouter à l'écran d'accueil » -->
   <div class="sheet-backdrop" id="a2hs" hidden>

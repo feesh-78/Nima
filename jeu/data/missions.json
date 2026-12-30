@@ -1,0 +1,40 @@
+{
+  "rewards": { "coinsPerStar": [0, 0.5, 0.75, 1] },
+  "styleNames": {
+    "decontracte": "décontracté", "rock": "rock", "preppy": "preppy", "chic": "chic",
+    "classe": "classe", "soiree": "soirée"
+  },
+  "colorNames": { "rose": "rose", "rouge": "rouge", "vert": "vert", "noir": "noir", "blanc": "blanc", "beige": "beige", "lilas": "lilas", "bleu": "bleu", "creme": "crème" },
+  "missions": [
+    { "id": "premier-jour", "story": true, "title": "Premier jour à l'agence", "client": "colette", "emoji": "💼",
+      "brief": "Pour ton premier jour, je veux une allure impeccable : une tenue classe, s'il te plaît.",
+      "styles": ["classe"], "okStyles": ["preppy"], "coins": 60, "minRank": 1 },
+    { "id": "brunch", "title": "Brunch entre copines", "client": "ines", "emoji": "🥐",
+      "brief": "On brunche en terrasse ! Viens comme tu es : un look décontracté et sympa.",
+      "styles": ["decontracte"], "okStyles": ["preppy"], "coins": 40, "minRank": 1 },
+    { "id": "campus", "title": "Reportage « campus chic »", "client": "sacha", "emoji": "📚",
+      "brief": "Je shoote une série dans une vieille bibliothèque. Il me faut un look preppy !",
+      "styles": ["preppy"], "okStyles": ["classe"], "coins": 50, "minRank": 1 },
+    { "id": "rdv-client", "title": "Rendez-vous avec une cliente", "client": "colette", "emoji": "🤝",
+      "brief": "Une cliente importante arrive. Sois classe… et si tu as du rose, c'est sa couleur préférée.",
+      "styles": ["classe"], "okStyles": ["chic"], "color": "rose", "coins": 70, "minRank": 1 },
+    { "id": "tout-en-rose", "title": "Journée « tout en rose »", "client": "ines", "emoji": "🌸",
+      "brief": "Aujourd'hui au café, c'est la journée rose ! Peu importe le style, tant qu'il y a du rose.",
+      "styles": ["decontracte", "preppy", "classe", "chic"], "color": "rose", "coins": 55, "minRank": 1 },
+    { "id": "concert", "title": "Concert rock au Zénith", "client": "sacha", "emoji": "🎸",
+      "brief": "Ce soir je photographie un concert. Tu viens ? Sors ton look le plus rock !",
+      "styles": ["rock"], "okStyles": ["decontracte"], "coins": 60, "minRank": 1 },
+    { "id": "gala", "title": "Gala de charité", "client": "colette", "emoji": "🥂",
+      "brief": "L'agence est invitée à un grand gala. Tenue de soirée exigée, ma chère.",
+      "styles": ["soiree"], "coins": 90, "minRank": 2 },
+    { "id": "vernissage", "title": "Vernissage arty", "client": "victoire", "emoji": "🖼️",
+      "brief": "Je t'invite à MON vernissage. Essaie d'être chic, pour une fois.",
+      "styles": ["chic"], "okStyles": ["soiree"], "coins": 70, "minRank": 2 },
+    { "id": "tapis-rouge", "title": "Tapis rouge… en rouge", "client": "sacha", "emoji": "🌹",
+      "brief": "Avant-première ce soir ! Une robe de soirée, et en rouge si possible : ça rend fou les flashs.",
+      "styles": ["soiree"], "color": "rouge", "coins": 120, "minRank": 3 },
+    { "id": "bal-emeraude", "title": "Le bal Émeraude", "client": "victoire", "emoji": "💚",
+      "brief": "Le thème du bal, c'est le vert émeraude. Je doute que tu aies ça dans ton dressing…",
+      "styles": ["soiree"], "color": "vert", "coins": 130, "minRank": 3 }
+  ]
+}

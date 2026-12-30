@@ -9,12 +9,14 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
   // v1 → v2 : arrivée du dressing, de la tenue portée et du cadeau du jour.
   1: (s) => ({ ...s, version: 2, ...startingStyle() }),
+  // v2 → v3 : arrivée de la ville, de la carrière, de l'histoire et des mini-jeux.
+  2: (s) => ({ ...s, version: 3, ...startingCareer() }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -23,6 +25,18 @@ export const DAILY_GIFT_COINS = 30;
 
 function startingStyle() {
   return { wardrobe: [STARTER_OUTFIT], outfit: STARTER_OUTFIT, lastGiftDay: null };
+}
+
+function startingCareer() {
+  return {
+    xp: 0, // étoiles de style gagnées (font monter en grade)
+    story: { step: 0, introSeen: false },
+    games: {}, // { memory: { plays, best } }
+    merge: null, // plateau de l'atelier, créé à la première visite
+    daily: { day: null, missions: {} }, // missions du jour : meilleures étoiles
+    missionsDone: {}, // missions de l'histoire : meilleures étoiles
+    pos: null, // position dans la ville
+  };
 }
 
 export function sanitizeName(name) {
@@ -40,6 +54,7 @@ export function createNewSave({ name, now = Date.now() } = {}) {
     wallet: { ...STARTING_WALLET },
     stats: { playTimeSec: 0, sessions: 1 },
     ...startingStyle(),
+    ...startingCareer(),
   };
 }
 
@@ -62,6 +77,11 @@ export function validateSave(save) {
   }
   if (!save.wardrobe?.includes(save.outfit)) errors.push("tenue portée absente du dressing");
   if (save.lastGiftDay !== null && typeof save.lastGiftDay !== "string") errors.push("cadeau du jour invalide");
+  if (!isNum(save.xp)) errors.push("étoiles invalides");
+  if (!Number.isInteger(save.story?.step) || save.story.step < 0) errors.push("histoire invalide");
+  if (!save.games || typeof save.games !== "object") errors.push("mini-jeux invalides");
+  if (!save.daily || typeof save.daily.missions !== "object") errors.push("missions du jour invalides");
+  if (!save.missionsDone || typeof save.missionsDone !== "object") errors.push("missions invalides");
   return errors;
 }
 
@@ -137,6 +157,45 @@ export function claimDailyGift(save, today = dayKey()) {
     lastGiftDay: today,
     wallet: { ...save.wallet, coins: save.wallet.coins + DAILY_GIFT_COINS },
   };
+}
+
+/* ---------- Récompenses, mini-jeux et missions ---------- */
+
+/* Ajoute une récompense { coins, sparkles, xp } (chaque champ est optionnel). */
+export function applyReward(save, reward = {}) {
+  return {
+    ...save,
+    xp: save.xp + (reward.xp || 0),
+    wallet: {
+      coins: save.wallet.coins + (reward.coins || 0),
+      sparkles: save.wallet.sparkles + (reward.sparkles || 0),
+    },
+  };
+}
+
+/* Note une partie de mini-jeu (nombre de parties et meilleur résultat). */
+export function recordGame(save, gameId, stars) {
+  const prev = save.games[gameId] || { plays: 0, best: 0 };
+  return {
+    ...save,
+    games: { ...save.games, [gameId]: { plays: prev.plays + 1, best: Math.max(prev.best, stars) } },
+  };
+}
+
+/* Meilleures étoiles d'une mission : aujourd'hui (missions du jour) ou pour toujours (histoire). */
+export function missionBest(save, mission, today = dayKey()) {
+  if (mission.story) return save.missionsDone[mission.id] || 0;
+  return save.daily.day === today ? save.daily.missions[mission.id] || 0 : 0;
+}
+
+export function recordMission(save, mission, stars, today = dayKey()) {
+  if (mission.story) {
+    const best = Math.max(save.missionsDone[mission.id] || 0, stars);
+    return { ...save, missionsDone: { ...save.missionsDone, [mission.id]: best } };
+  }
+  const todays = save.daily.day === today ? save.daily.missions : {};
+  const best = Math.max(todays[mission.id] || 0, stars);
+  return { ...save, daily: { day: today, missions: { ...todays, [mission.id]: best } } };
 }
 
 /* 45 → "moins d'une minute", 754 → "12 min", 3900 → "1 h 05" */

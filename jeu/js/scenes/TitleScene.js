@@ -20,14 +20,23 @@ export class TitleScene extends Phaser.Scene {
   create() {
     this.reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.draw();
-    this.scale.on("resize", () => this.draw());
+    this.scale.on("resize", this.draw, this);
+    this.events.once("shutdown", () => this.scale.off("resize", this.draw, this));
+  }
+
+  /* Taille de l'écran en points (le canvas est plus fin sur les écrans Retina). */
+  size() {
+    const dpr = this.registry.get("dpr") || 1;
+    return { w: this.scale.width / dpr, h: this.scale.height / dpr, dpr };
   }
 
   /* Redessine tout le décor à la taille de l'écran (rotation, barre Safari…). */
   draw() {
     this.children.removeAll(true);
     this.tweens.killAll();
-    const { width: w, height: h } = this.scale;
+    const { w, h, dpr } = this.size();
+    this.cameras.main.setZoom(dpr);
+    this.cameras.main.centerOn(w / 2, h / 2);
 
     const sky = this.add.graphics();
     sky.fillGradientStyle(SKY_TOP, SKY_TOP, SKY_BOTTOM, SKY_BOTTOM, 1);
@@ -66,7 +75,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   drawSkyline(baseY, color, maxHeightRatio, withWindows) {
-    const { width: w, height: h } = this.scale;
+    const { w, h } = this.size();
     const g = this.add.graphics();
     let x = -10;
     while (x < w + 10) {
