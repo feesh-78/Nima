@@ -27,7 +27,7 @@ export const atelierPlace = {
     view.body.innerHTML = `
       <div class="merge-orders" id="merge-orders"></div>
       <p class="merge-hint" id="merge-hint"></p>
-      <div class="merge-grid" id="merge-grid" style="--cols:${cfg.cols}"></div>
+      <div class="fit-area"><div class="merge-grid" id="merge-grid" style="--cols:${cfg.cols};--rows:${cfg.rows}"></div></div>
       <div class="merge-bar">
         <button class="btn btn--primary merge-spawn" id="merge-spawn">🧺 Sortir une fourniture</button>
         <div class="merge-energy"><b id="merge-energy"></b><span id="merge-timer"></span></div>

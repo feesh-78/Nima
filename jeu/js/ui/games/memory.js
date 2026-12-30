@@ -20,9 +20,9 @@ export function playMemory(view, onClose) {
   const root = gameRoot(view);
   root.innerHTML = `
     <p class="game-status">Coups : <b id="memory-moves">0</b> · 3 étoiles en ${cfg.stars.three} coups ou moins</p>
-    <div class="memory-grid">
+    <div class="fit-area"><div class="memory-grid">
       ${cards.map((c) => `<button class="memory-card" data-action="flip" data-card="${c.id}"><span class="memory-back">💖</span><span class="memory-face">${c.symbol}</span></button>`).join("")}
-    </div>`;
+    </div></div>`;
 
   const cardEl = (c) => root.querySelector(`[data-card="${c.id}"]`);
   const setOpen = (c, open) => { c.open = open; cardEl(c)?.classList.toggle("is-open", open); };

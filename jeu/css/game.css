@@ -1133,3 +1133,20 @@ body {
 .screen--place .topbar-title { flex: 1 1 auto; min-width: 0; font-size: 21px; }
 .screen--place .topbar .wallet { gap: 5px; }
 .screen--place .topbar .chip { white-space: nowrap; padding: 6px 10px; font-size: 13px; }
+
+/* ---------- Ajustements : tout doit tenir sur un petit écran ---------- */
+
+/* Titre d'un lieu sur deux lignes si besoin, plutôt que coupé */
+.screen--place .topbar-title { white-space: normal; line-height: 1.05; font-size: clamp(16px, 5.2vw, 21px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* Grilles de jeu : elles rétrécissent pour laisser la place aux boutons */
+.fit-area { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.merge-grid { margin: 0; width: auto; height: 100%; max-height: 400px; max-width: 100%; aspect-ratio: var(--cols) / var(--rows); grid-template-rows: repeat(var(--rows), 1fr); }
+.merge-cell { aspect-ratio: auto; min-height: 0; }
+.memory-grid { margin: 0; width: auto; height: 100%; max-height: 520px; max-width: 100%; aspect-ratio: 3 / 4; grid-template-rows: repeat(4, 1fr); }
+.memory-card { aspect-ratio: auto; min-height: 0; }
+
+/* Popups : le texte défile, les boutons restent visibles */
+.modal-card { overflow: hidden; }
+.modal-body { overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; }
+.modal-actions { flex: 0 0 auto; }

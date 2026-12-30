@@ -17,12 +17,13 @@ export function maxLevel(cfg) {
   return cfg.chain.length;
 }
 
-function pickOrder(state, cfg, rankId, rnd) {
+/* avoid : niveau de l'autre commande en cours (on évite deux commandes identiques). */
+function pickOrder(state, cfg, rankId, rnd, avoid = 0) {
   // Les commandes deviennent plus ambitieuses avec les livraisons et le grade.
-  const base = 3 + Math.floor(state.delivered / 4) + Math.floor((rankId - 1) / 2);
-  const top = Math.min(maxLevel(cfg), Math.max(3, base));
-  const low = Math.max(3, top - 1);
-  const level = rnd() < 0.6 ? low : top;
+  const base = 4 + Math.floor(state.delivered / 4) + Math.floor((rankId - 1) / 2);
+  const top = Math.min(maxLevel(cfg), Math.max(4, base));
+  const choices = [top - 1, top, top - 2].filter((l) => l >= 3 && l !== avoid);
+  const level = rnd() < 0.6 ? choices[0] : choices[1] ?? choices[0];
   const client = cfg.clients[Math.floor(rnd() * cfg.clients.length)];
   return { level, client };
 }
@@ -39,7 +40,7 @@ export function createMerge(cfg, now = Date.now(), rnd = Math.random) {
   state.cells[6] = 1;
   state.cells[7] = 1;
   state.cells[12] = 2;
-  state.orders = [{ level: 3, client: cfg.clients[0] }, pickOrder(state, cfg, 1, rnd)];
+  state.orders = [{ level: 3, client: cfg.clients[0] }, { level: 4, client: cfg.clients[2] }];
   return state;
 }
 
@@ -105,7 +106,8 @@ export function deliver(state, orderIndex, cfg, rankId = 1, rnd = Math.random) {
   cells[cells.indexOf(order.level)] = 0;
   let next = { ...state, cells, delivered: state.delivered + 1 };
   const orders = [...state.orders];
-  orders[orderIndex] = pickOrder(next, cfg, rankId, rnd);
+  const other = orders[1 - orderIndex]?.level || 0;
+  orders[orderIndex] = pickOrder(next, cfg, rankId, rnd, other);
   next = { ...next, orders: orders.slice(0, ORDER_SLOTS) };
   return { state: next, reward: { coins: cfg.orderCoins[order.level], xp: cfg.orderXp[order.level] } };
 }
