@@ -1,0 +1,44 @@
+{
+  "room": { "cols": 7, "rows": 7 },
+  "starter": {
+    "wall": "rose", "floor": "parquet",
+    "placed": [
+      { "item": "lit", "x": 0, "y": 0, "flip": false },
+      { "item": "tapis-coeur", "x": 2, "y": 3, "flip": false },
+      { "item": "plante", "x": 6, "y": 0, "flip": false }
+    ]
+  },
+  "walls": [
+    { "id": "rose", "name": "Rose poudré", "color": "#ffc2e2", "trim": "#ff8fc7", "price": 0 },
+    { "id": "lilas", "name": "Lilas", "color": "#d9c4ff", "trim": "#a77be8", "price": 40 },
+    { "id": "menthe", "name": "Menthe", "color": "#c4f1dc", "trim": "#7fd1ad", "price": 40 },
+    { "id": "creme", "name": "Crème & or", "color": "#fff1d6", "trim": "#e0b34a", "price": 60 },
+    { "id": "nuit", "name": "Nuit glam", "color": "#4a1466", "trim": "#ff2e93", "price": 90 }
+  ],
+  "floors": [
+    { "id": "parquet", "name": "Parquet clair", "color": "#f1d2ae", "alt": "#e8c297", "price": 0 },
+    { "id": "damier", "name": "Damier rose", "color": "#ffe1f0", "alt": "#ff9fd0", "price": 50 },
+    { "id": "moquette", "name": "Moquette lilas", "color": "#e3d2ff", "alt": "#d6c0fb", "price": 50 },
+    { "id": "marbre", "name": "Marbre blanc", "color": "#fbf7fb", "alt": "#ece3ee", "price": 80 }
+  ],
+  "furniture": [
+    { "id": "lit", "name": "Lit capitonné", "image": "assets/home/lit.webp", "w": 2, "h": 2, "size": 2.0, "price": 0 },
+    { "id": "tapis-coeur", "name": "Tapis cœur", "image": "assets/home/tapis-coeur.webp", "w": 2, "h": 2, "size": 2.0, "flat": true, "price": 0 },
+    { "id": "plante", "name": "Monstera", "image": "assets/home/plante.webp", "w": 1, "h": 1, "size": 1.25, "price": 0 },
+    { "id": "pouf", "name": "Pouf tout doux", "image": "assets/home/pouf.webp", "w": 1, "h": 1, "size": 1.0, "price": 30 },
+    { "id": "lampadaire", "name": "Lampadaire à franges", "image": "assets/home/lampadaire.webp", "w": 1, "h": 1, "size": 0.8, "price": 35 },
+    { "id": "table-basse", "name": "Table basse", "image": "assets/home/table-basse.webp", "w": 1, "h": 1, "size": 1.15, "price": 45 },
+    { "id": "miroir", "name": "Miroir lumineux", "image": "assets/home/miroir.webp", "w": 1, "h": 1, "size": 0.8, "price": 55 },
+    { "id": "tapis-zebre", "name": "Tapis zèbre rose", "image": "assets/home/tapis-zebre.webp", "w": 2, "h": 2, "size": 2.2, "flat": true, "price": 60 },
+    { "id": "canape", "name": "Canapé velours", "image": "assets/home/canape.webp", "w": 2, "h": 1, "size": 2.0, "price": 80 },
+    { "id": "mannequin", "name": "Mannequin de couture", "image": "assets/home/mannequin.webp", "w": 1, "h": 1, "size": 0.7, "price": 70 },
+    { "id": "portant", "name": "Portant doré", "image": "assets/home/portant.webp", "w": 2, "h": 1, "size": 1.8, "price": 90 },
+    { "id": "coiffeuse", "name": "Coiffeuse de star", "image": "assets/home/coiffeuse.webp", "w": 2, "h": 1, "size": 1.6, "price": 110 },
+    { "id": "bibliotheque", "name": "Bibliothèque à sacs", "image": "assets/home/bibliotheque.webp", "w": 2, "h": 1, "size": 1.6, "price": 100 },
+    { "id": "frigo", "name": "Frigo rétro", "image": "assets/home/frigo.webp", "w": 1, "h": 1, "size": 0.95, "price": 75 },
+    { "id": "neon-coeur", "name": "Néon cœur", "image": "assets/home/neon-coeur.webp", "w": 1, "h": 1, "size": 1.0, "price": 85 },
+    { "id": "tele", "name": "Télé rose", "image": "assets/home/tele.webp", "w": 2, "h": 1, "size": 2.0, "price": 130 },
+    { "id": "bureau", "name": "Bureau de créatrice", "image": "assets/home/bureau.webp", "w": 2, "h": 2, "size": 2.0, "price": 150 },
+    { "id": "fauteuil-oeuf", "name": "Fauteuil œuf", "image": "assets/home/fauteuil-oeuf.webp", "w": 1, "h": 1, "size": 1.15, "price": 160 }
+  ]
+}

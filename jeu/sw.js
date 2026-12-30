@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.3.0";
+const VERSION = "0.4.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -33,6 +33,24 @@ const PRECACHE = [
   "assets/city/palmier.webp",
   "assets/city/studio.webp",
   "assets/city/voiture.webp",
+  "assets/home/bibliotheque.webp",
+  "assets/home/bureau.webp",
+  "assets/home/canape.webp",
+  "assets/home/coiffeuse.webp",
+  "assets/home/fauteuil-oeuf.webp",
+  "assets/home/frigo.webp",
+  "assets/home/lampadaire.webp",
+  "assets/home/lit.webp",
+  "assets/home/mannequin.webp",
+  "assets/home/miroir.webp",
+  "assets/home/neon-coeur.webp",
+  "assets/home/plante.webp",
+  "assets/home/portant.webp",
+  "assets/home/pouf.webp",
+  "assets/home/table-basse.webp",
+  "assets/home/tapis-coeur.webp",
+  "assets/home/tapis-zebre.webp",
+  "assets/home/tele.webp",
   "assets/icons/icon-180.png",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
@@ -50,6 +68,7 @@ const PRECACHE = [
   "data/career.json",
   "data/characters.json",
   "data/city.json",
+  "data/home.json",
   "data/minigames.json",
   "data/missions.json",
   "data/outfits.json",
@@ -61,6 +80,7 @@ const PRECACHE = [
   "js/scenes/TitleScene.js",
   "js/systems/career.js",
   "js/systems/content.js",
+  "js/systems/home.js",
   "js/systems/merge.js",
   "js/systems/pathfinding.js",
   "js/systems/rewards.js",
@@ -79,6 +99,7 @@ const PRECACHE = [
   "js/ui/places/agency.js",
   "js/ui/places/atelier.js",
   "js/ui/places/cafe.js",
+  "js/ui/places/deco.js",
   "js/ui/places/home.js",
   "js/ui/places/shop.js",
   "js/ui/places/studio.js",

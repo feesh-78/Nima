@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -17,6 +17,8 @@ const MIGRATIONS = {
   1: (s) => ({ ...s, version: 2, ...startingStyle() }),
   // v2 → v3 : arrivée de la ville, de la carrière, de l'histoire et des mini-jeux.
   2: (s) => ({ ...s, version: 3, ...startingCareer() }),
+  // v3 → v4 : arrivée de la déco de l'appartement (créée à la première visite).
+  3: (s) => ({ ...s, version: 4, home: null }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -36,6 +38,7 @@ function startingCareer() {
     daily: { day: null, missions: {} }, // missions du jour : meilleures étoiles
     missionsDone: {}, // missions de l'histoire : meilleures étoiles
     pos: null, // position dans la ville
+    home: null, // déco de l'appartement, créée à la première visite
   };
 }
 
@@ -122,6 +125,12 @@ export function startSession(save) {
 
 export function canAfford(save, outfit) {
   return save.wallet.coins >= outfit.price;
+}
+
+/* Retire des pièces (achat de meuble, de papier peint…). */
+export function spendCoins(save, amount) {
+  if (save.wallet.coins < amount) throw new Error("pas encore assez de pièces");
+  return { ...save, wallet: { ...save.wallet, coins: save.wallet.coins - amount } };
 }
 
 /* Achète une tenue (objet de data/outfits.json). Lève une erreur claire sinon. */

@@ -13,7 +13,7 @@ import { playDialogue, showModal, showReward } from "./ui/overlays.js";
 import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
 
-const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story"];
+const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home"];
 
 async function fetchJson(name) {
   const res = await fetch(`data/${name}.json`);
@@ -40,6 +40,7 @@ export const game = {
       missions: c.missions,
       minigames: c.minigames,
       story: c.story,
+      home: c.home,
     };
     return this.content;
   },

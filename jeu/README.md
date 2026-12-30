@@ -26,14 +26,23 @@ sw.js                 → fonctionnement hors ligne (liste des fichiers à garde
 manifest.webmanifest  → nom et icône de l'app
 css/game.css          → le style (couleurs et polices dans :root)
 js/main.js            → démarrage
-js/scenes/            → décors et scènes Phaser
-js/ui/                → écrans HTML (accueil, nouvelle partie…)
-js/systems/           → sauvegarde et règles du jeu
-data/outfits.json     → ⭐ le catalogue des tenues (nom, style, prix, image)
-assets/outfits/       → les illustrations des tenues (PNG transparent)
+js/game.js            → chef d'orchestre (contenu, récompenses, grades, histoire)
+js/scenes/            → scènes Phaser (écran titre, ville)
+js/ui/                → interface (app.js, dialogues, popups)
+js/ui/places/         → un module par lieu de la ville
+js/ui/games/          → mini-jeux
+js/systems/           → règles du jeu et sauvegarde (sans affichage, testées)
+data/                 → ⭐ tout le contenu : tenues, ville, missions, histoire, meubles…
+assets/               → images (tenues, ville, personnages, meubles)
 vendor/               → Phaser 3.90.0 (copie locale pour le hors ligne)
 tests/                → tests automatiques
 ```
+
+Pour ajouter une tenue, une mission, un meuble ou une étape d'histoire : voir la
+section 12 de [`docs/PROMPT-JEU-MODE.md`](../docs/PROMPT-JEU-MODE.md).
+
+Deux fichiers ne servent plus et peuvent être supprimés : `js/ui/screens.js` et
+`js/systems/content.js` (ancienne interface de la version 0.2).
 
 ## ⚠️ Règles pour toute modification
 
