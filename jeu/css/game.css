@@ -1292,3 +1292,6 @@ body {
 }
 
 .tab.is-active { background: var(--hot); color: #fff; box-shadow: 0 3px 0 #9c0d5a; }
+
+/* Logo : laisse de la place au jambage du « y » */
+.logo-title { padding: 0.04em 0.08em 0.2em; }

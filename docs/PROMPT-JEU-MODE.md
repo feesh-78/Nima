@@ -126,14 +126,29 @@ Une réussite donne de 1 à 3 étoiles :
 glossy, silhouette fine, plateformes, cheveux volumineux et brillants. Interface
 glam : violet nuit, rose fluo, paillettes, boutons « bonbon » brillants, logo chromé.
 
-- **L'héroïne** est métisse (peau caramel, longs cheveux bruns bouclés avec mèches
+**Tout le travail de design se fait dans Figma** (demande du commanditaire), dans le
+fichier « Nini City — Direction artistique » :
+https://www.figma.com/design/mRQVbNQhYNbkomNJHsm1xX
+On y trouve la planche de DA (palette, typographies, composants, principes) et tous
+les visuels du jeu rangés par sections.
+
+- **L'héroïne** est métisse (peau caramel, très longs cheveux bruns ondulés avec mèches
   caramel, yeux marron). Son visage doit rester **identique** sur toutes les images.
-- **Les tenues** sont des **illustrations complètes** de l'héroïne (pas de calques),
-  générées par IA avec l'outil d'images Canva, **en donnant toujours l'image de
-  référence** (`canva` de la tenue « basique » dans `data/outfits.json`, fond retiré :
-  MAHYZlovxfg ; image d'origine avec fond : MAHYZr503mI) pour garder le même visage.
-  Fond retiré ensuite (outil « remove background »), image en PNG transparent.
-- **Variété des styles** : classe, chic, décontracté, preppy, soirée, Y2K, sport…
+  L'image de référence en haute définition est dans `docs/sources-hd/heroine-reference.png`.
+- **Les tenues** sont des **illustrations complètes** de l'héroïne (pas de calques).
+  Il y en a 10 : 4 illustrations d'origine et 6 variantes de couleur.
+  - Les variantes sont fabriquées par **recoloration** du vêtement seulement
+    (`tools/recolor-outfit.py` + `tools/recolor-variants.json`) : le personnage reste
+    exactement le même. C'est la méthode à privilégier pour ajouter des tenues.
+  - ⚠️ Le générateur d'images de Figma (`generate_image`) **ne prend pas d'image de
+    référence** : une tenue générée de zéro donne un autre visage (essai gardé dans
+    la section « Essais » du fichier Figma). Pour une tenue vraiment nouvelle, il faut
+    un outil qui accepte une image de référence, avec l'accord du commanditaire.
+- **La ville, le décor, les meubles et les habitants** sont générés dans Figma
+  (`generate_image`, modèle `gpt-image-2.5-sunburst`), en vue de dessus légèrement
+  plongeante, sur fond vert uni ou transparent, puis détourés avec
+  `tools/chroma-key.py` (une image) ou `tools/split-sheet.py` (une planche).
+- **Variété des styles** : décontracté, rock, preppy, classe, soirée…
   Pas uniquement des looks provocants.
 - Toujours noter la source de chaque image dans `jeu/CREDITS.md`.
 
@@ -161,19 +176,24 @@ jeu/
   css/                    → styles de l'interface
   js/
     main.js               → démarrage
-    scenes/               → scènes Phaser (ville, appartement, mini-jeux)
-    ui/                   → écrans HTML (dressing, boutique, dialogues, menus)
-    systems/              → sauvegarde, sync cloud, économie, missions, notation
+    game.js               → chef d'orchestre : contenu, récompenses, grades, histoire
+    scenes/               → scènes Phaser (écran titre, ville)
+    ui/                   → interface HTML (app.js, dialogues et popups)
+    ui/places/            → un module par lieu (chez toi, boutiques, agence, café…)
+    ui/games/             → mini-jeux (memory, rush, shooting)
+    systems/              → règles du jeu, sans affichage (testées par `npm test`)
   data/                   → ⭐ TOUT LE CONTENU (JSON)
-    items.json            → vêtements et accessoires (calques, couleurs, étiquettes de style, prix)
-    furniture.json        → meubles
-    shops.json            → boutiques et leur stock
-    characters.json       → personnages
-    missions.json         → missions
-    chapters/             → un fichier par chapitre d'histoire
-    map.json              → lieux de la ville et conditions de déblocage
-  assets/                 → images, sprites, SVG
+    outfits.json          → tenues (style, couleurs, prix, boutique, image)
+    city.json             → plan de la ville : rues, lieux, décor, grade requis
+    characters.json       → personnages et portraits
+    career.json           → grades et étoiles nécessaires
+    missions.json         → missions de style (thème, styles et couleur attendus)
+    minigames.json        → réglages des mini-jeux et de l'atelier
+    story.json            → objectifs de l'histoire et dialogues
+    home.json             → meubles, murs et sols de l'appartement
+  assets/                 → images (tenues, ville, personnages, meubles)
   tests/                  → tests automatiques
+tools/                    → préparation des images (détourage, découpe, recoloration)
 ```
 
 ### 6.3 Sauvegarde et synchronisation (important)
@@ -279,23 +299,50 @@ Mission de l'agent, dans l'ordre :
 - [x] **Phase 0 : Fondations** (v0.1.0) : écran titre animé, nouvelle partie avec prénom,
       sauvegarde automatique sur le téléphone, fonctionnement hors ligne, aide
       d'installation sur l'écran d'accueil, bandeau de mise à jour, 11 tests.
-- [x] **Phase 1 : Héroïne, dressing et boutique** (v0.2.0) : héroïne illustrée,
-      4 tenues (1 offerte, 3 en boutique), dressing, achat avec les pièces, cadeau du
-      jour (+30 pièces), interface glam. ⚠️ Les images sont encore des aperçus en basse
-      définition (133 × 200) : à remplacer par les versions HD dès que l'accès réseau
-      à Canva est ouvert.
+- [x] **Phase 1 : Héroïne, dressing et boutique** (v0.2.x) : héroïne illustrée en
+      haute définition, dressing, achat avec les pièces, cadeau du jour (+30 pièces),
+      interface glam.
+- [x] **Phases 2 à 5 : la ville, les boutiques, les missions et les mini-jeux** (v0.3.0) :
+      - ville vue de dessus (9 lieux, déplacement au toucher, lieux verrouillés par grade) ;
+      - 3 boutiques et 10 tenues ;
+      - missions de style à l'Agence (3 missions du jour + mission de l'histoire) ;
+      - carrière en 7 grades ;
+      - histoire, chapitre 1 : 8 objectifs, dialogues avec Inès, Madame Colette,
+        Victoire et Sacha ;
+      - 4 mini-jeux : Memory (café), Rush des soldes (boutique), Shooting photo
+        (studio), Atelier de fusion avec commandes et énergie.
+- [x] **Phase 6 : l'appartement** (v0.4.0) : pièce sur grille 7 × 7, 18 meubles,
+      5 murs et 4 sols, achat, pose, déplacement au doigt, retournement, rangement.
+- [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
+      faut l'URL du projet et la clé publique.
+- [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
+
+Idées pour la suite (non commencées) : chapitre 2 de l'histoire, Palais des Défilés
+(lieu déjà sur la carte, verrouillé), habitants qui se promènent en ville, nouvelles
+tenues, export / import de la sauvegarde, sons (non voulus pour l'instant).
+
+## 12. Ajouter du contenu (guide rapide, aussi pour l'agent de nuit)
+
+Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la cohérence.
+
+| Pour ajouter… | Fichier | À savoir |
+|---|---|---|
+| une tenue | `outfits.json` | `tags` = styles (`decontracte`, `rock`, `preppy`, `chic`, `classe`, `soiree`), `colors`, `shop` (`boutique`, `friperie`, `luxe`), image 800 × 1200 en WebP préparée avec `tools/prepare-character.py` ou `tools/recolor-outfit.py` |
+| une mission | `missions.json` | `styles` (2 points), `okStyles` (1 point), `color` facultative (1 point). Le test vérifie qu'une tenue du jeu permet les 3 étoiles |
+| une étape d'histoire | `story.json` | une entrée dans `steps` (objectif + récompense) et ses dialogues dans `dialogues`. Types d'objectif : voir `js/systems/story.js` |
+| un personnage | `characters.json` | portrait détouré dans `assets/characters/` |
+| un lieu | `city.json` | sprite dans `assets/city/`, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
+| un meuble | `home.json` | `w` × `h` = cases occupées, `size` = largeur de l'image en cases, `flat` pour un tapis |
+| un grade | `career.json` | `xp` = étoiles nécessaires |
+
+Après toute modification : augmenter la version (`js/version.js` et `sw.js`), ajouter
+les nouveaux fichiers à `PRECACHE` dans `sw.js`, lancer `npm test`.
 
 ---
 
-## ▶️ Prompt de démarrage (à copier pour lancer la phase 0)
+## ▶️ Prompt pour continuer
 
-> Lis `docs/PROMPT-JEU-MODE.md` en entier. Réalise la **phase 0 (Fondations)** dans le
-> dossier `jeu/` : PWA installable sur iPhone, Phaser 3 copié dans `jeu/vendor/`, écran titre aux couleurs « Pastel chic », sauvegarde locale
-> versionnée dans IndexedDB, fonctionnement hors ligne, un premier test `node --test`.
-> Ne touche pas aux autres pages du site. Quand c'est fini, commit, push, puis
-> explique-moi en français simple comment tester sur iPhone.
-
-Pour les phases suivantes :
-
-> Lis `docs/PROMPT-JEU-MODE.md`, regarde où en est le dossier `jeu/`, puis réalise
-> la **phase N**. Même règles : testable sur iPhone, tests qui passent, résumé simple.
+> Lis `docs/PROMPT-JEU-MODE.md` en entier, puis regarde où en est le dossier `jeu/`
+> (section 11). Réalise ensuite : **[décris ici ce que tu veux ajouter]**.
+> Règles : contenu dans `jeu/data/`, visuels créés dans Figma (section 5), testable
+> sur iPhone, `npm test` qui passe, résumé en français simple à la fin.
