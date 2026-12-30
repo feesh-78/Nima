@@ -5,6 +5,7 @@ import { wearOutfit, giftAvailable, claimDailyGift, DAILY_GIFT_COINS } from "../
 import { delegate, buzz, escapeHtml } from "../dom.js";
 import { toast } from "../toast.js";
 import { showReward } from "../overlays.js";
+import { openDeco } from "./deco.js";
 
 function renderHome(view) {
   const save = game.save;
@@ -17,11 +18,11 @@ function renderHome(view) {
       <div class="podium"></div>
     </div>
     <p class="hub-caption">Tenue du jour : ${escapeHtml(worn.name)}</p>
-    <nav class="hub-menu hub-menu--two">
+    <nav class="hub-menu">
       <button class="menu-btn" data-action="wardrobe"><span>👗</span>Dressing</button>
-      <button class="menu-btn${giftAvailable(save) ? " has-badge" : ""}" data-action="gift"><span>🎁</span>Cadeau du jour</button>
-    </nav>
-    <p class="hub-soon">🛋️ Bientôt : la déco de ton appartement.</p>`;
+      <button class="menu-btn" data-action="deco"><span>🛋️</span>Déco</button>
+      <button class="menu-btn${giftAvailable(save) ? " has-badge" : ""}" data-action="gift"><span>🎁</span>Cadeau</button>
+    </nav>`;
 }
 
 function renderWardrobe(view, selectedId) {
@@ -55,6 +56,7 @@ export const homePlace = {
     view.body.dataset.bound = "1";
     delegate(view.body, {
       wardrobe: () => renderWardrobe(view, game.save.outfit),
+      deco: () => openDeco(view, () => view.home()),
       select: (el) => renderWardrobe(view, el.dataset.outfit),
       wear: () => {
         const id = view.body.dataset.selected;

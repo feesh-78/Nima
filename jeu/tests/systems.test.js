@@ -198,3 +198,49 @@ test("sauvegarde v3 : récompenses, mini-jeux, missions, migration", () => {
   assert.equal(migrated.xp, 0);
   assert.equal(migrated.story.step, 0);
 });
+
+test("déco : placer, déplacer, ranger, tapis sous les meubles", async () => {
+  const home = await import("../js/systems/home.js");
+  const cfg = read("home.json");
+  let h = home.createHome(cfg);
+  assert.ok(home.isValidHome(h, cfg));
+  assert.deepEqual(home.stored(h), []);
+  // le lit occupe (0,0)-(1,1) : on ne peut pas poser un meuble dessus
+  assert.ok(!home.canPlace(h, cfg, "pouf", 1, 1));
+  assert.ok(home.canPlace(h, cfg, "pouf", 2, 0));
+  // un meuble peut aller sur un tapis, pas deux tapis l'un sur l'autre
+  assert.ok(home.canPlace(h, cfg, "pouf", 2, 3));
+  assert.ok(!home.canPlace(h, cfg, "tapis-zebre", 3, 4));
+  // hors de la pièce
+  assert.ok(!home.canPlace(h, cfg, "canape", 6, 0));
+  assert.equal(home.placeItem(h, cfg, "canape").error, "not-owned");
+  h = home.addFurniture(h, "canape");
+  assert.deepEqual(home.stored(h), ["canape"]);
+  const placed = home.placeItem(h, cfg, "canape");
+  assert.deepEqual({ x: h.placed.length, spot: [placed.home.placed[3].x, placed.home.placed[3].y] }, { x: 3, spot: [2, 0] });
+  h = placed.home;
+  assert.equal(home.placeItem(h, cfg, "canape").error, "already");
+  assert.equal(home.moveItem(h, cfg, 3, 0, 0).error, "blocked");
+  h = home.moveItem(h, cfg, 3, 3, 5).home;
+  assert.equal(h.placed[3].y, 5);
+  h = home.flipItem(h, 3);
+  assert.equal(h.placed[3].flip, true);
+  h = home.storeItem(h, 3);
+  assert.deepEqual(home.stored(h), ["canape"]);
+  h = home.applyStyle(h, "wall", "lilas");
+  assert.equal(h.wall, "lilas");
+  assert.deepEqual(h.walls, ["rose", "lilas"]);
+});
+
+test("déco : chaque meuble du catalogue a son image et tient dans la pièce", async () => {
+  const { existsSync } = await import("node:fs");
+  const cfg = read("home.json");
+  const ids = cfg.furniture.map((f) => f.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const f of cfg.furniture) {
+    assert.ok(existsSync(new URL(`../${f.image}`, import.meta.url)), `image manquante : ${f.image}`);
+    assert.ok(f.w >= 1 && f.h >= 1 && f.w <= cfg.room.cols && f.h <= cfg.room.rows, f.id);
+    assert.ok(Number.isInteger(f.price) && f.price >= 0, f.id);
+  }
+  for (const p of cfg.starter.placed) assert.ok(ids.includes(p.item));
+});
