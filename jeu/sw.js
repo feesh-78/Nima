@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.6.1";
+const VERSION = "0.7.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -85,6 +85,7 @@ const PRECACHE = [
   "js/systems/career.js",
   "js/systems/content.js",
   "js/systems/home.js",
+  "js/systems/match3.js",
   "js/systems/merge.js",
   "js/systems/pathfinding.js",
   "js/systems/rewards.js",
@@ -96,6 +97,7 @@ const PRECACHE = [
   "js/ui/app.js",
   "js/ui/dom.js",
   "js/ui/games/common.js",
+  "js/ui/games/match3.js",
   "js/ui/games/memory.js",
   "js/ui/games/rush.js",
   "js/ui/games/shooting.js",
@@ -134,7 +136,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Le jeu demande la mise à jour quand Nima touche « Mettre à jour ».
+// Le jeu demande la mise à jour (tout seul sur l'écran d'accueil, ou quand on touche « Mettre à jour »).
 self.addEventListener("message", (event) => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
 });

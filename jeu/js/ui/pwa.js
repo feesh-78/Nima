@@ -1,7 +1,7 @@
 /* =======================================================================
    Tout ce qui fait de Nini City une « vraie app » sur iPhone :
    - le service worker (fonctionnement hors connexion),
-   - le bandeau « Nouvelle version disponible »,
+   - les mises à jour automatiques (bandeau seulement si une partie est en cours),
    - l'aide « Ajoute le jeu à ton écran d'accueil »,
    - l'indicateur hors ligne.
    ======================================================================= */
@@ -25,11 +25,29 @@ function initServiceWorker() {
   const firstInstall = !navigator.serviceWorker.controller;
 
   navigator.serviceWorker.register("sw.js").then((reg) => {
-    const offerUpdate = (worker) => {
-      $("#update-banner").hidden = false;
-      $("#btn-update").onclick = () => worker.postMessage("SKIP_WAITING");
+    // Une nouvelle version s'installe toute seule : tout de suite si on est sur l'écran
+    // d'accueil, sinon dès qu'on y revient ou qu'on quitte l'app (pour ne pas couper une partie).
+    let pending = null;
+    const apply = () => {
+      const worker = pending;
+      pending = null;
+      worker?.postMessage("SKIP_WAITING");
     };
-    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+    const onTitle = () => $("#screen-title")?.classList.contains("is-active");
+    const offerUpdate = (worker) => {
+      pending = worker;
+      if (onTitle()) {
+        toast("Mise à jour de Nini City… ✨");
+        apply();
+        return;
+      }
+      $("#update-banner").hidden = false;
+      $("#btn-update").onclick = apply;
+    };
+    setInterval(() => { if (pending && onTitle()) apply(); }, 2500);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden" && pending) setTimeout(apply, 600); // la partie est déjà enregistrée
+    });
     reg.addEventListener("updatefound", () => {
       const worker = reg.installing;
       worker?.addEventListener("statechange", () => {

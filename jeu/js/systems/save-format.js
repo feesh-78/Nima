@@ -192,8 +192,14 @@ export function recordGame(save, gameId, stars) {
   const prev = save.games[gameId] || { plays: 0, best: 0 };
   return {
     ...save,
-    games: { ...save.games, [gameId]: { plays: prev.plays + 1, best: Math.max(prev.best, stars) } },
+    games: { ...save.games, [gameId]: { ...prev, plays: (prev.plays || 0) + 1, best: Math.max(prev.best || 0, stars) } },
   };
+}
+
+/* Garde une information propre à un mini-jeu (par exemple le niveau atteint). */
+export function setGameField(save, gameId, fields) {
+  const prev = save.games[gameId] || { plays: 0, best: 0 };
+  return { ...save, games: { ...save.games, [gameId]: { ...prev, ...fields } } };
 }
 
 /* Meilleures étoiles d'une mission : aujourd'hui (missions du jour) ou pour toujours (histoire). */
