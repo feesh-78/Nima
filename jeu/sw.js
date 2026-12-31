@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.4.1";
+const VERSION = "0.5.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -76,6 +76,7 @@ const PRECACHE = [
   "index.html",
   "js/game.js",
   "js/main.js",
+  "js/scenes/City3D.js",
   "js/scenes/CityScene.js",
   "js/scenes/TitleScene.js",
   "js/systems/career.js",
@@ -109,6 +110,7 @@ const PRECACHE = [
   "js/version.js",
   "manifest.webmanifest",
   "vendor/phaser-3.90.0.min.js",
+  "vendor/three-0.160.0.module.min.js",
 ];
 
 self.addEventListener("install", (event) => {

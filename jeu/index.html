@@ -26,6 +26,10 @@
   <!-- Décor animé (Phaser) -->
   <div id="game" aria-hidden="true"></div>
 
+  <!-- La ville en 3D (Three.js) et les étiquettes de ses lieux -->
+  <canvas id="city3d" aria-hidden="true" hidden></canvas>
+  <div id="city-labels" aria-hidden="true" hidden></div>
+
   <!-- Interface -->
   <main id="ui">
     <div class="pill" id="offline-pill" hidden>📴 Hors ligne</div>
@@ -91,6 +95,7 @@
           <span class="objective-text" id="objective-text"></span>
           <span class="objective-go">›</span>
         </button>
+        <button class="icon-btn" id="btn-zoom" aria-label="Voir de plus haut ou de plus près">🔍</button>
         <button class="icon-btn" id="btn-menu" aria-label="Menu">☰</button>
       </div>
     </section>

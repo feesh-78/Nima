@@ -24,6 +24,8 @@ export function buildGrid(city) {
   };
   city.places.forEach((p) => block(footprint(p)));
   city.decor.filter((d) => d.solid).forEach((d) => block(footprint(d, 0.3)));
+  // les arbres : un petit obstacle rond autour du tronc
+  (city.trees || []).forEach((t) => block({ x: t.x - 16, y: t.y - 22, w: 32, h: 28 }));
   return { cols, rows, tile, blocked };
 }
 

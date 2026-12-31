@@ -1,6 +1,7 @@
 /* =======================================================================
    Le chef d'orchestre du jeu : contenu (data/), partie en cours,
-   récompenses, grades, histoire, et lien avec la ville (Phaser).
+   récompenses, grades, histoire, et lien avec la ville (3D avec Three.js,
+   ou 2D avec Phaser en secours).
    ======================================================================= */
 
 /* global Phaser */
@@ -12,6 +13,7 @@ import { currentStep, completedStep, advance, markIntroSeen } from "./systems/st
 import { playDialogue, showModal, showReward } from "./ui/overlays.js";
 import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
+import { City3D } from "./scenes/City3D.js";
 
 const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home"];
 
@@ -102,36 +104,58 @@ export const game = {
 
   /* ---------- Ville ---------- */
 
-  cityScene() {
-    const scene = this.phaser?.scene.getScene("city");
-    return scene && scene.sys.isActive() ? scene : null;
-  },
+  /* La ville est en 3D (Three.js). Si le téléphone ne sait pas l'afficher,
+     on revient à la ville en 2D (Phaser). */
+  city3d: null,
+  use3d: City3D.supported(),
 
   cityState() {
     return { rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos };
   },
 
-  startCity() {
+  async startCity() {
     this.phaser.scene.stop("title");
+    if (this.use3d) {
+      try {
+        this.city3d ??= new City3D(document.querySelector("#city3d"), document.querySelector("#city-labels"));
+        await this.city3d.start(this.content.city, this.bridge, this.cityState());
+        this.phaser.loop.sleep(); // l'écran titre (Phaser) se repose pendant qu'on est en ville
+        document.querySelector("#game").hidden = true;
+        return;
+      } catch (err) {
+        console.error("[ville 3D] indisponible, retour à la ville en 2D :", err);
+        this.use3d = false;
+        this.city3d?.stop();
+      }
+    }
     this.phaser.scene.start("city", { city: this.content.city, bridge: this.bridge, state: this.cityState() });
   },
 
   startTitle() {
+    this.city3d?.stop();
+    document.querySelector("#game").hidden = false;
+    this.phaser.loop.wake();
     this.phaser.scene.stop("city");
     if (!this.phaser.scene.isActive("title")) this.phaser.scene.start("title");
   },
 
   pauseCity() {
-    if (this.phaser.scene.isActive("city")) this.phaser.scene.pause("city");
+    if (this.use3d) this.city3d?.pause();
+    else if (this.phaser.scene.isActive("city")) this.phaser.scene.pause("city");
   },
 
   resumeCity() {
-    if (this.phaser.scene.isPaused("city")) this.phaser.scene.resume("city");
+    if (this.use3d) this.city3d?.resume();
+    else if (this.phaser.scene.isPaused("city")) this.phaser.scene.resume("city");
     this.syncCity();
   },
 
   syncCity() {
-    this.phaser?.scene.getScene("city")?.refresh?.(this.cityState());
+    if (this.use3d) {
+      if (this.city3d?.built) this.city3d.refresh(this.cityState());
+    } else {
+      this.phaser?.scene.getScene("city")?.refresh?.(this.cityState());
+    }
   },
 
   /* ---------- Récompenses et grades ---------- */
