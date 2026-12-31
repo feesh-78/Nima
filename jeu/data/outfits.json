@@ -92,6 +92,67 @@
       }
     },
     {
+      "id": "basique-menthe",
+      "name": "Jean & t-shirt menthe",
+      "style": "Décontracté",
+      "tags": [
+        "decontracte"
+      ],
+      "colors": [
+        "vert",
+        "bleu"
+      ],
+      "price": 45,
+      "shop": "friperie",
+      "image": "assets/outfits/basique-menthe.webp",
+      "look": {
+        "top": {
+          "type": "tee",
+          "color": "#8fe6bd",
+          "crop": true
+        },
+        "bottom": {
+          "type": "flare",
+          "color": "#8fb8e8"
+        },
+        "shoes": {
+          "type": "sneakers",
+          "color": "#ffffff"
+        }
+      }
+    },
+    {
+      "id": "rock-rouge",
+      "name": "Jean anthracite & top rouge",
+      "style": "Rock",
+      "tags": [
+        "rock",
+        "decontracte"
+      ],
+      "colors": [
+        "noir",
+        "rouge"
+      ],
+      "price": 60,
+      "shop": "friperie",
+      "image": "assets/outfits/rock-rouge.webp",
+      "look": {
+        "top": {
+          "type": "tee",
+          "color": "#ff5466",
+          "crop": true
+        },
+        "bottom": {
+          "type": "flare",
+          "color": "#3d3d48"
+        },
+        "shoes": {
+          "type": "sneakers",
+          "color": "#ffffff"
+        }
+      }
+    },
+    {
       "id": "preppy",
       "name": "Preppy chic",
       "style": "Preppy",
@@ -161,6 +222,74 @@
       }
     },
     {
+      "id": "preppy-bleu",
+      "name": "Preppy bleu ciel",
+      "style": "Preppy",
+      "tags": [
+        "preppy",
+        "chic"
+      ],
+      "colors": [
+        "bleu"
+      ],
+      "price": 70,
+      "shop": "friperie",
+      "image": "assets/outfits/preppy-bleu.webp",
+      "look": {
+        "top": {
+          "type": "sweater",
+          "color": "#a9ccff"
+        },
+        "bottom": {
+          "type": "skirt",
+          "color": "#7f9fd0",
+          "color2": "#4a5f96"
+        },
+        "socks": "#ffffff",
+        "shoes": {
+          "type": "loafers",
+          "color": "#5a2d1a"
+        },
+        "extras": {
+          "headband": "#e0b354"
+        }
+      }
+    },
+    {
+      "id": "preppy-lilas",
+      "name": "Preppy lilas",
+      "style": "Preppy",
+      "tags": [
+        "preppy",
+        "chic"
+      ],
+      "colors": [
+        "lilas"
+      ],
+      "price": 80,
+      "shop": "boutique",
+      "image": "assets/outfits/preppy-lilas.webp",
+      "look": {
+        "top": {
+          "type": "sweater",
+          "color": "#cdb0f5"
+        },
+        "bottom": {
+          "type": "skirt",
+          "color": "#a98ad6",
+          "color2": "#6f559e"
+        },
+        "socks": "#ffffff",
+        "shoes": {
+          "type": "loafers",
+          "color": "#5a2d1a"
+        },
+        "extras": {
+          "headband": "#e0b354"
+        }
+      }
+    },
+    {
       "id": "classe",
       "name": "Trench & escarpins",
       "style": "Classe",
@@ -215,6 +344,74 @@
           "color": "#ffe3f0"
         },
         "coat": "#f08cc0",
+        "bottom": {
+          "type": "slim",
+          "color": "#1c1420"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#1c1420"
+        },
+        "extras": {
+          "bag": "#1c1420"
+        }
+      }
+    },
+    {
+      "id": "classe-lilas",
+      "name": "Trench lilas",
+      "style": "Classe",
+      "tags": [
+        "classe",
+        "chic"
+      ],
+      "colors": [
+        "lilas",
+        "noir"
+      ],
+      "price": 125,
+      "shop": "boutique",
+      "image": "assets/outfits/classe-lilas.webp",
+      "look": {
+        "top": {
+          "type": "blouse",
+          "color": "#efe3ff"
+        },
+        "coat": "#b996ec",
+        "bottom": {
+          "type": "slim",
+          "color": "#1c1420"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#1c1420"
+        },
+        "extras": {
+          "bag": "#1c1420"
+        }
+      }
+    },
+    {
+      "id": "classe-rouge",
+      "name": "Trench rouge",
+      "style": "Classe",
+      "tags": [
+        "classe",
+        "chic"
+      ],
+      "colors": [
+        "rouge",
+        "noir"
+      ],
+      "price": 130,
+      "shop": "boutique",
+      "image": "assets/outfits/classe-rouge.webp",
+      "look": {
+        "top": {
+          "type": "blouse",
+          "color": "#ffd9de"
+        },
+        "coat": "#d9404f",
         "bottom": {
           "type": "slim",
           "color": "#1c1420"
@@ -313,6 +510,70 @@
         "bottom": {
           "type": "gown",
           "color": "#128a66"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#e0b354"
+        },
+        "extras": {
+          "clutch": "#e0b354",
+          "hoops": "#e0b354"
+        }
+      }
+    },
+    {
+      "id": "soiree-rose",
+      "name": "Robe de soirée fuchsia",
+      "style": "Soirée",
+      "tags": [
+        "soiree"
+      ],
+      "colors": [
+        "rose"
+      ],
+      "price": 240,
+      "shop": "luxe",
+      "image": "assets/outfits/soiree-rose.webp",
+      "look": {
+        "top": {
+          "type": "bustier",
+          "color": "#c2258a"
+        },
+        "bottom": {
+          "type": "gown",
+          "color": "#c2258a"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#e0b354"
+        },
+        "extras": {
+          "clutch": "#e0b354",
+          "hoops": "#e0b354"
+        }
+      }
+    },
+    {
+      "id": "soiree-nuit",
+      "name": "Robe de soirée bleu nuit",
+      "style": "Soirée",
+      "tags": [
+        "soiree"
+      ],
+      "colors": [
+        "bleu"
+      ],
+      "price": 260,
+      "shop": "luxe",
+      "image": "assets/outfits/soiree-nuit.webp",
+      "look": {
+        "top": {
+          "type": "bustier",
+          "color": "#27409e"
+        },
+        "bottom": {
+          "type": "gown",
+          "color": "#27409e"
         },
         "shoes": {
           "type": "heels",

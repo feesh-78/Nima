@@ -262,5 +262,90 @@
         }
       }
     ]
+  },
+  "clients": {
+    "title": "Conseil cliente",
+    "place": "boutique",
+    "emoji": "💁",
+    "count": 3,
+    "tries": 3,
+    "stars": {
+      "three": 4,
+      "two": 6
+    },
+    "names": [
+      "Camille",
+      "Léna",
+      "Maya",
+      "Jade",
+      "Zoé",
+      "Inaya",
+      "Louise",
+      "Chloé",
+      "Aïcha",
+      "Manon",
+      "Sofia",
+      "Élise",
+      "Yasmine",
+      "Clara",
+      "Nour",
+      "Juliette"
+    ],
+    "avatars": [
+      "👩🏻",
+      "👩🏼",
+      "👩🏽",
+      "👩🏾",
+      "👩🏿",
+      "👱🏻‍♀️",
+      "👱🏽‍♀️",
+      "👩🏻‍🦰",
+      "👩🏽‍🦱",
+      "👩🏾‍🦱",
+      "👩🏼‍🦳",
+      "🧕🏽",
+      "👵🏼",
+      "👩🏻‍🦱"
+    ],
+    "occasions": {
+      "decontracte": [
+        "un pique-nique au parc",
+        "une journée shopping entre copines",
+        "un dimanche tranquille en ville"
+      ],
+      "rock": [
+        "un concert ce soir",
+        "un festival de musique",
+        "la répétition de mon groupe"
+      ],
+      "preppy": [
+        "ma rentrée à la fac",
+        "une visite de bibliothèque ancienne",
+        "un goûter chez ma grand-mère, très à cheval sur la tenue"
+      ],
+      "chic": [
+        "un vernissage",
+        "un déjeuner élégant en terrasse",
+        "un premier rendez-vous"
+      ],
+      "classe": [
+        "un entretien d'embauche",
+        "une réunion très importante",
+        "mon premier jour dans un grand bureau"
+      ],
+      "soiree": [
+        "un gala",
+        "le mariage de ma cousine, le soir",
+        "une avant-première sur tapis rouge"
+      ]
+    },
+    "styleHints": {
+      "decontracte": "décontracté",
+      "rock": "rock",
+      "preppy": "preppy",
+      "chic": "chic",
+      "classe": "classe",
+      "soiree": "de soirée"
+    }
   }
 }

@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.8.0";
+const VERSION = "0.9.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -54,15 +54,23 @@ const PRECACHE = [
   "assets/icons/icon-180.png",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png",
+  "assets/outfits/basique-menthe.webp",
   "assets/outfits/basique-noir.webp",
   "assets/outfits/basique-rose.webp",
   "assets/outfits/basique.webp",
+  "assets/outfits/classe-lilas.webp",
   "assets/outfits/classe-rose.webp",
+  "assets/outfits/classe-rouge.webp",
   "assets/outfits/classe.webp",
+  "assets/outfits/preppy-bleu.webp",
+  "assets/outfits/preppy-lilas.webp",
   "assets/outfits/preppy-rose.webp",
   "assets/outfits/preppy.webp",
+  "assets/outfits/rock-rouge.webp",
   "assets/outfits/soiree-bordeaux.webp",
   "assets/outfits/soiree-emeraude.webp",
+  "assets/outfits/soiree-nuit.webp",
+  "assets/outfits/soiree-rose.webp",
   "assets/outfits/soiree.webp",
   "css/game.css",
   "data/career.json",
@@ -84,6 +92,7 @@ const PRECACHE = [
   "js/scenes/character3d.js",
   "js/scenes/kit3d.js",
   "js/systems/career.js",
+  "js/systems/clients.js",
   "js/systems/content.js",
   "js/systems/friends.js",
   "js/systems/home.js",
@@ -98,6 +107,7 @@ const PRECACHE = [
   "js/systems/style.js",
   "js/ui/app.js",
   "js/ui/dom.js",
+  "js/ui/games/clients.js",
   "js/ui/games/common.js",
   "js/ui/games/match3.js",
   "js/ui/games/memory.js",
