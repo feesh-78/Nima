@@ -367,7 +367,16 @@ Mission de l'agent, dans l'ordre :
         (`js/systems/duel.js`, thèmes dans `minigames.json`).
       - Chapitre 3 « Le Palais des Défilés » : 8 étapes, de l'épreuve d'écoute en boutique au
         grand soir du défilé ; fin sur l'invitation à la Fashion Week.
-- [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
+- [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
+      - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
+        menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
+        écran d'accueil → « Retrouver ma partie avec un code ». Pas de compte ni de mot de passe.
+        Entre deux téléphones, on garde la partie dont le dernier vrai changement (`changedAt`)
+        est le plus récent ; hors connexion rien ne bloque, l'envoi se fait plus tard.
+      - Reste : créer le projet Supabase, y exécuter `docs/supabase-nini-city.sql`, puis
+        remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique (« anon »,
+        jamais la clé « service_role »). Tant que ce fichier est vide, la fonction est invisible.
+      - Vérifié seulement avec un faux serveur local, pas encore avec le vrai Supabase. : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
 

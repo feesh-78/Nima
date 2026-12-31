@@ -1653,3 +1653,33 @@ body {
 .duel-verdict.is-lose b { color: #c2385c; }
 .duel-verdict p { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
 .duel-verdict .duel-quote { font-style: italic; font-weight: 600; color: var(--ink-soft); }
+
+/* =======================================================================
+   SAUVEGARDE EN LIGNE
+   ======================================================================= */
+
+.cloud-code {
+  margin: 4px 0;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: #fff;
+  border: 2px dashed #ff9fd0;
+  font: 900 17px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.5px;
+  color: var(--magenta);
+  user-select: all;
+  -webkit-user-select: all;
+  word-break: break-all;
+}
+.cloud-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 12px;
+  border-radius: 16px;
+  border: 2px solid #ff9fd0;
+  background: #fff;
+  font: 900 16px ui-monospace, "SF Mono", Menlo, monospace;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}

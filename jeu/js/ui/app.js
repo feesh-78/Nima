@@ -11,6 +11,7 @@ import { chattedToday } from "../systems/friends.js";
 import { $, $$, showScreen, on, escapeHtml } from "./dom.js";
 import { showError, toast } from "./toast.js";
 import { showModal } from "./overlays.js";
+import { cloudSync } from "./cloud-sync.js";
 import { homePlace } from "./places/home.js";
 import { shopPlace } from "./places/shop.js";
 import { agencyPlace } from "./places/agency.js";
@@ -130,6 +131,65 @@ async function showFriends() {
   });
 }
 
+/* Sauvegarde en ligne : le code secret de la partie et l'état de la synchronisation. */
+async function showCloud() {
+  await saveManager.flush().catch(() => {});
+  const sent = await cloudSync.push();
+  const code = cloudSync.ensureCode();
+  const when = cloudSync.lastSync ? new Date(cloudSync.lastSync).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : null;
+  const status = cloudSync.lastError && !sent
+    ? "⚠️ Pas de connexion pour l'instant. Ta partie reste bien enregistrée sur ce téléphone et sera envoyée plus tard."
+    : when ? `✅ Partie enregistrée en ligne à ${when}.` : "Envoi en cours…";
+  const choice = await showModal({
+    className: "is-sheet",
+    emoji: "☁️",
+    title: "Sauvegarde en ligne",
+    html: `
+      <p class="modal-sub">${status}</p>
+      <p>Ton code de sauvegarde :</p>
+      <p class="cloud-code" id="cloud-code">${escapeHtml(code)}</p>
+      <p class="modal-sub">Note-le quelque part : il permet de retrouver ta partie sur un autre téléphone. Ne le donne à personne.</p>`,
+    buttons: [
+      { label: "Copier le code", value: "copy", primary: true },
+      { label: "Fermer", value: "close" },
+    ],
+  });
+  if (choice === "copy") {
+    try {
+      await navigator.clipboard.writeText(code);
+      toast("Code copié ✨");
+    } catch {
+      toast("Copie impossible : note le code à la main.");
+    }
+  }
+}
+
+/* Écran d'accueil : retrouver une partie avec son code. */
+async function restoreFromCode() {
+  const choice = await showModal({
+    className: "is-sheet",
+    emoji: "☁️",
+    title: "Retrouver ma partie",
+    html: `
+      <p class="modal-sub">Tape le code de sauvegarde noté sur ton autre téléphone (menu ☰ → Sauvegarde en ligne).</p>
+      <input class="input cloud-input" id="cloud-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="NINI-XXXX-XXXX-XXXX-XXXX" maxlength="30" />`,
+    buttons: [
+      { label: "Retrouver", value: "go", primary: true },
+      { label: "Annuler", value: "cancel" },
+    ],
+  });
+  if (choice !== "go") return;
+  try {
+    const save = await cloudSync.restore($("#cloud-input").value);
+    toast(`☁️ Partie de ${save.player.name} retrouvée !`);
+    await renderTitle();
+  } catch (err) {
+    // code mal tapé, inconnu, ou pas de connexion : on l'explique simplement
+    const offline = navigator.onLine === false || /fetch|network|abort|serveur/i.test(err.message || "");
+    toast(offline ? "Pas de connexion au serveur de sauvegarde. Réessaie dans un instant." : `${err.message}. Vérifie le code et réessaie.`);
+  }
+}
+
 async function showMenu() {
   const choice = await showModal({
     className: "is-sheet",
@@ -139,10 +199,12 @@ async function showMenu() {
     buttons: [
       { label: "Continuer à jouer", value: "play", primary: true },
       { label: "💗 Mes relations", value: "friends" },
+      ...(cloudSync.enabled ? [{ label: "☁️ Sauvegarde en ligne", value: "cloud" }] : []),
       { label: "Retour à l'écran d'accueil", value: "title" },
     ],
   });
   if (choice === "friends") await showFriends();
+  if (choice === "cloud") await showCloud();
   if (choice === "title") {
     await saveManager.flush().catch(showError);
     await renderTitle();
@@ -238,13 +300,19 @@ export function initApp() {
   saveManager.onChange((save) => renderHud(save));
 
   on("#btn-continue", "click", async () => {
+    // si une partie plus avancée existe en ligne (jouée sur un autre téléphone), on la reprend
+    const pulled = (await cloudSync.reconcile(await saveManager.peek())) === "pulled";
     const save = await saveManager.continueGame();
     if (!save) {
       await renderTitle();
       throw new Error("partie introuvable sur ce téléphone");
     }
+    if (pulled) toast("☁️ Partie plus récente reprise depuis la sauvegarde en ligne");
     await enterGame();
+    cloudSync.push();
   });
+  on("#btn-restore", "click", restoreFromCode);
+  cloudSync.init().then(() => { $("#btn-restore").hidden = !cloudSync.enabled; });
 
   on("#btn-new", "click", async () => {
     const existing = await saveManager.peek();
@@ -256,6 +324,7 @@ export function initApp() {
   on("#form-new", "submit", async () => {
     $("#input-name").blur();
     await saveManager.newGame($("#input-name").value);
+    cloudSync.startFresh(); // une nouvelle partie a son propre code de sauvegarde
     await enterGame();
   });
 
