@@ -347,5 +347,179 @@
       "classe": "classe",
       "soiree": "de soirée"
     }
+  },
+  "duel": {
+    "title": "Duel de style",
+    "place": "defile",
+    "emoji": "👑",
+    "rounds": 3,
+    "rival": "victoire",
+    "rivalOdds": [
+      0.3,
+      0.5,
+      0.2
+    ],
+    "themes": [
+      {
+        "id": "brunch",
+        "title": "Brunch en terrasse",
+        "emoji": "🥐",
+        "styles": [
+          "decontracte"
+        ],
+        "okStyles": [
+          "preppy"
+        ]
+      },
+      {
+        "id": "fac",
+        "title": "Rentrée à la fac",
+        "emoji": "📚",
+        "styles": [
+          "preppy"
+        ],
+        "okStyles": [
+          "decontracte"
+        ]
+      },
+      {
+        "id": "affaires",
+        "title": "Rendez-vous d'affaires",
+        "emoji": "💼",
+        "styles": [
+          "classe"
+        ],
+        "okStyles": [
+          "chic"
+        ]
+      },
+      {
+        "id": "vernissage",
+        "title": "Vernissage",
+        "emoji": "🖼️",
+        "styles": [
+          "chic"
+        ],
+        "okStyles": [
+          "soiree"
+        ]
+      },
+      {
+        "id": "concert",
+        "title": "Concert rock",
+        "emoji": "🎸",
+        "styles": [
+          "rock"
+        ],
+        "okStyles": [
+          "decontracte"
+        ]
+      },
+      {
+        "id": "tapis-rouge",
+        "title": "Tapis rouge",
+        "emoji": "🌟",
+        "styles": [
+          "soiree"
+        ]
+      },
+      {
+        "id": "rose",
+        "title": "Tout en rose",
+        "emoji": "🌸",
+        "styles": [
+          "decontracte",
+          "rock",
+          "preppy",
+          "chic",
+          "classe",
+          "soiree"
+        ],
+        "color": "rose"
+      },
+      {
+        "id": "noir",
+        "title": "Élégance en noir",
+        "emoji": "🖤",
+        "styles": [
+          "classe",
+          "soiree",
+          "rock"
+        ],
+        "color": "noir"
+      },
+      {
+        "id": "lilas",
+        "title": "Pastel lilas",
+        "emoji": "💜",
+        "styles": [
+          "decontracte",
+          "rock",
+          "preppy",
+          "chic",
+          "classe",
+          "soiree"
+        ],
+        "color": "lilas"
+      },
+      {
+        "id": "bleu",
+        "title": "Bleu, bleu, bleu",
+        "emoji": "💙",
+        "styles": [
+          "decontracte",
+          "rock",
+          "preppy",
+          "chic",
+          "classe",
+          "soiree"
+        ],
+        "color": "bleu"
+      },
+      {
+        "id": "rouge",
+        "title": "Rouge passion",
+        "emoji": "❤️",
+        "styles": [
+          "decontracte",
+          "rock",
+          "preppy",
+          "chic",
+          "classe",
+          "soiree"
+        ],
+        "color": "rouge"
+      },
+      {
+        "id": "nature",
+        "title": "Vert nature",
+        "emoji": "🌿",
+        "styles": [
+          "decontracte",
+          "rock",
+          "preppy",
+          "chic",
+          "classe",
+          "soiree"
+        ],
+        "color": "vert"
+      }
+    ],
+    "rivalLines": {
+      "win": [
+        "Évidemment.",
+        "Tu apprendras. Un jour.",
+        "Le podium me connaît."
+      ],
+      "draw": [
+        "Égalité ?! Le jury a besoin de lunettes.",
+        "On dira que je t'ai laissé une chance."
+      ],
+      "lose": [
+        "…Pas mal. Ne t'y habitue pas.",
+        "C'était un coup de chance. Stylé, mais un coup de chance.",
+        "Je note. Je n'oublie rien."
+      ]
+    }
   }
 }

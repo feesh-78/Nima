@@ -76,8 +76,7 @@
       "x": 580,
       "y": 380,
       "width": 330,
-      "minRank": 5,
-      "soon": true
+      "minRank": 3
     },
     {
       "id": "luxe",

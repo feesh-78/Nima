@@ -7,6 +7,10 @@
     {
       "id": 2,
       "title": "Chapitre 2 · La robe disparue"
+    },
+    {
+      "id": 3,
+      "title": "Chapitre 3 · Le Palais des Défilés"
     }
   ],
   "steps": [
@@ -282,6 +286,121 @@
       "reward": {
         "coins": 120,
         "sparkles": 5
+      }
+    },
+    {
+      "id": "preparatifs",
+      "chapter": 3,
+      "label": "Va parler à Madame Colette (en ville ou à l'Agence)",
+      "emoji": "📣",
+      "goal": {
+        "type": "talk",
+        "who": "colette"
+      },
+      "outro": "c3-preparatifs",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "ecouter",
+      "chapter": 3,
+      "label": "Chez Glam & Co, réussis une séance de Conseil cliente",
+      "emoji": "💁",
+      "goal": {
+        "type": "minigame",
+        "game": "clients",
+        "minStars": 1
+      },
+      "outro": "c3-ecouter",
+      "reward": {
+        "xp": 1
+      }
+    },
+    {
+      "id": "defi-victoire",
+      "chapter": 3,
+      "label": "Va parler à Victoire (en ville ou chez Glam & Co)",
+      "emoji": "⚡",
+      "goal": {
+        "type": "talk",
+        "who": "victoire"
+      },
+      "outro": "c3-defi",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "palais",
+      "chapter": 3,
+      "label": "Entre au Palais des Défilés",
+      "emoji": "👑",
+      "goal": {
+        "type": "visit",
+        "place": "defile"
+      },
+      "outro": "c3-palais",
+      "reward": {
+        "sparkles": 2
+      }
+    },
+    {
+      "id": "duel",
+      "chapter": 3,
+      "label": "Au Palais, remporte un Duel de style contre Victoire",
+      "emoji": "⚔️",
+      "goal": {
+        "type": "minigame",
+        "game": "duel",
+        "minStars": 2
+      },
+      "outro": "c3-duel",
+      "reward": {
+        "coins": 80
+      }
+    },
+    {
+      "id": "collection",
+      "chapter": 3,
+      "label": "À l'Atelier, livre une commande pour terminer la Collection Comète",
+      "emoji": "🪡",
+      "goal": {
+        "type": "deliver"
+      },
+      "outro": "c3-collection",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "cocktail",
+      "chapter": 3,
+      "label": "À l'Agence, réussis la mission « Vernissage arty »",
+      "emoji": "🥂",
+      "goal": {
+        "type": "mission",
+        "mission": "vernissage",
+        "minStars": 2
+      },
+      "outro": "c3-cocktail",
+      "reward": {
+        "xp": 1
+      }
+    },
+    {
+      "id": "grand-soir",
+      "chapter": 3,
+      "label": "C'est le grand soir : rends-toi au Palais des Défilés",
+      "emoji": "✨",
+      "goal": {
+        "type": "visit",
+        "place": "defile"
+      },
+      "outro": "fin-chapitre-3",
+      "reward": {
+        "coins": 200,
+        "sparkles": 8
       }
     }
   ],
@@ -799,7 +918,183 @@
       },
       {
         "who": "narrateur",
-        "text": "Fin du chapitre 2. Le Palais des Défilés prépare sa réouverture… La suite arrive bientôt !"
+        "text": "Fin du chapitre 2. Au bout de l'avenue, les lumières du Palais des Défilés se rallument…"
+      }
+    ],
+    "c3-preparatifs": [
+      {
+        "who": "colette",
+        "text": "{name}. Le Palais des Défilés rouvre dans une semaine."
+      },
+      {
+        "who": "colette",
+        "text": "J'y présenterai la Collection Comète. Celle que je n'ai jamais osé finir."
+      },
+      {
+        "who": "nima",
+        "text": "Et vous voulez que je vous aide ?"
+      },
+      {
+        "who": "colette",
+        "text": "Je veux savoir si vous savez écouter. Une styliste qui n'écoute pas ses clientes ne dessine que pour elle-même."
+      },
+      {
+        "who": "colette",
+        "text": "Allez chez Glam & Co. Conseillez des clientes. Revenez quand elles seront reparties ravies."
+      }
+    ],
+    "c3-ecouter": [
+      {
+        "who": "ines",
+        "text": "{name} ! Trois clientes viennent de passer au café. Elles ne parlent que de toi."
+      },
+      {
+        "who": "nima",
+        "text": "En bien, j'espère ?"
+      },
+      {
+        "who": "ines",
+        "text": "« Elle a compris ce que je voulais avant moi. » Mot pour mot."
+      },
+      {
+        "who": "ines",
+        "text": "Par contre… Victoire te cherche. Et elle a son regard de défilé."
+      }
+    ],
+    "c3-defi": [
+      {
+        "who": "victoire",
+        "text": "Te voilà. Colette te l'a dit ? Le Palais rouvre."
+      },
+      {
+        "who": "victoire",
+        "text": "Et une seule de nous deux ouvrira le défilé."
+      },
+      {
+        "who": "nima",
+        "text": "On pourrait l'ouvrir ensemble…",
+        "choices": [
+          {
+            "text": "« Ensemble, ce serait plus fort. »",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "Ensemble. Tu es adorable. Non."
+              }
+            ]
+          },
+          {
+            "text": "« Alors que la meilleure gagne. »",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "Enfin une phrase que j'aime."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "who": "victoire",
+        "text": "Duel de style. Trois thèmes, un jury, un podium. Je t'attends au Palais."
+      }
+    ],
+    "c3-palais": [
+      {
+        "who": "narrateur",
+        "text": "Les grandes portes dorées s'ouvrent. Un podium de marbre, des lustres, des centaines de fauteuils de velours."
+      },
+      {
+        "who": "nima",
+        "text": "C'est encore plus beau que sur les photos…"
+      },
+      {
+        "who": "victoire",
+        "text": "Ferme la bouche, tu vas avaler un projecteur. Le jury est prêt. Toi aussi, j'espère."
+      }
+    ],
+    "c3-duel": [
+      {
+        "who": "narrateur",
+        "text": "Le jury se lève. Applaudissements. Victoire reste immobile, une seconde de trop."
+      },
+      {
+        "who": "victoire",
+        "text": "…Bien joué."
+      },
+      {
+        "who": "nima",
+        "text": "Pardon ? Je n'ai pas bien entendu."
+      },
+      {
+        "who": "victoire",
+        "text": "J'ai dit : bien joué. Et si tu le répètes, je nierai tout."
+      },
+      {
+        "who": "victoire",
+        "text": "Tu ouvriras le défilé. Mais la Collection Comète n'est pas terminée : il reste une robe à coudre. Atelier. Maintenant."
+      }
+    ],
+    "c3-collection": [
+      {
+        "who": "narrateur",
+        "text": "La dernière robe de la Collection Comète prend forme : bleu nuit, constellée de paillettes."
+      },
+      {
+        "who": "colette",
+        "text": "Vingt ans que j'attendais de la voir terminée."
+      },
+      {
+        "who": "colette",
+        "text": "Ce soir, cocktail d'avant-défilé à l'agence. Soyez chic. Toutes les deux."
+      },
+      {
+        "who": "victoire",
+        "text": "Je suis TOUJOURS chic."
+      }
+    ],
+    "c3-cocktail": [
+      {
+        "who": "sacha",
+        "text": "Tout Nini City est là. Souriez, je vous prends toutes les trois."
+      },
+      {
+        "who": "narrateur",
+        "text": "Clic. Sur la photo : Madame Colette, Victoire et toi. Pour la première fois, Victoire sourit vraiment."
+      },
+      {
+        "who": "ines",
+        "text": "J'ai fait des cupcakes en forme d'étoile. Demain, c'est le grand soir !"
+      }
+    ],
+    "fin-chapitre-3": [
+      {
+        "who": "narrateur",
+        "text": "Le rideau s'ouvre. Les projecteurs s'allument. Tu avances la première sur le podium."
+      },
+      {
+        "who": "narrateur",
+        "text": "Derrière toi, Victoire. Puis Madame Colette, qui salue pour la première fois depuis vingt ans."
+      },
+      {
+        "who": "ines",
+        "text": "C'EST MA MEILLEURE AMIE ! LÀ ! SUR LE PODIUM !"
+      },
+      {
+        "who": "colette",
+        "text": "Merci, {name}. Sans vous, cette collection serait restée dans un tiroir."
+      },
+      {
+        "who": "victoire",
+        "text": "Et sans moi, elle aurait eu un ourlet de travers. Qu'on se le dise."
+      },
+      {
+        "who": "sacha",
+        "text": "{name}, une lettre pour toi. Elle vient de Paris."
+      },
+      {
+        "who": "narrateur",
+        "text": "« La Fashion Week a le plaisir de vous inviter… » Fin du chapitre 3. La suite arrive bientôt !"
       }
     ]
   }

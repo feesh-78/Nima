@@ -80,7 +80,7 @@ test("histoire : les objectifs s'enchaînent", () => {
   save = { ...save, wardrobe: [...save.wardrobe, "classe"] };
   assert.ok(completedStep(save, story, { type: "buy" }, ctx()));
   assert.equal(fillName("Salut {name} !", "Nima"), "Salut Nima !");
-  for (let i = 0; i < 20; i++) save = advance(save);
+  for (let i = 0; i < story.steps.length; i++) save = advance(save);
   assert.equal(currentStep(save, story), null, "histoire terminée");
 });
 

@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.9.0";
+const VERSION = "1.0.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -94,6 +94,7 @@ const PRECACHE = [
   "js/systems/career.js",
   "js/systems/clients.js",
   "js/systems/content.js",
+  "js/systems/duel.js",
   "js/systems/friends.js",
   "js/systems/home.js",
   "js/systems/match3.js",
@@ -109,6 +110,7 @@ const PRECACHE = [
   "js/ui/dom.js",
   "js/ui/games/clients.js",
   "js/ui/games/common.js",
+  "js/ui/games/duel.js",
   "js/ui/games/match3.js",
   "js/ui/games/memory.js",
   "js/ui/games/rush.js",
@@ -118,6 +120,7 @@ const PRECACHE = [
   "js/ui/places/atelier.js",
   "js/ui/places/cafe.js",
   "js/ui/places/deco.js",
+  "js/ui/places/defile.js",
   "js/ui/places/home.js",
   "js/ui/places/shop.js",
   "js/ui/places/studio.js",

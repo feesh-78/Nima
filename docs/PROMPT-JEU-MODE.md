@@ -360,6 +360,13 @@ Mission de l'agent, dans l'ordre :
         on lui propose une tenue de la réserve. Chaque refus explique pourquoi. Trois clientes
         par séance (`js/systems/clients.js`, réglages dans `minigames.json`).
       - 8 nouvelles tenues (variantes de couleur) : 18 au total, réparties dans les 3 boutiques.
+- [x] **v1.0.0** : le Palais des Défilés ouvre (grade Styliste).
+      - « Duel de style » contre Victoire : 3 manches, un thème par manche, on choisit une tenue
+        de son dressing, le jury note comme pour une mission et la meilleure note l'emporte.
+        Les thèmes sont toujours tirés parmi ceux que le dressing permet de réussir
+        (`js/systems/duel.js`, thèmes dans `minigames.json`).
+      - Chapitre 3 « Le Palais des Défilés » : 8 étapes, de l'épreuve d'écoute en boutique au
+        grand soir du défilé ; fin sur l'invitation à la Fashion Week.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
