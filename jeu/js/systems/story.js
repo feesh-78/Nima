@@ -12,6 +12,10 @@
    - rank       { rank }                 : atteindre un grade
    - talk       { who }                  : parler à un habitant, en ville ou en
                                            entrant dans le lieu où il travaille
+   - reach      { landmark }             : s'approcher d'un monument de la ville
+   - beauty     {}                       : valider un nouveau look au salon
+   - pickups    { count }                : ramasser des trésors en ville (comptés
+                                           depuis le début de l'étape)
    ======================================================================= */
 
 export function currentStep(save, story) {
@@ -32,6 +36,12 @@ export function goalMet(goal, event, ctx) {
     case "talk":
       return (event?.type === "talk" && event.who === goal.who) ||
         (event?.type === "visit" && !!ctx.homes && ctx.homes[goal.who] === event.place);
+    case "reach":
+      return event?.type === "near" && event.landmark === goal.landmark;
+    case "beauty":
+      return event?.type === "beauty";
+    case "pickups":
+      return pickupsSince(ctx.save) >= goal.count;
     case "own_style":
       return ctx.outfits.some((o) => ctx.save.wardrobe.includes(o.id) && o.tags.includes(goal.style));
     case "rank":
@@ -48,8 +58,14 @@ export function completedStep(save, story, event, ctx) {
   return goalMet(step.goal, event, ctx) ? step : null;
 }
 
+/* On note le nombre de trésors ramassés au début de chaque étape, pour compter « depuis l'étape ». */
 export function advance(save) {
-  return { ...save, story: { ...save.story, step: save.story.step + 1 } };
+  return { ...save, story: { ...save.story, step: save.story.step + 1, mark: { pickups: save.explore?.total || 0 } } };
+}
+
+/* Trésors ramassés depuis le début de l'étape en cours. */
+export function pickupsSince(save) {
+  return Math.max(0, (save.explore?.total || 0) - (save.story.mark?.pickups || 0));
 }
 
 export function markIntroSeen(save) {

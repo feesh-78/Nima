@@ -1,378 +1,392 @@
 {
- "achievements": [
-  {
-   "id": "chapitre-1",
-   "emoji": "📖",
-   "title": "Bienvenue à Nini City",
-   "text": "Termine le chapitre 1.",
-   "check": {
-    "type": "story",
-    "goal": 1
-   },
-   "reward": {
-    "coins": 50
-   }
-  },
-  {
-   "id": "chapitre-2",
-   "emoji": "🔎",
-   "title": "Détective de mode",
-   "text": "Termine le chapitre 2.",
-   "check": {
-    "type": "story",
-    "goal": 2
-   },
-   "reward": {
-    "coins": 100,
-    "sparkles": 2
-   }
-  },
-  {
-   "id": "chapitre-3",
-   "emoji": "👑",
-   "title": "Reine du podium",
-   "text": "Termine le chapitre 3.",
-   "check": {
-    "type": "story",
-    "goal": 3
-   },
-   "reward": {
-    "coins": 150,
-    "sparkles": 3
-   }
-  },
-  {
-   "id": "grade-3",
-   "emoji": "🌟",
-   "title": "Styliste",
-   "text": "Atteins le grade Styliste.",
-   "check": {
-    "type": "rank",
-    "goal": 3
-   },
-   "reward": {
-    "coins": 80
-   }
-  },
-  {
-   "id": "grade-5",
-   "emoji": "💼",
-   "title": "Directrice artistique",
-   "text": "Atteins le grade Directrice artistique.",
-   "check": {
-    "type": "rank",
-    "goal": 5
-   },
-   "reward": {
-    "coins": 200,
-    "sparkles": 3
-   }
-  },
-  {
-   "id": "grade-7",
-   "emoji": "🏆",
-   "title": "Icône",
-   "text": "Atteins le grade Icône de la Fashion Week.",
-   "check": {
-    "type": "rank",
-    "goal": 7
-   },
-   "reward": {
-    "coins": 500,
-    "sparkles": 10
-   }
-  },
-  {
-   "id": "dressing-5",
-   "emoji": "👗",
-   "title": "Petit dressing",
-   "text": "Possède 5 tenues.",
-   "check": {
-    "type": "outfits",
-    "goal": 5
-   },
-   "reward": {
-    "coins": 60
-   }
-  },
-  {
-   "id": "dressing-10",
-   "emoji": "👠",
-   "title": "Dressing de rêve",
-   "text": "Possède 10 tenues.",
-   "check": {
-    "type": "outfits",
-    "goal": 10
-   },
-   "reward": {
-    "coins": 150,
-    "sparkles": 2
-   }
-  },
-  {
-   "id": "dressing-18",
-   "emoji": "💎",
-   "title": "Collectionneuse",
-   "text": "Possède les 18 tenues.",
-   "check": {
-    "type": "outfits",
-    "goal": 18
-   },
-   "reward": {
-    "coins": 400,
-    "sparkles": 8
-   }
-  },
-  {
-   "id": "memory-3",
-   "emoji": "🧁",
-   "title": "Mémoire d'éléphant",
-   "text": "Obtiens 3 étoiles au Memory des potins.",
-   "check": {
-    "type": "gameStars",
-    "goal": 3,
-    "game": "memory"
-   },
-   "reward": {
-    "coins": 60
-   }
-  },
-  {
-   "id": "shooting-3",
-   "emoji": "📸",
-   "title": "Reine de l'objectif",
-   "text": "Obtiens 3 étoiles au Shooting photo.",
-   "check": {
-    "type": "gameStars",
-    "goal": 3,
-    "game": "shooting"
-   },
-   "reward": {
-    "coins": 60
-   }
-  },
-  {
-   "id": "rush-3",
-   "emoji": "🛍️",
-   "title": "Soldes olympiques",
-   "text": "Obtiens 3 étoiles au Rush des soldes.",
-   "check": {
-    "type": "gameStars",
-    "goal": 3,
-    "game": "rush"
-   },
-   "reward": {
-    "coins": 60
-   }
-  },
-  {
-   "id": "clients-3",
-   "emoji": "💁",
-   "title": "À l'écoute",
-   "text": "Obtiens 3 étoiles au Conseil cliente.",
-   "check": {
-    "type": "gameStars",
-    "goal": 3,
-    "game": "clients"
-   },
-   "reward": {
-    "coins": 80
-   }
-  },
-  {
-   "id": "duel-3",
-   "emoji": "⚔️",
-   "title": "Imbattable",
-   "text": "Remporte un Duel de style avec 3 étoiles.",
-   "check": {
-    "type": "gameStars",
-    "goal": 3,
-    "game": "duel"
-   },
-   "reward": {
-    "coins": 100,
-    "sparkles": 2
-   }
-  },
-  {
-   "id": "tri-6",
-   "emoji": "🧺",
-   "title": "Friperie rangée",
-   "text": "Atteins le niveau 7 du Grand tri vintage.",
-   "check": {
-    "type": "gameLevel",
-    "goal": 6,
-    "game": "match3"
-   },
-   "reward": {
-    "coins": 100
-   }
-  },
-  {
-   "id": "tri-12",
-   "emoji": "✨",
-   "title": "Reine du tri",
-   "text": "Termine les 12 niveaux du Grand tri vintage.",
-   "check": {
-    "type": "gameLevel",
-    "goal": 12,
-    "game": "match3"
-   },
-   "reward": {
-    "coins": 250,
-    "sparkles": 4
-   }
-  },
-  {
-   "id": "amies-1",
-   "emoji": "💗",
-   "title": "Entourée",
-   "text": "Atteins le premier palier de relation avec les 4 habitants.",
-   "check": {
-    "type": "friends",
-    "goal": 4,
-    "level": 1
-   },
-   "reward": {
-    "coins": 120
-   }
-  },
-  {
-   "id": "amies-max",
-   "emoji": "💞",
-   "title": "Inséparables",
-   "text": "Atteins le palier maximum avec un habitant.",
-   "check": {
-    "type": "friends",
-    "goal": 1,
-    "level": 3
-   },
-   "reward": {
-    "coins": 200,
-    "sparkles": 3
-   }
-  },
-  {
-   "id": "amies-toutes",
-   "emoji": "👯",
-   "title": "Tout Nini City t'adore",
-   "text": "Atteins le palier maximum avec les 4 habitants.",
-   "check": {
-    "type": "friends",
-    "goal": 4,
-    "level": 3
-   },
-   "reward": {
-    "coins": 500,
-    "sparkles": 8
-   }
-  },
-  {
-   "id": "balade-5",
-   "emoji": "🗺️",
-   "title": "Promeneuse",
-   "text": "Découvre 5 lieux de la ville.",
-   "check": {
-    "type": "found",
-    "goal": 5
-   },
-   "reward": {
-    "coins": 80
-   }
-  },
-  {
-   "id": "balade-13",
-   "emoji": "🧭",
-   "title": "Grande exploratrice",
-   "text": "Découvre les 13 lieux de la ville.",
-   "check": {
-    "type": "found",
-    "goal": 13
-   },
-   "reward": {
-    "coins": 150,
-    "sparkles": 3
-   }
-  },
-  {
-   "id": "tresors-50",
-   "emoji": "💰",
-   "title": "Chasseuse de trésors",
-   "text": "Ramasse 50 trésors en ville.",
-   "check": {
-    "type": "pickups",
-    "goal": 50
-   },
-   "reward": {
-    "coins": 100
-   }
-  },
-  {
-   "id": "tresors-300",
-   "emoji": "🏴‍☠️",
-   "title": "Trésor national",
-   "text": "Ramasse 300 trésors en ville.",
-   "check": {
-    "type": "pickups",
-    "goal": 300
-   },
-   "reward": {
-    "coins": 300,
-    "sparkles": 5
-   }
-  },
-  {
-   "id": "relooking",
-   "emoji": "💇‍♀️",
-   "title": "Nouveau look",
-   "text": "Change de coiffure ou de maquillage au Salon Bulle.",
-   "check": {
-    "type": "beauty",
-    "goal": 1
-   },
-   "reward": {
-    "coins": 40
-   }
-  },
-  {
-   "id": "metamorphose",
-   "emoji": "🦋",
-   "title": "Métamorphose",
-   "text": "Change les 5 éléments de ton look au Salon Bulle.",
-   "check": {
-    "type": "beauty",
-    "goal": 5
-   },
-   "reward": {
-    "coins": 120,
-    "sparkles": 2
-   }
-  },
-  {
-   "id": "deco-12",
-   "emoji": "🛋️",
-   "title": "Nid douillet",
-   "text": "Possède 12 meubles dans ton appartement.",
-   "check": {
-    "type": "furniture",
-    "goal": 12
-   },
-   "reward": {
-    "coins": 100
-   }
-  },
-  {
-   "id": "riche",
-   "emoji": "🤑",
-   "title": "Tirelire pleine",
-   "text": "Aie 1000 pièces en même temps.",
-   "check": {
-    "type": "coins",
-    "goal": 1000
-   },
-   "reward": {
-    "sparkles": 3
-   }
-  }
- ]
+  "achievements": [
+    {
+      "id": "chapitre-1",
+      "emoji": "📖",
+      "title": "Bienvenue à Nini City",
+      "text": "Termine le chapitre 1.",
+      "check": {
+        "type": "story",
+        "goal": 1
+      },
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "chapitre-2",
+      "emoji": "🔎",
+      "title": "Détective de mode",
+      "text": "Termine le chapitre 2.",
+      "check": {
+        "type": "story",
+        "goal": 2
+      },
+      "reward": {
+        "coins": 100,
+        "sparkles": 2
+      }
+    },
+    {
+      "id": "chapitre-3",
+      "emoji": "👑",
+      "title": "Reine du podium",
+      "text": "Termine le chapitre 3.",
+      "check": {
+        "type": "story",
+        "goal": 3
+      },
+      "reward": {
+        "coins": 150,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "chapitre-4",
+      "emoji": "✈️",
+      "title": "Étoile de la Fashion Week",
+      "text": "Termine le chapitre 4.",
+      "check": {
+        "type": "story",
+        "goal": 4
+      },
+      "reward": {
+        "coins": 250,
+        "sparkles": 5
+      }
+    },
+    {
+      "id": "grade-3",
+      "emoji": "🌟",
+      "title": "Styliste",
+      "text": "Atteins le grade Styliste.",
+      "check": {
+        "type": "rank",
+        "goal": 3
+      },
+      "reward": {
+        "coins": 80
+      }
+    },
+    {
+      "id": "grade-5",
+      "emoji": "💼",
+      "title": "Directrice artistique",
+      "text": "Atteins le grade Directrice artistique.",
+      "check": {
+        "type": "rank",
+        "goal": 5
+      },
+      "reward": {
+        "coins": 200,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "grade-7",
+      "emoji": "🏆",
+      "title": "Icône",
+      "text": "Atteins le grade Icône de la Fashion Week.",
+      "check": {
+        "type": "rank",
+        "goal": 7
+      },
+      "reward": {
+        "coins": 500,
+        "sparkles": 10
+      }
+    },
+    {
+      "id": "dressing-5",
+      "emoji": "👗",
+      "title": "Petit dressing",
+      "text": "Possède 5 tenues.",
+      "check": {
+        "type": "outfits",
+        "goal": 5
+      },
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "dressing-10",
+      "emoji": "👠",
+      "title": "Dressing de rêve",
+      "text": "Possède 10 tenues.",
+      "check": {
+        "type": "outfits",
+        "goal": 10
+      },
+      "reward": {
+        "coins": 150,
+        "sparkles": 2
+      }
+    },
+    {
+      "id": "dressing-18",
+      "emoji": "💎",
+      "title": "Collectionneuse",
+      "text": "Possède les 18 tenues.",
+      "check": {
+        "type": "outfits",
+        "goal": 18
+      },
+      "reward": {
+        "coins": 400,
+        "sparkles": 8
+      }
+    },
+    {
+      "id": "memory-3",
+      "emoji": "🧁",
+      "title": "Mémoire d'éléphant",
+      "text": "Obtiens 3 étoiles au Memory des potins.",
+      "check": {
+        "type": "gameStars",
+        "goal": 3,
+        "game": "memory"
+      },
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "shooting-3",
+      "emoji": "📸",
+      "title": "Reine de l'objectif",
+      "text": "Obtiens 3 étoiles au Shooting photo.",
+      "check": {
+        "type": "gameStars",
+        "goal": 3,
+        "game": "shooting"
+      },
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "rush-3",
+      "emoji": "🛍️",
+      "title": "Soldes olympiques",
+      "text": "Obtiens 3 étoiles au Rush des soldes.",
+      "check": {
+        "type": "gameStars",
+        "goal": 3,
+        "game": "rush"
+      },
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "clients-3",
+      "emoji": "💁",
+      "title": "À l'écoute",
+      "text": "Obtiens 3 étoiles au Conseil cliente.",
+      "check": {
+        "type": "gameStars",
+        "goal": 3,
+        "game": "clients"
+      },
+      "reward": {
+        "coins": 80
+      }
+    },
+    {
+      "id": "duel-3",
+      "emoji": "⚔️",
+      "title": "Imbattable",
+      "text": "Remporte un Duel de style avec 3 étoiles.",
+      "check": {
+        "type": "gameStars",
+        "goal": 3,
+        "game": "duel"
+      },
+      "reward": {
+        "coins": 100,
+        "sparkles": 2
+      }
+    },
+    {
+      "id": "tri-6",
+      "emoji": "🧺",
+      "title": "Friperie rangée",
+      "text": "Atteins le niveau 7 du Grand tri vintage.",
+      "check": {
+        "type": "gameLevel",
+        "goal": 6,
+        "game": "match3"
+      },
+      "reward": {
+        "coins": 100
+      }
+    },
+    {
+      "id": "tri-12",
+      "emoji": "✨",
+      "title": "Reine du tri",
+      "text": "Termine les 12 niveaux du Grand tri vintage.",
+      "check": {
+        "type": "gameLevel",
+        "goal": 12,
+        "game": "match3"
+      },
+      "reward": {
+        "coins": 250,
+        "sparkles": 4
+      }
+    },
+    {
+      "id": "amies-1",
+      "emoji": "💗",
+      "title": "Entourée",
+      "text": "Atteins le premier palier de relation avec les 4 habitants.",
+      "check": {
+        "type": "friends",
+        "goal": 4,
+        "level": 1
+      },
+      "reward": {
+        "coins": 120
+      }
+    },
+    {
+      "id": "amies-max",
+      "emoji": "💞",
+      "title": "Inséparables",
+      "text": "Atteins le palier maximum avec un habitant.",
+      "check": {
+        "type": "friends",
+        "goal": 1,
+        "level": 3
+      },
+      "reward": {
+        "coins": 200,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "amies-toutes",
+      "emoji": "👯",
+      "title": "Tout Nini City t'adore",
+      "text": "Atteins le palier maximum avec les 4 habitants.",
+      "check": {
+        "type": "friends",
+        "goal": 4,
+        "level": 3
+      },
+      "reward": {
+        "coins": 500,
+        "sparkles": 8
+      }
+    },
+    {
+      "id": "balade-5",
+      "emoji": "🗺️",
+      "title": "Promeneuse",
+      "text": "Découvre 5 lieux de la ville.",
+      "check": {
+        "type": "found",
+        "goal": 5
+      },
+      "reward": {
+        "coins": 80
+      }
+    },
+    {
+      "id": "balade-13",
+      "emoji": "🧭",
+      "title": "Grande exploratrice",
+      "text": "Découvre les 13 lieux de la ville.",
+      "check": {
+        "type": "found",
+        "goal": 13
+      },
+      "reward": {
+        "coins": 150,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "tresors-50",
+      "emoji": "💰",
+      "title": "Chasseuse de trésors",
+      "text": "Ramasse 50 trésors en ville.",
+      "check": {
+        "type": "pickups",
+        "goal": 50
+      },
+      "reward": {
+        "coins": 100
+      }
+    },
+    {
+      "id": "tresors-300",
+      "emoji": "🏴‍☠️",
+      "title": "Trésor national",
+      "text": "Ramasse 300 trésors en ville.",
+      "check": {
+        "type": "pickups",
+        "goal": 300
+      },
+      "reward": {
+        "coins": 300,
+        "sparkles": 5
+      }
+    },
+    {
+      "id": "relooking",
+      "emoji": "💇‍♀️",
+      "title": "Nouveau look",
+      "text": "Change de coiffure ou de maquillage au Salon Bulle.",
+      "check": {
+        "type": "beauty",
+        "goal": 1
+      },
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "metamorphose",
+      "emoji": "🦋",
+      "title": "Métamorphose",
+      "text": "Change les 5 éléments de ton look au Salon Bulle.",
+      "check": {
+        "type": "beauty",
+        "goal": 5
+      },
+      "reward": {
+        "coins": 120,
+        "sparkles": 2
+      }
+    },
+    {
+      "id": "deco-12",
+      "emoji": "🛋️",
+      "title": "Nid douillet",
+      "text": "Possède 12 meubles dans ton appartement.",
+      "check": {
+        "type": "furniture",
+        "goal": 12
+      },
+      "reward": {
+        "coins": 100
+      }
+    },
+    {
+      "id": "riche",
+      "emoji": "🤑",
+      "title": "Tirelire pleine",
+      "text": "Aie 1000 pièces en même temps.",
+      "check": {
+        "type": "coins",
+        "goal": 1000
+      },
+      "reward": {
+        "sparkles": 3
+      }
+    }
+  ]
 }

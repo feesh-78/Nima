@@ -11,6 +11,10 @@
     {
       "id": 3,
       "title": "Chapitre 3 · Le Palais des Défilés"
+    },
+    {
+      "id": 4,
+      "title": "Chapitre 4 · La Fashion Week"
     }
   ],
   "steps": [
@@ -401,6 +405,182 @@
       "reward": {
         "coins": 200,
         "sparkles": 8
+      }
+    },
+    {
+      "id": "fw-annonce",
+      "chapter": 4,
+      "label": "Va parler à Madame Colette (en ville ou à l'Agence)",
+      "emoji": "📣",
+      "goal": {
+        "type": "talk",
+        "who": "colette"
+      },
+      "outro": "c4-annonce",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "fw-musee",
+      "chapter": 4,
+      "label": "Trouve le Musée de la Mode, dans le Quartier des Arts (à l'est du centre)",
+      "emoji": "🏛️",
+      "goal": {
+        "type": "reach",
+        "landmark": "musee"
+      },
+      "outro": "c4-musee",
+      "reward": {
+        "coins": 40,
+        "xp": 1
+      }
+    },
+    {
+      "id": "fw-relooking",
+      "chapter": 4,
+      "label": "Au Salon Bulle (Quartier des Arts), offre-toi un nouveau look",
+      "emoji": "💇‍♀️",
+      "goal": {
+        "type": "beauty"
+      },
+      "outro": "c4-relooking",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "fw-affiche",
+      "chapter": 4,
+      "label": "Au Studio Flash, réussis le Shooting photo avec 2 étoiles",
+      "emoji": "📸",
+      "goal": {
+        "type": "minigame",
+        "game": "shooting",
+        "minStars": 2
+      },
+      "outro": "c4-affiche",
+      "reward": {
+        "coins": 50,
+        "xp": 1
+      }
+    },
+    {
+      "id": "fw-rumeur",
+      "chapter": 4,
+      "label": "Va parler à Inès (en ville ou au Café Paillettes)",
+      "emoji": "☕",
+      "goal": {
+        "type": "talk",
+        "who": "ines"
+      },
+      "outro": "c4-rumeur",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "fw-phare",
+      "chapter": 4,
+      "label": "Va jusqu'au Phare, au bout de la jetée (La Plage, tout au sud)",
+      "emoji": "🗼",
+      "goal": {
+        "type": "reach",
+        "landmark": "phare"
+      },
+      "outro": "c4-phare",
+      "reward": {
+        "sparkles": 2,
+        "xp": 1
+      }
+    },
+    {
+      "id": "fw-gemmes",
+      "chapter": 4,
+      "label": "Ramasse 12 trésors en ville pour décorer le podium",
+      "emoji": "💎",
+      "goal": {
+        "type": "pickups",
+        "count": 12
+      },
+      "outro": "c4-gemmes",
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "fw-accessoires",
+      "chapter": 4,
+      "label": "À Vintage Mania, réussis un niveau du Grand tri vintage",
+      "emoji": "🧺",
+      "goal": {
+        "type": "minigame",
+        "game": "match3",
+        "minStars": 1
+      },
+      "outro": "c4-accessoires",
+      "reward": {
+        "coins": 40,
+        "xp": 1
+      }
+    },
+    {
+      "id": "fw-alliee",
+      "chapter": 4,
+      "label": "Va parler à Victoire (en ville ou chez Glam & Co)",
+      "emoji": "⚡",
+      "goal": {
+        "type": "talk",
+        "who": "victoire"
+      },
+      "outro": "c4-alliee",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "fw-mannequins",
+      "chapter": 4,
+      "label": "Chez Glam & Co, réussis le Conseil cliente avec 2 étoiles",
+      "emoji": "💁",
+      "goal": {
+        "type": "minigame",
+        "game": "clients",
+        "minStars": 2
+      },
+      "outro": "c4-mannequins",
+      "reward": {
+        "coins": 60,
+        "xp": 1
+      }
+    },
+    {
+      "id": "fw-badge",
+      "chapter": 4,
+      "label": "Atteins le grade « Styliste star » (missions et mini-jeux font gagner des étoiles)",
+      "emoji": "🌟",
+      "goal": {
+        "type": "rank",
+        "rank": 4
+      },
+      "outro": "c4-badge",
+      "reward": {
+        "coins": 80
+      }
+    },
+    {
+      "id": "fw-defile",
+      "chapter": 4,
+      "label": "C'est le grand soir : rejoins le Phare, au bout de la jetée",
+      "emoji": "✨",
+      "goal": {
+        "type": "reach",
+        "landmark": "phare"
+      },
+      "outro": "fin-chapitre-4",
+      "reward": {
+        "coins": 300,
+        "sparkles": 10
       }
     }
   ],
@@ -1095,6 +1275,238 @@
       {
         "who": "narrateur",
         "text": "« La Fashion Week a le plaisir de vous inviter… » Fin du chapitre 3. La suite arrive bientôt !"
+      }
+    ],
+    "c4-annonce": [
+      {
+        "who": "colette",
+        "text": "{name}, asseyez-vous. Non, restez debout : ce que j'ai à dire se dit debout."
+      },
+      {
+        "who": "colette",
+        "text": "La Fashion Week vient à Nini City. Pour la première fois. Et le comité veut que VOUS ouvriez la semaine."
+      },
+      {
+        "who": "nima",
+        "text": "Moi ? Ouvrir la Fashion Week ?"
+      },
+      {
+        "who": "colette",
+        "text": "Vous. Mais il nous faut un lieu spectaculaire, pas une simple salle. La ville est grande : allez voir le Musée de la Mode, dans le Quartier des Arts."
+      },
+      {
+        "who": "colette",
+        "text": "Et marchez la tête haute. À partir d'aujourd'hui, tout le monde vous regarde."
+      }
+    ],
+    "c4-musee": [
+      {
+        "who": "narrateur",
+        "text": "Des colonnes blanches, un dôme rose, et des robes de légende derrière les vitres."
+      },
+      {
+        "who": "sacha",
+        "text": "Oh, {name} ! Je fais des repérages photo. Avoue que ce musée a de l'allure."
+      },
+      {
+        "who": "nima",
+        "text": "Un défilé sur ces marches… ce serait magique."
+      },
+      {
+        "who": "sacha",
+        "text": "Alors il faut des affiches dans toute la ville. Et pour une affiche, il faut une tête d'affiche. Passe au Salon Bulle, juste à côté, puis viens me voir au studio !"
+      }
+    ],
+    "c4-relooking": [
+      {
+        "who": "narrateur",
+        "text": "Tu te regardes dans le grand miroir aux ampoules. Oui. C'est exactement ça."
+      },
+      {
+        "who": "ines",
+        "text": "ATTENDS. Tourne-toi. Encore. Tu es SUBLIME !"
+      },
+      {
+        "who": "nima",
+        "text": "Inès ? Tu m'as suivie jusqu'ici ?"
+      },
+      {
+        "who": "ines",
+        "text": "Évidemment. Je suis ta meilleure amie, c'est mon métier. Allez, file au Studio Flash, Sacha t'attend pour l'affiche !"
+      }
+    ],
+    "c4-affiche": [
+      {
+        "who": "sacha",
+        "text": "Ne bouge plus… Voilà. C'est LA photo."
+      },
+      {
+        "who": "narrateur",
+        "text": "Le lendemain, ton visage est sur tous les murs de Nini City : « Fashion Week · Ouverture par {name} »."
+      },
+      {
+        "who": "sacha",
+        "text": "Petit conseil : passe voir Inès. Elle a entendu quelque chose au café, et elle n'avait pas l'air tranquille."
+      }
+    ],
+    "c4-rumeur": [
+      {
+        "who": "ines",
+        "text": "Bon. Assieds-toi. J'ai un potin, et il n'est pas bon."
+      },
+      {
+        "who": "ines",
+        "text": "Le Musée de la Mode ferme pour travaux. Un mois. Ils ont trouvé une fuite au-dessus de la salle des robes de bal."
+      },
+      {
+        "who": "nima",
+        "text": "Mais… le défilé est dans quelques jours !"
+      },
+      {
+        "who": "ines",
+        "text": "Je sais. Mais écoute : un client m'a parlé d'un endroit, tout au sud. Au bout de la jetée, là où la mer devient rose le soir. Le Phare."
+      },
+      {
+        "who": "ines",
+        "text": "Va voir. Et mets des chaussures confortables, c'est au bout du monde."
+      }
+    ],
+    "c4-phare": [
+      {
+        "who": "narrateur",
+        "text": "La jetée s'avance dans la mer. Au bout, le Phare, rayé de rose et de blanc, balaie l'horizon."
+      },
+      {
+        "who": "nima",
+        "text": "Un podium sur la jetée. Le public sur la plage. Le soleil qui se couche derrière les mannequins…"
+      },
+      {
+        "who": "colette",
+        "text": "J'ai pensé exactement la même chose en vous suivant."
+      },
+      {
+        "who": "nima",
+        "text": "Madame Colette ?! Vous m'avez suivie ?"
+      },
+      {
+        "who": "colette",
+        "text": "Je supervise. C'est très différent. Le lieu est parfait, mais il est nu : il faut que ça brille. Ramassez tout ce qui scintille dans cette ville."
+      }
+    ],
+    "c4-gemmes": [
+      {
+        "who": "narrateur",
+        "text": "Douze gemmes, cousues une à une le long du podium. Au coucher du soleil, la jetée ressemble à une rivière de lumière."
+      },
+      {
+        "who": "ines",
+        "text": "J'ai pleuré. Deux fois. Et il n'y a même pas encore de mannequins."
+      },
+      {
+        "who": "colette",
+        "text": "Il manque les accessoires. Du vrai vintage, pas du neuf qui fait semblant. Allez fouiller chez Vintage Mania."
+      }
+    ],
+    "c4-accessoires": [
+      {
+        "who": "narrateur",
+        "text": "Au fond d'un carton : des lunettes papillon, un sac en perles, des gants de soie. Tout y est."
+      },
+      {
+        "who": "nima",
+        "text": "La collection est prête. Il ne manque plus que… les mannequins."
+      },
+      {
+        "who": "narrateur",
+        "text": "Et les meilleurs mannequins de la ville travaillent tous pour la même personne."
+      },
+      {
+        "who": "nima",
+        "text": "Victoire."
+      }
+    ],
+    "c4-alliee": [
+      {
+        "who": "victoire",
+        "text": "Laisse-moi deviner. Tu as un phare, des gemmes, des gants de soie, et personne pour les porter."
+      },
+      {
+        "who": "nima",
+        "text": "Tu es déjà au courant ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Tout le monde est au courant, ta tête est sur mon abribus. Je te prête mes mannequins."
+      },
+      {
+        "who": "nima",
+        "text": "… Gratuitement ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Ne sois pas ridicule. En échange, je défile en dernier, juste avant toi. Et tu habilles mes filles toi-même : montre-moi que tu sais écouter."
+      }
+    ],
+    "c4-mannequins": [
+      {
+        "who": "victoire",
+        "text": "Pas mal. Elles sont ravies. Ne le répète à personne, mais moi aussi."
+      },
+      {
+        "who": "colette",
+        "text": "Dernier détail. Le comité n'accepte en ouverture que les « Stylistes stars ». C'est écrit en tout petit dans le règlement."
+      },
+      {
+        "who": "nima",
+        "text": "Et je ne le suis pas encore…"
+      },
+      {
+        "who": "colette",
+        "text": "Pas encore. Mais vous n'en êtes plus loin. Au travail."
+      }
+    ],
+    "c4-badge": [
+      {
+        "who": "narrateur",
+        "text": "Une enveloppe dorée arrive à l'Agence. À l'intérieur, un badge : « Styliste star »."
+      },
+      {
+        "who": "ines",
+        "text": "JE LE SAVAIS ! Je l'avais dit à tout le café !"
+      },
+      {
+        "who": "colette",
+        "text": "Félicitations. Maintenant, allez au Phare. Le soleil se couche dans une heure, et on n'attend pas une étoile."
+      }
+    ],
+    "fin-chapitre-4": [
+      {
+        "who": "narrateur",
+        "text": "La plage est noire de monde. Le Phare s'allume. La musique monte, et la mer devient rose."
+      },
+      {
+        "who": "narrateur",
+        "text": "Les mannequins avancent sur la jetée, une à une. Les gemmes s'illuminent sous leurs pas."
+      },
+      {
+        "who": "victoire",
+        "text": "Bon. Je l'admets. C'est le plus beau défilé que cette ville ait jamais vu."
+      },
+      {
+        "who": "sacha",
+        "text": "J'ai la photo du siècle. Ne bougez plus jamais, personne !"
+      },
+      {
+        "who": "ines",
+        "text": "C'EST MA MEILLEURE AMIE ! LÀ ! SUR LA JETÉE ! Oui, encore elle !"
+      },
+      {
+        "who": "colette",
+        "text": "{name}, le comité vient de m'appeler. La saison prochaine, ils veulent une collection à votre nom."
+      },
+      {
+        "who": "narrateur",
+        "text": "Une collection à ton nom. Ta propre marque… La suite de l'histoire arrive bientôt ! 💕"
       }
     ]
   }

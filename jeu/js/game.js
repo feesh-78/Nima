@@ -109,6 +109,7 @@ export const game = {
     if (goal.type === "own_style") return "boutique";
     if (goal.type === "deliver") return "atelier";
     if (goal.type === "talk") return this.content.friends.people[goal.who]?.home || null;
+    if (goal.type === "beauty") return "salon";
     return null;
   },
 
@@ -156,6 +157,7 @@ export const game = {
     return {
       rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook(),
       talkTarget: goal?.type === "talk" ? goal.who : null,
+      targetLandmark: goal?.type === "reach" ? goal.landmark : null,
       found: this.save.explore.found,
       pickups: pickupsLeft(this.save, this.pickupSpots(), dayKey()),
     };
@@ -265,6 +267,13 @@ export const game = {
     const left = pickupsLeft(this.save, this.pickupSpots(), day).length;
     toast(`${reward.sparkles ? `💎 +${reward.sparkles}` : `💰 +${reward.coins}`}${left ? "" : " · Tous les trésors du jour sont ramassés ! ✨"}`);
     this.checkAchievements();
+    this.notify({ type: "state" }).catch((e) => console.error(e)); // l'histoire demande parfois d'en ramasser
+  },
+
+  /* L'héroïne arrive près d'un monument : découverte si c'est la première fois, puis l'histoire. */
+  async near(item) {
+    await this.discover(item);
+    await this.notify({ type: "near", landmark: item.id });
   },
 
   /* L'héroïne s'approche d'un monument pour la première fois. */
@@ -272,6 +281,7 @@ export const game = {
     if (isFound(this.save, item.id) || this.discovering) return;
     this.discovering = true;
     try {
+      this.city3d?.releaseStick?.();
       this.update((s) => discover(s, item.id));
       this.syncCity();
       const total = this.content.city.landmarks.length;
@@ -357,6 +367,7 @@ export const game = {
       const ctx = { save: this.save, outfits: this.content.outfits, rankId: this.rank().rank.id, homes };
       const step = completedStep(this.save, this.content.story, current, ctx);
       if (!step) break;
+      this.city3d?.releaseStick?.(); // une fenêtre va s'ouvrir : elle s'arrête de marcher
       this.update(advance);
       this.syncCity();
       if (step.outro) await this.dialogue(step.outro);

@@ -389,6 +389,11 @@ Mission de l'agent, dans l'ordre :
       - Succès : 27 objectifs à long terme (`data/achievements.json`,
         `js/systems/achievements.js`), débloqués automatiquement avec leur récompense ;
         liste dans le menu « Mes succès ». Sauvegarde en version 7 (`beauty`, `achievements`).
+- [x] **v1.5.0 : chapitre 4 « La Fashion Week ».** 12 étapes qui font traverser la grande
+      ville (Musée de la Mode, Salon Bulle, Phare au bout de la jetée, trésors à ramasser).
+      Trois nouveaux types d'objectif dans `js/systems/story.js` : `reach` (s'approcher d'un
+      monument), `beauty` (valider un look au salon), `pickups` (ramasser des trésors, comptés
+      depuis le début de l'étape). Le monument visé porte une étoile en ville et sur le plan.
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),

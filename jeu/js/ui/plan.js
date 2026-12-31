@@ -65,7 +65,15 @@ function draw(canvas, city, save) {
     g.fillText(d.name, rx + rw / 2, ty, rw - 40);
   }
   // lieux et monuments
-  const pin = (x, y, emoji, known) => {
+  const goal = game.step()?.goal;
+  const targetId = goal?.type === "reach" ? goal.landmark : game.targetPlace();
+  const pin = (x, y, emoji, known, target) => {
+    if (target) {
+      g.fillStyle = "#ffd84d";
+      g.beginPath();
+      g.arc(x, y, 120, 0, Math.PI * 2);
+      g.fill();
+    }
     g.fillStyle = known ? "#ffffff" : "rgba(255,255,255,0.45)";
     g.beginPath();
     g.arc(x, y, 84, 0, Math.PI * 2);
@@ -75,10 +83,10 @@ function draw(canvas, city, save) {
     g.stroke();
     g.font = "100px sans-serif";
     g.fillStyle = "#2a0b3d";
-    g.fillText(known ? emoji : "?", x, y + 8);
+    g.fillText(known ? emoji : target ? "⭐" : "?", x, y + 8);
   };
-  for (const l of city.landmarks || []) pin(l.x, l.y - 80, l.emoji, isFound(save, l.id));
-  for (const p of city.places) pin(p.x, p.y - 90, p.emoji, true);
+  for (const l of city.landmarks || []) pin(l.x, l.y - 80, l.emoji, isFound(save, l.id), l.id === targetId);
+  for (const p of city.places) pin(p.x, p.y - 90, p.emoji, true, p.id === targetId);
   // l'héroïne
   const me = game.city3d?.built ? game.city3d.playerPos : save.pos || city.spawn;
   g.fillStyle = "#ff2e93";
@@ -101,7 +109,7 @@ export async function showPlan() {
     html: `
       <p class="modal-sub">📍 Lieux découverts : <b>${found} / ${total}</b> · Touche un lieu connu pour y aller en taxi 🚕</p>
       <div class="plan-wrap"><canvas class="plan-canvas" id="plan-canvas"></canvas></div>
-      <p class="plan-pick" id="plan-pick">Les « ? » sont des lieux à découvrir en te promenant.</p>`,
+      <p class="plan-pick" id="plan-pick">Les « ? » sont des lieux à découvrir en te promenant. Ton objectif est entouré d'or ⭐</p>`,
     buttons: [{ label: "Fermer", value: "close", primary: true }],
   });
   const canvas = $("#plan-canvas");

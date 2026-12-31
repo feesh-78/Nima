@@ -587,11 +587,15 @@ export class City3D {
     const label = document.createElement("div");
     label.className = "city-label city-label--landmark";
     const name = document.createElement("span");
-    label.appendChild(name);
+    const star = document.createElement("div"); // étoile quand l'histoire demande d'y aller
+    star.className = "city-star";
+    star.textContent = "⭐";
+    star.hidden = true;
+    label.append(star, name);
     label.style.display = "none";
     this.labelsEl.appendChild(label);
     const top = new THREE.Vector3(item.x * U, Math.min(model.userData.height, 3.2) + 0.3, item.y * U - f.h * U * 0.5);
-    this.landmarks.set(item.id, { item, model, label, name, top, found: false, radius: Math.max(f.w, f.h) * U * 0.5 + 1.1 });
+    this.landmarks.set(item.id, { item, model, label, name, star, top, found: false, near: false, target: false, radius: Math.max(f.w, f.h) * U * 0.5 + 1.1 });
   }
 
   /* Trésors à ramasser : de petites gemmes qui tournent (un seul objet pour toutes). */
@@ -756,6 +760,10 @@ export class City3D {
     for (const v of this.landmarks.values()) {
       v.found = found.has(v.item.id);
       v.name.textContent = `${v.item.emoji} ${v.item.name}`;
+      const target = this.state.targetLandmark === v.item.id;
+      if (target && !v.target) v.near = false; // nouvel objectif : y être déjà compte dès le prochain pas
+      v.target = target;
+      v.star.hidden = !target;
     }
     this.pickups = (this.state.pickups || []).slice(0, 40);
     this.pickupMesh.count = this.pickups.length;
@@ -1142,10 +1150,14 @@ export class City3D {
   explore() {
     const me = this.player.group.position;
     for (const v of this.landmarks.values()) {
-      if (v.found) continue;
-      if (Math.hypot(me.x - v.item.x * U, me.z - (v.item.y * U - v.radius * 0.3)) < v.radius) {
+      const dist = Math.hypot(me.x - v.item.x * U, me.z - (v.item.y * U - v.radius * 0.3));
+      if (dist < v.radius) {
+        if (v.near) continue;
+        v.near = true; // on ne prévient qu'une fois par passage
         v.found = true;
-        this.bridge.onDiscover?.(v.item);
+        this.bridge.onNear?.(v.item);
+      } else if (dist > v.radius + 0.6) {
+        v.near = false;
       }
     }
     for (const pk of this.pickups) {
@@ -1300,7 +1312,7 @@ export class City3D {
       const p = v.top.clone().project(this.camera);
       const far = this.camera.position.distanceTo(v.top);
       const raw = ((1 - p.y) / 2) * h;
-      const visible = v.found && p.z < 1 && Math.abs(p.x) < 1.2 && p.y > -1.05 && raw > 104 && far < 22;
+      const visible = (v.found || v.target) && p.z < 1 && Math.abs(p.x) < 1.2 && p.y > -1.05 && raw > 104 && far < (v.target ? 45 : 22);
       v.label.style.display = visible ? "" : "none";
       if (visible) {
         const scale = THREE.MathUtils.clamp(9 / far, 0.55, 0.9);
