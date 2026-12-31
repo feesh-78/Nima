@@ -8,7 +8,8 @@
      habitant pour lui dire bonjour.
    L'interface reçoit les événements par le « pont » (bridge) :
      bridge.onEnter(place), bridge.onLocked(place), bridge.onMove({x, y}),
-     bridge.onTalk(id) → la phrase que l'habitant dit dans sa bulle.
+     bridge.onTalk(id) → la phrase que l'habitant dit dans sa bulle,
+     bridge.onDiscover(monument), bridge.onPickup(trésor), bridge.onDistrict(quartier).
 
    Unités : 1 unité 3D = 100 « pixels » du plan de la ville.
    ======================================================================= */
@@ -16,7 +17,7 @@
 import * as THREE from "../../vendor/three-0.160.0.module.min.js";
 import { buildGrid, cellOf, nearestFree, findPath, pathToPoints, footprint } from "../systems/pathfinding.js";
 import { Builder, haloSprite } from "./kit3d.js";
-import { buildModel, hasModel } from "./buildings3d.js";
+import { buildModel, hasModel, drawBuilding } from "./buildings3d.js";
 import { Character } from "./character3d.js";
 
 const U = 0.01; // pixels du plan → unités 3D
@@ -24,7 +25,9 @@ const PITCH = THREE.MathUtils.degToRad(44); // inclinaison de la caméra vers le
 const FOV = 68; // grand angle : la perspective se sent bien sur un écran de téléphone
 const VIEW_WIDTH = 5.0; // largeur de ville visible à hauteur de l'héroïne
 const ZOOMS = [1, 0.62, 1.6]; // normal, de près, de haut
-const SPEED = 2.5; // unités par seconde
+const SPEED = 2.5; // unités par seconde, en marchant
+const RUN_SPEED = 4.4; // sur les longs trajets, elle court
+const RUN_FROM = 9; // distance (unités) à partir de laquelle elle court
 const NPC_SPEED = 1.15;
 const CURB = 0.06; // hauteur des trottoirs
 const PLAYER_SIZE = 1.2;
@@ -116,13 +119,15 @@ export class City3D {
     if (!this.built) await this.build();
     const spawn = this.state.pos || city.spawn;
     const p = this.freePoint(spawn.x, spawn.y);
-    this.player.group.position.set(p.x * U, CURB, p.y * U);
+    this.player.group.position.set(p.x * U, this.heightAt(p.x, p.y), p.y * U);
     this.player.face(0, true);
     this.path = [];
     this.pendingPlace = null;
+    this.district = null;
     this.focus.set(p.x * U, 0.6, p.y * U - 1.45);
     this.swoop = 1; // la caméra plonge sur la ville en arrivant
     this.refresh(this.state);
+    this.explore();
     this.canvas.hidden = false;
     this.labelsEl.hidden = false;
     this.paused = false;
@@ -182,11 +187,13 @@ export class City3D {
     const sun = new THREE.DirectionalLight(0xfff0e6, 1.75);
     const cx = (width * U) / 2;
     const cz = (height * U) / 2;
-    sun.position.set(cx - 13, 22, cz + 9);
+    const reach = Math.hypot(width, height) * U * 0.5 + 3; // toute la ville tient dans la carte des ombres
+    sun.position.set(cx - 26, 44, cz + 18);
     sun.target.position.set(cx, 0, cz);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 15, bottom: -15, near: 1, far: 70 });
+    const big = this.renderer.capabilities.maxTextureSize >= 4096 && reach > 16;
+    sun.shadow.mapSize.set(big ? 4096 : 2048, big ? 4096 : 2048);
+    Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 140 });
     sun.shadow.bias = -0.0012;
     sun.shadow.normalBias = 0.02;
     this.scene.add(sun, sun.target);
@@ -200,11 +207,17 @@ export class City3D {
       g.fillRect(0, 0, s, s);
     });
 
+    this.spinners = [];
+    this.landmarks = new Map();
     this.buildGround(width * U, height * U);
-    this.buildSkyline(width * U, height * U);
+    this.buildSkyline(width * U, (this.city.beach ? this.city.beach.y0 : height) * U);
     this.buildBeach(width * U, height * U);
+    this.buildWaters();
+    this.buildBuildings();
     this.buildGreenery();
     this.city.decor.forEach((d) => this.addDecor(d));
+    (this.city.landmarks || []).forEach((l) => this.addLandmark(l));
+    this.addPickups();
     (this.city.traffic || []).forEach((lane, i) => this.addCars(lane, i));
     this.city.places.forEach((p) => this.addPlace(p));
     this.addPlayer();
@@ -220,6 +233,7 @@ export class City3D {
 
   /* Pâtés de maisons : tout ce qui n'est pas une rue. */
   blocks() {
+    if (this.city.blocks) return this.city.blocks;
     const { width, height } = this.city.world;
     const horizontal = this.city.streets.filter((s) => s.w >= s.h).sort((a, b) => a.y - b.y);
     const vertical = this.city.streets.filter((s) => s.w < s.h).sort((a, b) => a.x - b.x);
@@ -243,7 +257,7 @@ export class City3D {
   }
 
   buildGround(w, h) {
-    const base = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), new THREE.MeshLambertMaterial({ color: COLORS.street }));
+    const base = new THREE.Mesh(new THREE.PlaneGeometry(w + 70, h + 70), new THREE.MeshLambertMaterial({ color: COLORS.street }));
     base.rotation.x = -Math.PI / 2;
     base.position.set(w / 2, 0, h / 2);
     base.receiveShadow = true;
@@ -258,22 +272,29 @@ export class City3D {
       g.strokeRect(0, 0, s, s);
     });
     paving.wrapS = paving.wrapT = THREE.RepeatWrapping;
-    const curbMat = new THREE.MeshLambertMaterial({ color: COLORS.curb });
-    const side = new THREE.MeshLambertMaterial({ color: COLORS.block });
+    // Tous les trottoirs en deux objets : les dessus dallés, et les bordures.
+    const tops = { pos: [], uv: [], nor: [] };
+    const edges = new Builder();
     for (const b of this.blocks()) {
-      const bw = b.w * U;
-      const bh = b.h * U;
-      const map = paving.clone();
-      map.repeat.set(bw / 0.8, bh / 0.8);
-      const top = new THREE.MeshLambertMaterial({ color: COLORS.block, map });
-      const block = new THREE.Mesh(new THREE.BoxGeometry(bw, CURB, bh), [side, side, top, side, side, side]);
-      block.position.set((b.x + b.w / 2) * U, CURB / 2, (b.y + b.h / 2) * U);
-      block.receiveShadow = true;
-      this.scene.add(block);
-      const rim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.1, CURB * 0.6, bh + 0.1), curbMat);
-      rim.position.set(block.position.x, CURB * 0.3, block.position.z);
-      this.scene.add(rim);
+      const x1 = b.x * U;
+      const x2 = (b.x + b.w) * U;
+      const z1 = b.y * U;
+      const z2 = (b.y + b.h) * U;
+      tops.pos.push(x1, CURB, z2, x2, CURB, z2, x2, CURB, z1, x1, CURB, z2, x2, CURB, z1, x1, CURB, z1);
+      for (const [x, z] of [[x1, z2], [x2, z2], [x2, z1], [x1, z2], [x2, z1], [x1, z1]]) tops.uv.push(x / 0.8, z / 0.8);
+      for (let i = 0; i < 6; i++) tops.nor.push(0, 1, 0);
+      edges.box(b.w * U + 0.1, CURB * 0.6, b.h * U + 0.1, COLORS.curb, (x1 + x2) / 2, CURB * 0.3, (z1 + z2) / 2);
+      edges.box(b.w * U, CURB * 0.9, b.h * U, COLORS.block, (x1 + x2) / 2, CURB * 0.5, (z1 + z2) / 2);
     }
+    const topGeo = new THREE.BufferGeometry();
+    topGeo.setAttribute("position", new THREE.Float32BufferAttribute(tops.pos, 3));
+    topGeo.setAttribute("normal", new THREE.Float32BufferAttribute(tops.nor, 3));
+    topGeo.setAttribute("uv", new THREE.Float32BufferAttribute(tops.uv, 2));
+    const pavement = new THREE.Mesh(topGeo, new THREE.MeshLambertMaterial({ color: COLORS.block, map: paving }));
+    pavement.receiveShadow = true;
+    this.scene.add(pavement);
+    const curbs = edges.build({ shadows: false });
+    this.scene.add(curbs);
 
     // pelouses, place de la fontaine et fleurs
     const rnd = seededRandom(7);
@@ -284,9 +305,10 @@ export class City3D {
       const cx = (lawn.x + lawn.w / 2) * U;
       const cz = (lawn.y + lawn.h / 2) * U;
       deco.box(lw + 0.1, 0.03, lh + 0.1, lawn.plaza ? COLORS.plazaEdge : COLORS.lawnEdge, cx, CURB + 0.015, cz);
-      deco.box(lw, 0.05, lh, lawn.plaza ? COLORS.plaza : COLORS.lawn, cx, CURB + 0.025, cz);
+      deco.box(lw, 0.05, lh, lawn.plaza ? COLORS.plaza : lawn.park ? 0x7fe0b8 : COLORS.lawn, cx, CURB + 0.025, cz);
       if (lawn.plaza) continue;
-      for (let i = 0; i < 26; i++) {
+      const flowers = Math.min(160, Math.round(lw * lh * 2.6));
+      for (let i = 0; i < flowers; i++) {
         deco.sphere(0.035, FLOWERS[Math.floor(rnd() * FLOWERS.length)], cx + (rnd() - 0.5) * (lw - 0.3), CURB + 0.07, cz + (rnd() - 0.5) * (lh - 0.3), { seg: 5, rings: 3, glow: true });
       }
     }
@@ -311,12 +333,12 @@ export class City3D {
     }
     for (const hs of horizontal) {
       for (const vs of vertical) {
-        if (vs.y > hs.y || vs.y + vs.h < hs.y + hs.h) continue;
+        if (vs.y > hs.y || vs.y + vs.h < hs.y + hs.h || hs.x > vs.x || hs.x + hs.w < vs.x + vs.w) continue;
         for (let k = 0; k < 5; k++) {
           const off = 8 + k * 16;
           dashes.push({ x: vs.x - 16, y: hs.y + off, w: 20, h: 8 }, { x: vs.x + vs.w + 16, y: hs.y + off, w: 20, h: 8 });
-          dashes.push({ x: vs.x + off, y: hs.y - 16, w: 8, h: 20 });
-          if (hs.y + hs.h + 16 < this.city.world.height) dashes.push({ x: vs.x + off, y: hs.y + hs.h + 16, w: 8, h: 20 });
+          if (hs.y - 16 > vs.y) dashes.push({ x: vs.x + off, y: hs.y - 16, w: 8, h: 20 });
+          if (hs.y + hs.h + 16 < vs.y + vs.h) dashes.push({ x: vs.x + off, y: hs.y + hs.h + 16, w: 8, h: 20 });
         }
       }
     }
@@ -373,7 +395,7 @@ export class City3D {
       if (rnd() < 0.4) extras.box(bw * 0.5, 0.28, 0.08, ["#ff2e93", "#7af3ff", "#ffd84d"][Math.floor(rnd() * 3)], x, bh + 0.24, z + bd * 0.3, { glow: true });
     };
 
-    for (let z = -5.5; z < h + 2; z += 1.9) {
+    for (let z = -5.5; z < h - 0.5; z += 1.9) {
       for (let row = 0; row < 3; row++) {
         const bw = 1.1 + rnd() * 0.9;
         const bh = 1.6 + rnd() * (2.2 + row * 1.8);
@@ -396,10 +418,13 @@ export class City3D {
     this.scene.add(tops);
   }
 
-  /* Au sud de la ville : une promenade, du sable et la mer. */
+  /* Au sud de la ville : le sable, la mer, la jetée et le ponton. */
   buildBeach(w, h) {
-    const sand = new THREE.Mesh(new THREE.BoxGeometry(w + 24, 0.05, 2.4), new THREE.MeshLambertMaterial({ color: 0xffd9c2 }));
-    sand.position.set(w / 2, 0.025, h + 1.25);
+    const beach = this.city.beach || { y0: this.city.world.height, y1: this.city.world.height + 240 };
+    const z0 = beach.y0 * U;
+    const z1 = beach.y1 * U;
+    const sand = new THREE.Mesh(new THREE.BoxGeometry(w + 60, 0.05, z1 - z0 + 0.4), new THREE.MeshLambertMaterial({ color: 0xffd9c2 }));
+    sand.position.set(w / 2, 0.025, (z0 + z1) / 2 + 0.2);
     sand.receiveShadow = true;
     this.scene.add(sand);
     const seaTex = canvasTexture(256, (g, s) => {
@@ -418,25 +443,79 @@ export class City3D {
       }
     });
     seaTex.wrapS = seaTex.wrapT = THREE.RepeatWrapping;
-    seaTex.repeat.set(8, 3);
-    this.sea = new THREE.Mesh(new THREE.PlaneGeometry(w + 24, 14), new THREE.MeshBasicMaterial({ map: seaTex }));
+    seaTex.repeat.set(Math.round((w + 60) / 4), 5);
+    this.sea = new THREE.Mesh(new THREE.PlaneGeometry(w + 60, 24), new THREE.MeshBasicMaterial({ map: seaTex }));
     this.sea.rotation.x = -Math.PI / 2;
-    this.sea.position.set(w / 2, 0.02, h + 9.4);
+    this.sea.position.set(w / 2, 0.02, z1 + 12);
     this.scene.add(this.sea);
-    // palmiers, parasols et serviettes sur le sable
+
     const b = new Builder();
-    for (let i = 0; i < 7; i++) {
-      const x = 0.6 + i * 1.7;
-      const palm = buildModel("palmier", 0.95 + (i % 3) * 0.12, 0.3);
-      palm.position.set(x, 0.05, h + 0.7 + (i % 2) * 0.6);
-      this.scene.add(palm);
-      const ux = x + 0.85;
-      const uz = h + 1.5 + (i % 2) * 0.5;
-      b.cyl(0.015, 0.015, 0.6, "#ffffff", ux, 0.35, uz, { seg: 5 });
-      b.cone(0.36, 0.17, i % 2 ? "#ff5fae" : "#fff5fb", ux, 0.71, uz, { seg: 8 });
-      b.box(0.3, 0.012, 0.5, i % 2 ? "#7af3ff" : "#ffd84d", ux + 0.1, 0.06, uz + 0.25, { ry: 0.3 });
+    // parasols et serviettes sur le sable
+    const rnd = seededRandom(31);
+    for (let x = 0.9; x < w - 0.5; x += 1.5 + rnd() * 0.8) {
+      if ((this.city.walkways || []).some((r) => Math.abs(x - (r.x + r.w / 2) * U) < 1.1)) continue;
+      const z = z0 + 0.9 + rnd() * (z1 - z0 - 1.5);
+      const hot = rnd() < 0.5;
+      b.cyl(0.015, 0.015, 0.6, "#ffffff", x, 0.35, z, { seg: 5 });
+      b.cone(0.36, 0.17, hot ? "#ff5fae" : "#fff5fb", x, 0.71, z, { seg: 8 });
+      b.box(0.3, 0.012, 0.5, hot ? "#7af3ff" : "#ffd84d", x + 0.1, 0.06, z + 0.25, { ry: 0.3 });
+    }
+    // jetée et ponton : des planches sur pilotis, avec une rambarde
+    for (const r of this.city.walkways || []) {
+      const cx = (r.x + r.w / 2) * U;
+      const rw = r.w * U;
+      const za = r.y * U - 0.2;
+      const zb = (r.y + r.h) * U;
+      b.box(rw, 0.08, zb - za, "#e7c9a8", cx, 0.12, (za + zb) / 2);
+      for (let z = za + 0.2; z < zb; z += 0.36) b.box(rw, 0.012, 0.03, "#c9a37a", cx, 0.166, z);
+      for (let z = za + 0.5; z < zb; z += 0.9) {
+        for (const s of [-1, 1]) {
+          b.cyl(0.035, 0.035, 0.5, "#8a5a3e", cx + s * (rw / 2 - 0.02), -0.05, z, { seg: 6 });
+          b.cyl(0.02, 0.02, 0.36, "#fff0f8", cx + s * (rw / 2 - 0.03), 0.34, z, { seg: 5 });
+        }
+      }
+      for (const s of [-1, 1]) b.box(0.03, 0.03, zb - za - 0.5, "#ff9fd0", cx + s * (rw / 2 - 0.03), 0.5, (za + zb) / 2 + 0.2);
     }
     this.scene.add(b.build());
+  }
+
+  /* Lacs et bassins (data : waters, des ovales). */
+  buildWaters() {
+    const waters = this.city.waters || [];
+    if (!waters.length) return;
+    const tex = canvasTexture(128, (g, s) => {
+      const grad = g.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2);
+      grad.addColorStop(0, "#9ff3ff");
+      grad.addColorStop(1, "#5cc6ee");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, s, s);
+    });
+    for (const wtr of waters) {
+      const rim = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshLambertMaterial({ color: 0xf6dccb }));
+      rim.rotation.x = -Math.PI / 2;
+      rim.scale.set(wtr.rx * U + 0.12, wtr.ry * U + 0.12, 1);
+      rim.position.set(wtr.x * U, CURB + 0.056, wtr.y * U);
+      const water = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ map: tex }));
+      water.rotation.x = -Math.PI / 2;
+      water.scale.set(wtr.rx * U, wtr.ry * U, 1);
+      water.position.set(wtr.x * U, CURB + 0.062, wtr.y * U);
+      this.scene.add(rim, water);
+    }
+  }
+
+  /* Immeubles du décor, fusionnés par grands carrés de ville : ceux qui sont hors de l'écran ne coûtent rien. */
+  buildBuildings() {
+    const chunks = new Map();
+    for (const item of this.city.buildings || []) {
+      const key = `${Math.floor(item.x / 900)}:${Math.floor(item.y / 980)}`;
+      if (!chunks.has(key)) chunks.set(key, new Builder());
+      drawBuilding(chunks.get(key), { x: item.x * U, z: item.y * U, w: item.w * U, d: item.d * U, h: item.h, style: item.style, tint: item.tint });
+    }
+    for (const b of chunks.values()) {
+      const group = b.build();
+      group.position.y = CURB;
+      this.scene.add(group);
+    }
   }
 
   /* Arbres et lampadaires : fusionnés en un seul objet chacun. */
@@ -451,21 +530,34 @@ export class City3D {
       b.ico(0.36 * s, t.color, x, CURB + 0.78 * s, z, { ry: a });
       b.ico(0.24 * s, t.color, x + Math.cos(a) * 0.14 * s, CURB + 1.08 * s, z + Math.sin(a) * 0.14 * s, { ry: a * 2 });
     }
-    for (const l of this.city.lamps || []) {
+    const lamps = this.city.lamps || [];
+    const halos = new Float32Array(lamps.length * 3);
+    const pools = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 16),
+      new THREE.MeshBasicMaterial({ map: this.blobTexture, color: 0xffc9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.17 }), lamps.length);
+    const m = new THREE.Matrix4();
+    const flat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+    lamps.forEach((l, i) => {
       const x = l.x * U;
       const z = l.y * U;
-      b.cyl(0.05, 0.06, 0.06, "#5d3a9b", x, CURB + 0.03, z, { seg: 8 });
-      b.cyl(0.02, 0.028, 1.15, "#5d3a9b", x, CURB + 0.575, z, { seg: 6 });
-      b.cyl(0.06, 0.03, 0.05, "#5d3a9b", x, CURB + 1.15, z, { seg: 8 });
-      b.sphere(0.085, "#fff3c4", x, CURB + 1.24, z, { seg: 8, rings: 6, glow: true });
-      const glow = haloSprite(0xffd9a8, 1.5, 0.8);
-      glow.position.set(x, CURB + 1.2, z);
-      const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 20),
-        new THREE.MeshBasicMaterial({ map: this.blobTexture, color: 0xffc9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.17 }));
-      pool.rotation.x = -Math.PI / 2;
-      pool.position.set(x, CURB + 0.012, z);
-      this.scene.add(glow, pool);
-    }
+      const base = l.y >= (this.city.beach?.y1 ?? Infinity) ? 0.16 : CURB; // sur la jetée
+      b.cyl(0.05, 0.06, 0.06, "#5d3a9b", x, base + 0.03, z, { seg: 8 });
+      b.cyl(0.02, 0.028, 1.15, "#5d3a9b", x, base + 0.575, z, { seg: 6 });
+      b.cyl(0.06, 0.03, 0.05, "#5d3a9b", x, base + 1.15, z, { seg: 8 });
+      b.sphere(0.085, "#fff3c4", x, base + 1.24, z, { seg: 8, rings: 6, glow: true });
+      halos.set([x, base + 1.2, z], i * 3);
+      m.compose(new THREE.Vector3(x, base + 0.012, z), flat, new THREE.Vector3(1, 1, 1));
+      pools.setMatrixAt(i, m);
+    });
+    const haloGeo = new THREE.BufferGeometry();
+    haloGeo.setAttribute("position", new THREE.BufferAttribute(halos, 3));
+    const haloPoints = new THREE.Points(haloGeo, new THREE.PointsMaterial({
+      size: 1.5, map: this.blobTexture, color: 0xffd9a8, transparent: true, opacity: 0.55,
+      blending: THREE.AdditiveBlending, depthWrite: false, fog: false,
+    }));
+    haloPoints.renderOrder = 9000;
+    pools.frustumCulled = false;
+    haloPoints.frustumCulled = false;
+    this.scene.add(pools, haloPoints);
     this.scene.add(b.build());
   }
 
@@ -477,6 +569,37 @@ export class City3D {
     const model = buildModel(id, id === "palmier" ? item.width / 100 : item.width * U, f.h * U);
     model.position.set(item.x * U, CURB + (id === "fontaine" ? 0.04 : 0), item.y * U);
     this.scene.add(model);
+  }
+
+  /* Un monument à découvrir : son modèle, et une étiquette qui n'apparaît qu'une fois découvert. */
+  addLandmark(item) {
+    if (!hasModel(item.model)) return;
+    const f = footprint(item);
+    const model = buildModel(item.model, f.w * U, f.h * U);
+    const onWater = item.y >= (this.city.beach?.y1 ?? Infinity);
+    model.position.set(item.x * U, onWater ? (item.solid === false ? 0.02 : 0.16) : CURB + (item.model === "lac" ? 0.06 : 0), item.y * U);
+    this.scene.add(model);
+    model.userData.spinners.forEach((sp) => this.spinners.push(sp));
+    const label = document.createElement("div");
+    label.className = "city-label city-label--landmark";
+    const name = document.createElement("span");
+    label.appendChild(name);
+    label.style.display = "none";
+    this.labelsEl.appendChild(label);
+    const top = new THREE.Vector3(item.x * U, Math.min(model.userData.height, 3.2) + 0.3, item.y * U - f.h * U * 0.5);
+    this.landmarks.set(item.id, { item, model, label, name, top, found: false, radius: Math.max(f.w, f.h) * U * 0.5 + 1.1 });
+  }
+
+  /* Trésors à ramasser : de petites gemmes qui tournent (un seul objet pour toutes). */
+  addPickups() {
+    const max = 40;
+    this.pickupMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.17, 0),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), max);
+    this.pickupMesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3);
+    this.pickupMesh.count = 0;
+    this.pickupMesh.frustumCulled = false;
+    this.scene.add(this.pickupMesh);
+    this.pickups = [];
   }
 
   addPlace(place) {
@@ -615,7 +738,8 @@ export class City3D {
   /* ---------- État venu de l'interface ---------- */
 
   /* state : { rankId, target (id du lieu de l'objectif en cours ou null), look (apparence de l'héroïne),
-     talkTarget (habitant à qui l'histoire demande de parler, ou null) } */
+     talkTarget (habitant à qui l'histoire demande de parler, ou null),
+     found (monuments déjà découverts), pickups (trésors du jour : [{ id, x, y, kind }]) } */
   refresh(state) {
     this.state = { ...this.state, ...state };
     const lookKey = JSON.stringify(this.state.look || {});
@@ -624,6 +748,17 @@ export class City3D {
       this.player.setLook(this.state.look || {});
     }
     for (const n of this.npcs) n.star.hidden = this.state.talkTarget !== n.id;
+    const found = new Set(this.state.found || []);
+    for (const v of this.landmarks.values()) {
+      v.found = found.has(v.item.id);
+      v.name.textContent = `${v.item.emoji} ${v.item.name}`;
+    }
+    this.pickups = (this.state.pickups || []).slice(0, 40);
+    this.pickupMesh.count = this.pickups.length;
+    const gold = new THREE.Color(0xffd84d);
+    const gem = new THREE.Color(0x7af3ff);
+    this.pickups.forEach((pk, i) => this.pickupMesh.setColorAt(i, pk.kind === "sparkle" ? gem : gold));
+    if (this.pickupMesh.instanceColor) this.pickupMesh.instanceColor.needsUpdate = true;
     for (const v of this.places.values()) {
       const locked = this.state.rankId < (v.place.minRank || 1);
       const target = this.state.target === v.place.id && !locked;
@@ -853,7 +988,7 @@ export class City3D {
       const dist = Math.hypot(dx, dz);
       if (dist > 0.02) char.face(Math.atan2(dx, dz));
       if (dist <= budget) {
-        group.position.set(target.x * U, CURB, target.y * U);
+        group.position.set(target.x * U, group.position.y, target.y * U);
         path.shift();
         budget -= dist;
       } else {
@@ -865,9 +1000,90 @@ export class City3D {
     return true;
   }
 
+  /* Distance qu'il reste à parcourir sur le chemin en cours (unités 3D). */
+  remaining() {
+    let from = this.player.group.position;
+    let total = 0;
+    let px = from.x;
+    let pz = from.z;
+    for (const pt of this.path) {
+      total += Math.hypot(pt.x * U - px, pt.y * U - pz);
+      px = pt.x * U;
+      pz = pt.y * U;
+    }
+    return total;
+  }
+
+  /* Emmène l'héroïne d'un coup à un endroit du plan (taxi). */
+  teleport(x, y) {
+    const p = this.freePoint(x, y);
+    this.path = [];
+    this.pendingPlace = null;
+    this.player.group.position.set(p.x * U, this.heightAt(p.x, p.y), p.y * U);
+    this.player.face(0, true);
+    this.focus.set(p.x * U, 0.6, p.y * U - 1.45);
+    this.swoop = 0.6;
+    this.idleTime = 1;
+    this.bridge.onMove?.({ x: Math.round(p.x), y: Math.round(p.y) });
+    this.explore();
+  }
+
+  /* Hauteur du sol : le trottoir en ville, les planches sur la jetée. */
+  heightAt(x, y) {
+    return y >= (this.city.beach?.y1 ?? Infinity) ? 0.16 : CURB;
+  }
+
+  /* Ce que la promenade fait découvrir : monuments, trésors, changement de quartier. */
+  explore() {
+    const me = this.player.group.position;
+    for (const v of this.landmarks.values()) {
+      if (v.found) continue;
+      if (Math.hypot(me.x - v.item.x * U, me.z - (v.item.y * U - v.radius * 0.3)) < v.radius) {
+        v.found = true;
+        this.bridge.onDiscover?.(v.item);
+      }
+    }
+    for (const pk of this.pickups) {
+      if (pk.taken) continue;
+      if (Math.hypot(me.x - pk.x * U, me.z - pk.y * U) < 0.5) {
+        pk.taken = true;
+        this.bridge.onPickup?.(pk);
+      }
+    }
+    const x = me.x / U;
+    const y = me.z / U;
+    // le quartier le plus proche (dans une rue, on est entre deux pâtés de maisons)
+    let district = null;
+    let best = Infinity;
+    for (const d of this.city.districts || []) {
+      for (const [rx, ry, rw, rh] of d.rects) {
+        const dist = Math.hypot(Math.max(rx - x, 0, x - (rx + rw)), Math.max(ry - y, 0, y - (ry + rh)));
+        if (dist < best) {
+          best = dist;
+          district = d;
+        }
+      }
+    }
+    if (district && district.id !== this.district) {
+      this.district = district.id;
+      this.bridge.onDistrict?.(district);
+    }
+  }
+
   updatePlayer(dt) {
-    const moving = this.advance(this.player.group, this.player, this.path, SPEED * dt);
-    this.player.update(dt, moving, 1);
+    const far = this.path.length ? this.remaining() : 0;
+    this.sprinting = this.path.length ? (this.sprinting ? far > 2.5 : far > RUN_FROM) : false;
+    const speed = this.sprinting ? RUN_SPEED : SPEED;
+    const moving = this.advance(this.player.group, this.player, this.path, speed * dt);
+    this.player.update(dt, moving, this.sprinting ? 1.45 : 1);
+    if (moving) {
+      this.player.group.position.y = this.heightAt(this.player.group.position.x / U, this.player.group.position.z / U);
+      this.exploreTimer = (this.exploreTimer || 0) + dt;
+      if (this.exploreTimer > 0.2) {
+        this.exploreTimer = 0;
+        this.explore();
+      }
+    }
     if (moving && !this.path.length) this.arrive();
     if (!moving) {
       // au repos depuis un moment : elle se tourne vers nous
@@ -875,7 +1091,7 @@ export class City3D {
       if (this.idleTime > 0.5 && this.idleTime < 0.6) this.player.face(0);
     }
     const p = this.player.group.position;
-    this.playerShadow.position.set(p.x, CURB + 0.012, p.z);
+    this.playerShadow.position.set(p.x, p.y + 0.012, p.z);
   }
 
   updateWalkers(dt) {
@@ -969,6 +1185,17 @@ export class City3D {
         }
       }
     }
+    for (const v of this.landmarks.values()) {
+      const p = v.top.clone().project(this.camera);
+      const far = this.camera.position.distanceTo(v.top);
+      const raw = ((1 - p.y) / 2) * h;
+      const visible = v.found && p.z < 1 && Math.abs(p.x) < 1.2 && p.y > -1.05 && raw > 104 && far < 22;
+      v.label.style.display = visible ? "" : "none";
+      if (visible) {
+        const scale = THREE.MathUtils.clamp(9 / far, 0.55, 0.9);
+        v.label.style.transform = `translate3d(${((p.x + 1) / 2) * w}px, ${raw}px, 0) translate(-50%, -100%) scale(${scale.toFixed(3)})`;
+      }
+    }
     for (const n of this.npcs) {
       if (n.star.hidden) continue;
       const g = n.char.group.position;
@@ -1000,6 +1227,22 @@ export class City3D {
     }
   }
 
+  updatePickups(time) {
+    if (!this.pickups.length) return;
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    const one = new THREE.Vector3(1, 1, 1);
+    const none = new THREE.Vector3(0, 0, 0);
+    this.pickups.forEach((pk, i) => {
+      q.setFromAxisAngle(up, time * 2 + i);
+      const y = this.heightAt(pk.x, pk.y) + 0.42 + Math.sin(time * 2.4 + i) * 0.07;
+      m.compose(new THREE.Vector3(pk.x * U, y, pk.y * U), q, pk.taken ? none : one);
+      this.pickupMesh.setMatrixAt(i, m);
+    });
+    this.pickupMesh.instanceMatrix.needsUpdate = true;
+  }
+
   frame() {
     if (!this.running) return;
     requestAnimationFrame(this.frame);
@@ -1014,6 +1257,8 @@ export class City3D {
     this.updateCamera(dt);
     this.updateSparkles(dt);
     if (this.sea) this.sea.material.map.offset.y = (time * 0.03) % 1;
+    for (const sp of this.spinners) sp.object.rotation[sp.axis] += dt * sp.speed;
+    this.updatePickups(time);
     if (this.tapMarker?.visible) {
       const m = this.tapMarker;
       m.userData.life -= dt * 2.2;

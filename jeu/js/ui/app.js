@@ -12,6 +12,7 @@ import { $, $$, showScreen, on, escapeHtml } from "./dom.js";
 import { showError, toast } from "./toast.js";
 import { showModal } from "./overlays.js";
 import { cloudSync } from "./cloud-sync.js";
+import { showPlan } from "./plan.js";
 import { homePlace } from "./places/home.js";
 import { shopPlace } from "./places/shop.js";
 import { agencyPlace } from "./places/agency.js";
@@ -295,6 +296,9 @@ export function initApp() {
       if (saveManager.save) saveManager.save = { ...saveManager.save, pos };
     },
     onTalk: (id) => game.talk(id),
+    onDiscover: (item) => { game.discover(item).catch(showError); },
+    onPickup: (pk) => game.pickup(pk),
+    onDistrict: (d) => { $("#hud-district").textContent = d.name; },
   };
 
   saveManager.onChange((save) => renderHud(save));
@@ -331,6 +335,7 @@ export function initApp() {
   on("#btn-new-back", "click", renderTitle);
   on("#btn-objective", "click", showObjectives);
   on("#btn-menu", "click", showMenu);
+  on("#btn-plan", "click", showPlan);
   on("#btn-zoom", "click", () => { game.city3d?.toggleZoom(); });
   on("#btn-profile", "click", showObjectives);
 

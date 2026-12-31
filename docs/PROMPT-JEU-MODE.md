@@ -367,6 +367,17 @@ Mission de l'agent, dans l'ordre :
         (`js/systems/duel.js`, thèmes dans `minigames.json`).
       - Chapitre 3 « Le Palais des Défilés » : 8 étapes, de l'épreuve d'écoute en boutique au
         grand soir du défilé ; fin sur l'invitation à la Fashion Week.
+- [x] **v1.2.0 : la très grande ville.** Le plan passe de 1120 x 1960 à 3000 x 4420 (environ
+      six fois plus étendu), fabriqué par `tools/build-city.py`.
+      - 8 quartiers : Centre-ville, Parc des Cerisiers (avec un lac), Quartier des Arts,
+        Les Hauteurs, Le Campus, Quartier d'affaires, Les Lilas, La Plage (jetée, ponton).
+      - 98 immeubles du décor selon le quartier, alignés au sud de chaque pâté de maisons pour
+        ne pas cacher la rue ; 13 monuments à découvrir en s'approchant (grande roue, phare,
+        carrousel, musée, cinéma, théâtre…), certains animés ; chaque découverte est récompensée.
+      - Trésors : 28 gemmes par jour à ramasser en se promenant (`js/systems/explore.js`).
+      - Plan de la ville (bouton en bas à gauche, qui affiche aussi le quartier) : lieux connus,
+        « ? » pour les lieux à découvrir, taxi vers un lieu connu en le touchant deux fois.
+      - L'héroïne court sur les longs trajets. Sauvegarde en version 6 (champ `explore`).
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
@@ -397,7 +408,7 @@ Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la co
 | une relation avec un habitant | `friends.json` | `home` (lieu où on le trouve), un titre et une scène (dialogue + cadeau) par palier de `levels` |
 | un habitant qui se promène | `city.json` | liste `walkers` : `id` du personnage + `route` (points du plan où il va, en boucle) |
 | un lieu | `city.json` | son modèle 3D dans `js/scenes/buildings3d.js` (une fonction du même nom que son `id`, ajoutée à `MODELS`) ; sprite dans `assets/city/` pour la ville 2D de secours, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
-| un arbre, un lampadaire, une voie de circulation | `city.json` | listes `trees`, `lamps`, `traffic` (positions en pixels du plan ; 100 pixels = 1 unité 3D) |
+| un quartier, un monument, un immeuble, un arbre… | `tools/build-city.py` | le plan `city.json` est **fabriqué** par ce script : on modifie ses listes puis on le relance (ne pas éditer `city.json` à la main). Un monument a aussi son modèle 3D dans `buildings3d.js` |
 | un meuble | `home.json` | `w` × `h` = cases occupées, `size` = largeur de l'image en cases, `flat` pour un tapis |
 | un grade | `career.json` | `xp` = étoiles nécessaires |
 

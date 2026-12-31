@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -21,6 +21,9 @@ const MIGRATIONS = {
   3: (s) => ({ ...s, version: 4, home: null }),
   // v4 → v5 : arrivée des relations avec les habitants.
   4: (s) => ({ ...s, version: 5, friends: {} }),
+  // v5 → v6 : arrivée de la grande ville (monuments découverts, trésors du jour).
+  // L'ancienne position ne correspond plus au nouveau plan : on repart de chez soi.
+  5: (s) => ({ ...s, version: 6, pos: null, explore: { found: [], day: null, picked: [] } }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -42,6 +45,7 @@ function startingCareer() {
     pos: null, // position dans la ville
     home: null, // déco de l'appartement, créée à la première visite
     friends: {}, // relations avec les habitants : { ines: { pts, day } }
+    explore: { found: [], day: null, picked: [] }, // monuments découverts, trésors ramassés aujourd'hui
   };
 }
 
@@ -89,6 +93,7 @@ export function validateSave(save) {
   if (!save.daily || typeof save.daily.missions !== "object") errors.push("missions du jour invalides");
   if (!save.missionsDone || typeof save.missionsDone !== "object") errors.push("missions invalides");
   if (!save.friends || typeof save.friends !== "object") errors.push("relations invalides");
+  if (!Array.isArray(save.explore?.found) || !Array.isArray(save.explore?.picked)) errors.push("exploration invalide");
   return errors;
 }
 

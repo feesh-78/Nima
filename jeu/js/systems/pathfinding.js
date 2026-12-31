@@ -26,6 +26,18 @@ export function buildGrid(city) {
   city.decor.filter((d) => d.solid).forEach((d) => block(footprint(d, 0.3)));
   // les arbres : un petit obstacle rond autour du tronc
   (city.trees || []).forEach((t) => block({ x: t.x - 16, y: t.y - 22, w: 32, h: 28 }));
+  // immeubles du décor (repérés par le milieu de leur façade sud) et monuments
+  (city.buildings || []).forEach((b) => block({ x: b.x - b.w / 2, y: b.y - b.d, w: b.w, h: b.d }));
+  (city.landmarks || []).filter((l) => l.solid !== false).forEach((l) => block(footprint(l)));
+  // zones interdites (lac, mer), puis passages posés dessus (jetée, ponton)
+  (city.blocked || []).forEach(block);
+  for (const r of city.walkways || []) {
+    const x1 = Math.max(0, Math.ceil(r.x / tile));
+    const x2 = Math.min(cols - 1, Math.floor((r.x + r.w) / tile) - 1);
+    const y1 = Math.max(0, Math.floor(r.y / tile));
+    const y2 = Math.min(rows - 1, Math.floor((r.y + r.h) / tile) - 1);
+    for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) blocked[y * cols + x] = 0;
+  }
   return { cols, rows, tile, blocked };
 }
 

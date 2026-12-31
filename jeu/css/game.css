@@ -1683,3 +1683,30 @@ body {
   text-transform: uppercase;
   color: var(--ink);
 }
+
+/* =======================================================================
+   GRANDE VILLE : PLAN, QUARTIER, MONUMENTS
+   ======================================================================= */
+
+.hud-plan {
+  appearance: none;
+  align-self: flex-start;
+  margin-top: auto;
+  margin-bottom: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  border: 2px solid #ffc2e2;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 0 rgba(194, 17, 110, 0.55);
+  font: 900 13px var(--font-body);
+  color: var(--magenta);
+  pointer-events: auto;
+}
+.hud-plan + .hud-bottom { margin-top: 0; }
+
+.city-label--landmark span { border-color: #c9a6f2; background: rgba(255, 255, 255, 0.9); font-size: 12px; }
+
+.modal-card.is-plan { max-height: 94%; }
+.plan-wrap { width: 100%; display: flex; justify-content: center; }
+.plan-canvas { height: min(58vh, 520px); max-width: 100%; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(74, 20, 102, 0.3); touch-action: manipulation; }
+.plan-pick { min-height: 2.6em; margin: 8px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
