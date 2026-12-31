@@ -109,8 +109,13 @@ export const game = {
   city3d: null,
   use3d: City3D.supported(),
 
+  /* Apparence 3D de l'héroïne : sa base (peau, cheveux) + la tenue portée. */
+  heroLook() {
+    return { ...this.content.characters.nima?.look, ...this.outfit(this.save.outfit)?.look };
+  },
+
   cityState() {
-    return { rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos };
+    return { rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook() };
   },
 
   async startCity() {
@@ -118,7 +123,7 @@ export const game = {
     if (this.use3d) {
       try {
         this.city3d ??= new City3D(document.querySelector("#city3d"), document.querySelector("#city-labels"));
-        await this.city3d.start(this.content.city, this.bridge, this.cityState());
+        await this.city3d.start(this.content.city, this.bridge, this.cityState(), this.content.characters);
         this.phaser.loop.sleep(); // l'écran titre (Phaser) se repose pendant qu'on est en ville
         document.querySelector("#game").hidden = true;
         return;

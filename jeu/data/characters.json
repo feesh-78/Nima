@@ -43,7 +43,12 @@
         "extras": {
           "earrings": "#f2c14e"
         }
-      }
+      },
+      "lines": [
+        "Coucou toi ! Tu passes au café ?",
+        "J'ai un nouveau potin… viens vite !",
+        "Ton look est trop stylé aujourd'hui !"
+      ]
     },
     "colette": {
       "name": "Madame Colette",
@@ -75,7 +80,12 @@
           "necklace": "#e0b354",
           "hoops": "#e0b354"
         }
-      }
+      },
+      "lines": [
+        "Le style, c'est une attitude.",
+        "J'attends ton prochain look à l'agence.",
+        "Une styliste ne cesse jamais d'observer."
+      ]
     },
     "victoire": {
       "name": "Victoire",
@@ -109,7 +119,12 @@
           "earrings": "#fff6ea",
           "scrunchie": "#f08cc0"
         }
-      }
+      },
+      "lines": [
+        "Tiens, tiens… la petite nouvelle.",
+        "Joli… pour une débutante.",
+        "On se retrouve au défilé. Si tu y arrives."
+      ]
     },
     "sacha": {
       "name": "Sacha",
@@ -142,7 +157,12 @@
           "beanie": "#b58ee8",
           "camera": true
         }
-      }
+      },
+      "lines": [
+        "Tu passes au studio ? La lumière est parfaite.",
+        "Ce look mérite une photo !",
+        "Souris, tu es en ville !"
+      ]
     },
     "narrateur": {
       "name": "",

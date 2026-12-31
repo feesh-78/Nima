@@ -193,15 +193,18 @@ function faceTexture(look) {
 const lerp = (a, b, t) => a + (b - a) * t;
 
 export class Character {
-  constructor(look = {}, { size = 1 } = {}) {
+  constructor(look = {}, { size = 1, lookUp = 0 } = {}) {
     this.group = new THREE.Group();
     this.group.scale.setScalar(size);
     this.material = litMaterial({ soft: true });
+    this.lookUp = lookUp; // au repos, lève le visage vers une caméra placée en hauteur
     this.heading = 0;
     this.targetHeading = 0;
     this.walk = 0; // 0 = au repos, 1 = en marche
     this.phase = 0;
     this.time = Math.random() * 10;
+    this.waveTime = 0;
+    this.waving = 0;
     this.buildRig();
     this.setLook(look);
   }
@@ -399,7 +402,7 @@ export class Character {
           b.sphere(0.02, L.hair2, s * 0.15, 0.05, 0.05, { sx: 0.7, sy: 3.4, sz: 0.8, seg: 6, rings: 6 });
           b.sphere(0.05, hair, s * 0.1, -0.07, 0.045, { sy: 1.5, seg: 8, rings: 6 });
         }
-        for (const s of [-1, 1]) b.sphere(0.062, hair, s * 0.068, 0.212, 0.052, { sx: 1.25, sy: 0.85, sz: 0.85, seg: 8, rings: 6, rz: s * -0.55 });
+        for (const s of [-1, 1]) b.sphere(0.06, hair, s * 0.075, 0.214, 0.04, { sx: 1.25, sy: 0.85, sz: 0.8, seg: 8, rings: 6, rz: s * -0.6 });
       }
       if (style === "bob") {
         b.cyl(0.143, 0.152, 0.18, hair, 0, 0.06, -0.01, { seg: 16, thetaStart: 0.85, thetaLength: PI * 2 - 1.7 });
@@ -458,10 +461,17 @@ export class Character {
     }
   }
 
+  /* Fait signe de la main pendant quelques secondes. */
+  wave(seconds = 2) {
+    this.waveTime = seconds;
+  }
+
   /* À appeler à chaque image. moving : le personnage avance-t-il ? */
   update(dt, moving, speed = 1) {
     this.time += dt;
     this.walk = lerp(this.walk, moving ? 1 : 0, 1 - Math.exp(-dt * 9));
+    this.waveTime = Math.max(0, this.waveTime - dt);
+    this.waving = lerp(this.waving, this.waveTime > 0 ? 1 : 0, 1 - Math.exp(-dt * 10));
     if (moving) this.phase += dt * 9.2 * speed;
     let delta = this.targetHeading - this.heading;
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
@@ -496,7 +506,7 @@ export class Character {
 
     r.torso.rotation.y = mix(Math.sin(t * 0.6) * 0.04, 0.14 * s);
     r.torso.rotation.z = mix(-0.045, -0.04 * s);
-    r.torso.rotation.x = mix(Math.sin(t * 1.7) * 0.012, 0.02);
+    r.torso.rotation.x = mix(Math.sin(t * 1.7) * 0.012 - this.lookUp * 0.22, 0.02);
     r.torso.scale.y = 1 + Math.sin(t * 1.7) * 0.008 * (1 - w);
 
     // bras gauche : main sur la hanche au repos ; balancement en marchant
@@ -508,10 +518,17 @@ export class Character {
     r.armR.rotation.z = mix(-0.1, -0.1);
     r.elbowR.rotation.x = mix(-0.12, -(0.3 + 0.4 * Math.max(0, s)));
     r.elbowR.rotation.z = 0;
+    if (this.waving > 0.001) { // coucou de la main
+      const g = this.waving;
+      r.armR.rotation.z = lerp(r.armR.rotation.z, -2.45, g);
+      r.armR.rotation.x = lerp(r.armR.rotation.x, 0, g);
+      r.elbowR.rotation.x = lerp(r.elbowR.rotation.x, 0, g);
+      r.elbowR.rotation.z = lerp(0, -0.45 + Math.sin(t * 11) * 0.45, g);
+    }
 
     r.head.rotation.y = mix(Math.sin(t * 0.5) * 0.16, -0.08 * s);
     r.head.rotation.z = mix(Math.sin(t * 0.8) * 0.03, 0.02 * s);
-    r.head.rotation.x = mix(0.02, -0.03);
+    r.head.rotation.x = mix(0.02 - this.lookUp, -0.03 - this.lookUp * 0.25);
 
     r.hair1.rotation.x = mix(0.03 + Math.sin(t * 1.2) * 0.015, 0.2 + 0.08 * Math.sin(p * 2 + 1));
     r.hair1.rotation.z = mix(0, 0.07 * Math.sin(p + 0.6));
