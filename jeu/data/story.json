@@ -1,129 +1,806 @@
 {
   "chapters": [
-    { "id": 1, "title": "Chapitre 1 · Bienvenue à Nini City" }
+    {
+      "id": 1,
+      "title": "Chapitre 1 · Bienvenue à Nini City"
+    },
+    {
+      "id": 2,
+      "title": "Chapitre 2 · La robe disparue"
+    }
   ],
   "steps": [
     {
-      "id": "arrivee", "chapter": 1,
-      "label": "Retrouve Inès au Café Paillettes", "emoji": "☕",
-      "goal": { "type": "visit", "place": "cafe" },
+      "id": "arrivee",
+      "chapter": 1,
+      "label": "Retrouve Inès au Café Paillettes",
+      "emoji": "☕",
+      "goal": {
+        "type": "visit",
+        "place": "cafe"
+      },
       "intro": "intro",
       "outro": "cafe-accueil",
-      "reward": { "coins": 10 }
+      "reward": {
+        "coins": 10
+      }
     },
     {
-      "id": "memory", "chapter": 1,
-      "label": "Au Café, réussis une partie de Memory", "emoji": "🧁",
-      "goal": { "type": "minigame", "game": "memory", "minStars": 1 },
+      "id": "memory",
+      "chapter": 1,
+      "label": "Au Café, réussis une partie de Memory",
+      "emoji": "🧁",
+      "goal": {
+        "type": "minigame",
+        "game": "memory",
+        "minStars": 1
+      },
       "outro": "ines-agence",
-      "reward": { "coins": 20 }
+      "reward": {
+        "coins": 20
+      }
     },
     {
-      "id": "agence", "chapter": 1,
-      "label": "Présente-toi à l'Agence Étoile", "emoji": "⭐",
-      "goal": { "type": "visit", "place": "agence" },
+      "id": "agence",
+      "chapter": 1,
+      "label": "Présente-toi à l'Agence Étoile",
+      "emoji": "⭐",
+      "goal": {
+        "type": "visit",
+        "place": "agence"
+      },
       "outro": "colette-rencontre",
-      "reward": { "xp": 1 }
+      "reward": {
+        "xp": 1
+      }
     },
     {
-      "id": "tenue-classe", "chapter": 1,
-      "label": "Achète une tenue classe chez Glam & Co", "emoji": "🛍️",
-      "goal": { "type": "own_style", "style": "classe" },
+      "id": "tenue-classe",
+      "chapter": 1,
+      "label": "Achète une tenue classe chez Glam & Co",
+      "emoji": "🛍️",
+      "goal": {
+        "type": "own_style",
+        "style": "classe"
+      },
       "outro": "tenue-achetee",
-      "reward": { "xp": 1 }
+      "reward": {
+        "xp": 1
+      }
     },
     {
-      "id": "premier-jour", "chapter": 1,
-      "label": "À l'Agence, réussis la mission « Premier jour »", "emoji": "💼",
-      "goal": { "type": "mission", "mission": "premier-jour", "minStars": 2 },
+      "id": "premier-jour",
+      "chapter": 1,
+      "label": "À l'Agence, réussis la mission « Premier jour »",
+      "emoji": "💼",
+      "goal": {
+        "type": "mission",
+        "mission": "premier-jour",
+        "minStars": 2
+      },
       "outro": "victoire-entree",
-      "reward": { "coins": 30 }
+      "reward": {
+        "coins": 30
+      }
     },
     {
-      "id": "atelier", "chapter": 1,
-      "label": "À l'Atelier, livre ta première commande", "emoji": "✂️",
-      "goal": { "type": "deliver" },
+      "id": "atelier",
+      "chapter": 1,
+      "label": "À l'Atelier, livre ta première commande",
+      "emoji": "✂️",
+      "goal": {
+        "type": "deliver"
+      },
       "outro": "atelier-bravo",
-      "reward": { "coins": 30 }
+      "reward": {
+        "coins": 30
+      }
     },
     {
-      "id": "promotion", "chapter": 1,
-      "label": "Gagne des étoiles pour devenir Assistante styliste", "emoji": "🌟",
-      "goal": { "type": "rank", "rank": 2 },
+      "id": "promotion",
+      "chapter": 1,
+      "label": "Gagne des étoiles pour devenir Assistante styliste",
+      "emoji": "🌟",
+      "goal": {
+        "type": "rank",
+        "rank": 2
+      },
       "outro": "promotion",
-      "reward": { "sparkles": 3 }
+      "reward": {
+        "sparkles": 3
+      }
     },
     {
-      "id": "shooting", "chapter": 1,
-      "label": "Au Studio Flash, réussis un shooting avec Sacha", "emoji": "📸",
-      "goal": { "type": "minigame", "game": "shooting", "minStars": 2 },
+      "id": "shooting",
+      "chapter": 1,
+      "label": "Au Studio Flash, réussis un shooting avec Sacha",
+      "emoji": "📸",
+      "goal": {
+        "type": "minigame",
+        "game": "shooting",
+        "minStars": 2
+      },
       "outro": "fin-chapitre-1",
-      "reward": { "coins": 80, "sparkles": 5 }
+      "reward": {
+        "coins": 80,
+        "sparkles": 5
+      }
+    },
+    {
+      "id": "convocation",
+      "chapter": 2,
+      "label": "Madame Colette te convoque à l'Agence Étoile",
+      "emoji": "📣",
+      "goal": {
+        "type": "visit",
+        "place": "agence"
+      },
+      "outro": "c2-annonce",
+      "reward": {
+        "coins": 20
+      }
+    },
+    {
+      "id": "sacha-panique",
+      "chapter": 2,
+      "label": "Va parler à Sacha (en ville ou au Studio Flash)",
+      "emoji": "📸",
+      "goal": {
+        "type": "talk",
+        "who": "sacha"
+      },
+      "outro": "c2-robe-disparue",
+      "reward": {
+        "xp": 1
+      }
+    },
+    {
+      "id": "ines-temoin",
+      "chapter": 2,
+      "label": "Demande à Inès ce qu'elle sait (en ville ou au Café)",
+      "emoji": "☕",
+      "goal": {
+        "type": "talk",
+        "who": "ines"
+      },
+      "outro": "c2-ines-temoin",
+      "reward": {
+        "coins": 20
+      }
+    },
+    {
+      "id": "tri-indice",
+      "chapter": 2,
+      "label": "À Vintage Mania, réussis un niveau du Grand tri pour fouiller les cartons",
+      "emoji": "🧺",
+      "goal": {
+        "type": "minigame",
+        "game": "match3",
+        "minStars": 1
+      },
+      "outro": "c2-carton",
+      "reward": {
+        "coins": 30
+      }
+    },
+    {
+      "id": "atelier-enquete",
+      "chapter": 2,
+      "label": "Suis la piste jusqu'à l'Atelier",
+      "emoji": "✂️",
+      "goal": {
+        "type": "visit",
+        "place": "atelier"
+      },
+      "outro": "c2-atelier",
+      "reward": {
+        "xp": 1
+      }
+    },
+    {
+      "id": "reparer",
+      "chapter": 2,
+      "label": "À l'Atelier, livre une commande pour réparer la robe",
+      "emoji": "🪡",
+      "goal": {
+        "type": "deliver"
+      },
+      "outro": "c2-reparee",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "robe-soiree",
+      "chapter": 2,
+      "label": "Trouve une tenue de soirée pour le gala (Glam & Co)",
+      "emoji": "👗",
+      "goal": {
+        "type": "own_style",
+        "style": "soiree"
+      },
+      "outro": "c2-prete",
+      "reward": {
+        "xp": 1
+      }
+    },
+    {
+      "id": "gala",
+      "chapter": 2,
+      "label": "À l'Agence, réussis la mission « Gala de charité »",
+      "emoji": "🥂",
+      "goal": {
+        "type": "mission",
+        "mission": "gala",
+        "minStars": 2
+      },
+      "outro": "c2-gala",
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "shooting-comete",
+      "chapter": 2,
+      "label": "Au Studio Flash, réussis le shooting de la Robe Comète",
+      "emoji": "📸",
+      "goal": {
+        "type": "minigame",
+        "game": "shooting",
+        "minStars": 2
+      },
+      "outro": "c2-photo",
+      "reward": {
+        "coins": 50,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "styliste",
+      "chapter": 2,
+      "label": "Gagne des étoiles pour devenir Styliste",
+      "emoji": "🌟",
+      "goal": {
+        "type": "rank",
+        "rank": 3
+      },
+      "outro": "c2-styliste",
+      "reward": {
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "maison-etoile",
+      "chapter": 2,
+      "label": "Entre à la Maison Étoile",
+      "emoji": "💎",
+      "goal": {
+        "type": "visit",
+        "place": "luxe"
+      },
+      "outro": "fin-chapitre-2",
+      "reward": {
+        "coins": 120,
+        "sparkles": 5
+      }
     }
   ],
   "dialogues": {
     "intro": [
-      { "who": "narrateur", "text": "Nini City. La capitale de la mode. Ses vitrines, ses néons… et toi, deux valises à la main." },
-      { "who": "nima", "text": "Ça y est. J'y suis. Mon nouvel appart, ma nouvelle vie !" },
-      { "who": "ines", "text": "{name} !! Tu es enfin arrivée ?! Dis-moi que tu es arrivée !" },
-      { "who": "nima", "text": "Je viens de poser mes valises. L'appart est minuscule, mais la vue est dingue." },
-      { "who": "ines", "text": "Alors rejoins-moi au Café Paillettes, c'est juste à côté de chez toi. J'ai un potin ÉNORME." },
-      { "who": "narrateur", "text": "Touche un endroit de la ville pour t'y rendre. Touche un bâtiment pour y entrer." }
+      {
+        "who": "narrateur",
+        "text": "Nini City. La capitale de la mode. Ses vitrines, ses néons… et toi, deux valises à la main."
+      },
+      {
+        "who": "nima",
+        "text": "Ça y est. J'y suis. Mon nouvel appart, ma nouvelle vie !"
+      },
+      {
+        "who": "ines",
+        "text": "{name} !! Tu es enfin arrivée ?! Dis-moi que tu es arrivée !"
+      },
+      {
+        "who": "nima",
+        "text": "Je viens de poser mes valises. L'appart est minuscule, mais la vue est dingue."
+      },
+      {
+        "who": "ines",
+        "text": "Alors rejoins-moi au Café Paillettes, c'est juste à côté de chez toi. J'ai un potin ÉNORME."
+      },
+      {
+        "who": "narrateur",
+        "text": "Touche un endroit de la ville pour t'y rendre. Touche un bâtiment pour y entrer."
+      }
     ],
     "cafe-accueil": [
-      { "who": "ines", "text": "Ma {name} ! Regarde-toi, une vraie citadine. Bienvenue à Nini City !" },
-      { "who": "nima", "text": "Tu m'as manqué ! Alors, ce potin ?" },
-      { "who": "ines", "text": "Deux secondes, j'ai un coup de feu en salle. Aide-moi à retrouver les commandes et je te dis tout !",
+      {
+        "who": "ines",
+        "text": "Ma {name} ! Regarde-toi, une vraie citadine. Bienvenue à Nini City !"
+      },
+      {
+        "who": "nima",
+        "text": "Tu m'as manqué ! Alors, ce potin ?"
+      },
+      {
+        "who": "ines",
+        "text": "Deux secondes, j'ai un coup de feu en salle. Aide-moi à retrouver les commandes et je te dis tout !",
         "choices": [
-          { "text": "Avec plaisir, je gère !", "reply": [ { "who": "ines", "text": "Je savais que je pouvais compter sur toi. 💛" } ] },
-          { "text": "Seulement si tu m'offres un cupcake.", "reply": [ { "who": "ines", "text": "Deux cupcakes. Marché conclu. 🧁" } ] }
-        ] }
+          {
+            "text": "Avec plaisir, je gère !",
+            "reply": [
+              {
+                "who": "ines",
+                "text": "Je savais que je pouvais compter sur toi. 💛"
+              }
+            ]
+          },
+          {
+            "text": "Seulement si tu m'offres un cupcake.",
+            "reply": [
+              {
+                "who": "ines",
+                "text": "Deux cupcakes. Marché conclu. 🧁"
+              }
+            ]
+          }
+        ]
+      }
     ],
     "ines-agence": [
-      { "who": "ines", "text": "Tu as une mémoire d'éléphant, toi ! Bon, le potin…" },
-      { "who": "ines", "text": "L'Agence Étoile cherche une stagiaire. L'AGENCE ÉTOILE. Celle de Madame Colette !" },
-      { "who": "nima", "text": "Madame Colette ? La légende qui a habillé la moitié de la Fashion Week ?" },
-      { "who": "ines", "text": "Elle-même. File te présenter, c'est la grande tour rose au nord. Et reviens tout me raconter !" }
+      {
+        "who": "ines",
+        "text": "Tu as une mémoire d'éléphant, toi ! Bon, le potin…"
+      },
+      {
+        "who": "ines",
+        "text": "L'Agence Étoile cherche une stagiaire. L'AGENCE ÉTOILE. Celle de Madame Colette !"
+      },
+      {
+        "who": "nima",
+        "text": "Madame Colette ? La légende qui a habillé la moitié de la Fashion Week ?"
+      },
+      {
+        "who": "ines",
+        "text": "Elle-même. File te présenter, c'est la grande tour rose au nord. Et reviens tout me raconter !"
+      }
     ],
     "colette-rencontre": [
-      { "who": "colette", "text": "Vous devez être {name}. Inès m'a beaucoup parlé de vous. Beaucoup trop, même." },
-      { "who": "nima", "text": "Bonjour Madame Colette. Je rêve de travailler dans la mode depuis toujours." },
-      { "who": "colette", "text": "Tout le monde en rêve. Peu de gens ont l'œil. Vous commencez demain, comme stagiaire." },
-      { "who": "colette", "text": "Une chose : chez Étoile, on s'habille. Revenez dans une tenue classe, et montrez-moi ce que vous valez." },
-      { "who": "narrateur", "text": "La boutique Glam & Co vend des tenues classes. Tu peux gagner des pièces avec les mini-jeux et ton cadeau du jour, chez toi." }
+      {
+        "who": "colette",
+        "text": "Vous devez être {name}. Inès m'a beaucoup parlé de vous. Beaucoup trop, même."
+      },
+      {
+        "who": "nima",
+        "text": "Bonjour Madame Colette. Je rêve de travailler dans la mode depuis toujours."
+      },
+      {
+        "who": "colette",
+        "text": "Tout le monde en rêve. Peu de gens ont l'œil. Vous commencez demain, comme stagiaire."
+      },
+      {
+        "who": "colette",
+        "text": "Une chose : chez Étoile, on s'habille. Revenez dans une tenue classe, et montrez-moi ce que vous valez."
+      },
+      {
+        "who": "narrateur",
+        "text": "La boutique Glam & Co vend des tenues classes. Tu peux gagner des pièces avec les mini-jeux et ton cadeau du jour, chez toi."
+      }
     ],
     "tenue-achetee": [
-      { "who": "nima", "text": "Elle est parfaite. Madame Colette n'a qu'à bien se tenir !" },
-      { "who": "narrateur", "text": "Retourne à l'Agence Étoile et choisis la mission « Premier jour »." }
+      {
+        "who": "nima",
+        "text": "Elle est parfaite. Madame Colette n'a qu'à bien se tenir !"
+      },
+      {
+        "who": "narrateur",
+        "text": "Retourne à l'Agence Étoile et choisis la mission « Premier jour »."
+      }
     ],
     "victoire-entree": [
-      { "who": "colette", "text": "Pas mal. Pas mal du tout. Vous avez l'œil, {name}." },
-      { "who": "victoire", "text": "Oh. C'est donc ÇA, la nouvelle stagiaire ? Mignon. On dirait moi à mes débuts, en moins bien." },
-      { "who": "nima", "text": "Enchantée… Victoire, c'est ça ? J'adore ton travail.",
+      {
+        "who": "colette",
+        "text": "Pas mal. Pas mal du tout. Vous avez l'œil, {name}."
+      },
+      {
+        "who": "victoire",
+        "text": "Oh. C'est donc ÇA, la nouvelle stagiaire ? Mignon. On dirait moi à mes débuts, en moins bien."
+      },
+      {
+        "who": "nima",
+        "text": "Enchantée… Victoire, c'est ça ? J'adore ton travail.",
         "choices": [
-          { "text": "Rester polie.", "reply": [ { "who": "victoire", "text": "Évidemment que tu l'adores. Tout le monde l'adore." } ] },
-          { "text": "Lui répondre du tac au tac.", "reply": [ { "who": "nima", "text": "Surtout la collection de l'an dernier. Enfin… celle d'il y a deux ans." }, { "who": "victoire", "text": "…Je te garde à l'œil, la stagiaire." } ] }
-        ] },
-      { "who": "colette", "text": "Victoire, du calme. {name}, l'Atelier a besoin d'aide pour une commande. Montrez-leur ce que vous savez faire." }
+          {
+            "text": "Rester polie.",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "Évidemment que tu l'adores. Tout le monde l'adore."
+              }
+            ]
+          },
+          {
+            "text": "Lui répondre du tac au tac.",
+            "reply": [
+              {
+                "who": "nima",
+                "text": "Surtout la collection de l'an dernier. Enfin… celle d'il y a deux ans."
+              },
+              {
+                "who": "victoire",
+                "text": "…Je te garde à l'œil, la stagiaire."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "who": "colette",
+        "text": "Victoire, du calme. {name}, l'Atelier a besoin d'aide pour une commande. Montrez-leur ce que vous savez faire."
+      }
     ],
     "atelier-bravo": [
-      { "who": "ines", "text": "Tu as livré ta première commande ?! Ma copine est une vraie couturière !" },
-      { "who": "nima", "text": "Fusionner, assembler, livrer… J'y prends goût." },
-      { "who": "ines", "text": "Continue comme ça et Madame Colette va te remarquer. Chaque étoile compte !" }
+      {
+        "who": "ines",
+        "text": "Tu as livré ta première commande ?! Ma copine est une vraie couturière !"
+      },
+      {
+        "who": "nima",
+        "text": "Fusionner, assembler, livrer… J'y prends goût."
+      },
+      {
+        "who": "ines",
+        "text": "Continue comme ça et Madame Colette va te remarquer. Chaque étoile compte !"
+      }
     ],
     "promotion": [
-      { "who": "colette", "text": "{name}, dans mon bureau." },
-      { "who": "nima", "text": "J'ai fait une bêtise ?" },
-      { "who": "colette", "text": "Au contraire. Vous n'êtes plus stagiaire : vous êtes Assistante styliste. Félicitations." },
-      { "who": "victoire", "text": "Déjà ? Moi j'ai mis… peu importe. Profite, ça ne durera pas." },
-      { "who": "colette", "text": "Sacha vous attend au Studio Flash pour un shooting. Ne le faites pas attendre, il déteste ça." }
+      {
+        "who": "colette",
+        "text": "{name}, dans mon bureau."
+      },
+      {
+        "who": "nima",
+        "text": "J'ai fait une bêtise ?"
+      },
+      {
+        "who": "colette",
+        "text": "Au contraire. Vous n'êtes plus stagiaire : vous êtes Assistante styliste. Félicitations."
+      },
+      {
+        "who": "victoire",
+        "text": "Déjà ? Moi j'ai mis… peu importe. Profite, ça ne durera pas."
+      },
+      {
+        "who": "colette",
+        "text": "Sacha vous attend au Studio Flash pour un shooting. Ne le faites pas attendre, il déteste ça."
+      }
     ],
     "fin-chapitre-1": [
-      { "who": "sacha", "text": "Ces photos sont dingues. Tu accroches la lumière comme personne, {name}." },
-      { "who": "nima", "text": "Merci Sacha ! C'était mon premier vrai shooting." },
-      { "who": "sacha", "text": "Sûrement pas le dernier. Je les envoie à Madame Colette… et peut-être à un magazine. Chut." },
-      { "who": "victoire", "text": "Un magazine ? Quel magazine ? SACHA. QUEL. MAGAZINE." },
-      { "who": "narrateur", "text": "Fin du chapitre 1. La suite arrive bientôt… En attendant, la ville est à toi : missions du jour, mini-jeux, shopping !" }
+      {
+        "who": "sacha",
+        "text": "Ces photos sont dingues. Tu accroches la lumière comme personne, {name}."
+      },
+      {
+        "who": "nima",
+        "text": "Merci Sacha ! C'était mon premier vrai shooting."
+      },
+      {
+        "who": "sacha",
+        "text": "Sûrement pas le dernier. Je les envoie à Madame Colette… et peut-être à un magazine. Chut."
+      },
+      {
+        "who": "victoire",
+        "text": "Un magazine ? Quel magazine ? SACHA. QUEL. MAGAZINE."
+      },
+      {
+        "who": "narrateur",
+        "text": "Fin du chapitre 1. Mais à Nini City, le calme ne dure jamais longtemps…"
+      }
+    ],
+    "c2-annonce": [
+      {
+        "who": "colette",
+        "text": "Dans dix jours, le Gala des Étoiles. L'agence y présentera LA robe de la saison : la Robe Comète."
+      },
+      {
+        "who": "victoire",
+        "text": "Ma robe. Enfin… la robe que je porterai."
+      },
+      {
+        "who": "colette",
+        "text": "Rien n'est décidé, Victoire. {name}, vous assisterez Sacha pour le shooting de la robe."
+      },
+      {
+        "who": "victoire",
+        "text": "Elle ? Qu'elle ne touche à rien avec ses mains de stagiaire.",
+        "choices": [
+          {
+            "text": "« Assistante styliste, maintenant. »",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "Assistante. Comme c'est mignon."
+              }
+            ]
+          },
+          {
+            "text": "« Promis, je mettrai des gants. »",
+            "reply": [
+              {
+                "who": "colette",
+                "text": "De l'humour. Une qualité rare, dans cette agence."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "who": "colette",
+        "text": "Allez voir Sacha. Il vous expliquera tout."
+      }
+    ],
+    "c2-robe-disparue": [
+      {
+        "who": "sacha",
+        "text": "{name} ! Catastrophe. La Robe Comète… elle a disparu."
+      },
+      {
+        "who": "nima",
+        "text": "Disparu ? Comment ça, disparu ?"
+      },
+      {
+        "who": "sacha",
+        "text": "Hier soir, elle était sur son portant, au studio. Ce matin : plus rien. Juste… ça."
+      },
+      {
+        "who": "narrateur",
+        "text": "Sacha te tend un bouton de nacre blanc et une pincée de paillettes roses."
+      },
+      {
+        "who": "nima",
+        "text": "Un bouton blanc… Qui porte du blanc, ici ?"
+      },
+      {
+        "who": "sacha",
+        "text": "Je ne veux accuser personne. Ne dis rien à Madame Colette avant d'en savoir plus."
+      },
+      {
+        "who": "sacha",
+        "text": "Inès entend tout, au café. Commence par elle."
+      }
+    ],
+    "c2-ines-temoin": [
+      {
+        "who": "ines",
+        "text": "Une robe qui disparaît ?! C'est le potin du SIÈCLE."
+      },
+      {
+        "who": "nima",
+        "text": "Inès. Concentration. Tu as vu quelque chose, hier soir ?"
+      },
+      {
+        "who": "ines",
+        "text": "Attends… Si ! En fermant le café, j'ai vu quelqu'un sortir du studio. Veste blanche, queue de cheval, une grande housse sous le bras."
+      },
+      {
+        "who": "nima",
+        "text": "Victoire…"
+      },
+      {
+        "who": "ines",
+        "text": "Je dis ça, je dis rien. Mais avant de l'accuser, il te faut une preuve."
+      },
+      {
+        "who": "ines",
+        "text": "Tes paillettes roses, là : la friperie en met partout dans ses cartons. Va fouiller !"
+      }
+    ],
+    "c2-carton": [
+      {
+        "who": "narrateur",
+        "text": "Au fond d'un carton bien rangé, tu trouves une housse vide et une étiquette : « Retouches. À déposer à l'Atelier, de la part de V. »"
+      },
+      {
+        "who": "nima",
+        "text": "« V. »… Victoire a porté la robe à l'Atelier ? Mais pourquoi en cachette ?"
+      }
+    ],
+    "c2-atelier": [
+      {
+        "who": "narrateur",
+        "text": "Sur la table de coupe : la Robe Comète. L'ourlet est déchiré sur toute la longueur."
+      },
+      {
+        "who": "nima",
+        "text": "Oh non…"
+      },
+      {
+        "who": "victoire",
+        "text": "Ne. Crie. Pas."
+      },
+      {
+        "who": "nima",
+        "text": "Victoire ?! C'est toi qui l'as abîmée ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Je l'ai TROUVÉE comme ça. Hier soir, au studio. Si Colette l'apprend, elle annule le gala."
+      },
+      {
+        "who": "victoire",
+        "text": "Alors je l'ai apportée ici pour la recoudre. Seule. En secret.",
+        "choices": [
+          {
+            "text": "« Je te crois. »",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "…Vraiment ? D'habitude, personne ne me croit."
+              }
+            ]
+          },
+          {
+            "text": "« Prouve-le. »",
+            "reply": [
+              {
+                "who": "victoire",
+                "text": "Regarde mes mains. Trois nuits que je couds. J'ai des pansements jusqu'aux coudes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "who": "victoire",
+        "text": "Aide-moi, au lieu de me fixer. Il manque du tissu : livre une commande, et on aura de quoi finir."
+      }
+    ],
+    "c2-reparee": [
+      {
+        "who": "victoire",
+        "text": "…Ce n'est pas trop mal cousu. Pour une assistante."
+      },
+      {
+        "who": "nima",
+        "text": "C'était un compliment ?"
+      },
+      {
+        "who": "victoire",
+        "text": "N'exagère pas."
+      },
+      {
+        "who": "nima",
+        "text": "Mais alors… qui l'a déchirée ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Aucune idée. Mais il y avait ceci, épinglé dessus."
+      },
+      {
+        "who": "narrateur",
+        "text": "Un vieux croquis jauni : la même robe, dessinée il y a vingt ans. Signé « C. L. »."
+      }
+    ],
+    "c2-prete": [
+      {
+        "who": "ines",
+        "text": "Waouh. Avec cette robe, tu vas faire tomber tous les flashs."
+      },
+      {
+        "who": "ines",
+        "text": "Au fait, ton « C. L. »… J'ai demandé au vieux libraire."
+      },
+      {
+        "who": "ines",
+        "text": "Il y a vingt ans, une créatrice signait comme ça. Géniale, paraît-il. Elle a disparu du jour au lendemain."
+      }
+    ],
+    "c2-gala": [
+      {
+        "who": "colette",
+        "text": "La Robe Comète est sublime. Et vous aussi, {name}."
+      },
+      {
+        "who": "narrateur",
+        "text": "Madame Colette s'arrête devant la robe. Sa main tremble un peu en frôlant l'ourlet recousu."
+      },
+      {
+        "who": "colette",
+        "text": "Cet ourlet… Qui a recousu cet ourlet ?"
+      },
+      {
+        "who": "victoire",
+        "text": "…Nous. {name} et moi."
+      },
+      {
+        "who": "colette",
+        "text": "« Nous ». Eh bien. Voilà un mot que je n'avais jamais entendu dans votre bouche, Victoire."
+      }
+    ],
+    "c2-photo": [
+      {
+        "who": "sacha",
+        "text": "Parfait. Cette robe est faite pour la lumière."
+      },
+      {
+        "who": "sacha",
+        "text": "{name}… En rangeant mes vieilles pellicules, j'ai trouvé ça."
+      },
+      {
+        "who": "narrateur",
+        "text": "Une photo en noir et blanc : une jeune femme devant la Maison Étoile, un carnet de croquis à la main. Elle ressemble trait pour trait à Madame Colette."
+      },
+      {
+        "who": "nima",
+        "text": "« C. L. »… Colette L… ?"
+      },
+      {
+        "who": "sacha",
+        "text": "La Maison Étoile n'ouvre ses portes qu'aux Stylistes. Si tu veux des réponses, c'est là-bas."
+      }
+    ],
+    "c2-styliste": [
+      {
+        "who": "colette",
+        "text": "Styliste. Vous l'avez mérité, {name}."
+      },
+      {
+        "who": "colette",
+        "text": "La Maison Étoile vous ouvre ses portes. Allez-y… et gardez les yeux ouverts."
+      }
+    ],
+    "fin-chapitre-2": [
+      {
+        "who": "narrateur",
+        "text": "Au fond de la boutique, sous une cloche de verre : un carnet de croquis. Sur la couverture, en lettres d'or : « Colette Lenoir · Collection Comète »."
+      },
+      {
+        "who": "nima",
+        "text": "C'était elle. La créatrice disparue, c'est Madame Colette."
+      },
+      {
+        "who": "colette",
+        "text": "Vous avez mis moins de temps que je ne le pensais."
+      },
+      {
+        "who": "nima",
+        "text": "Madame Colette ! Je… je ne fouillais pas, je…"
+      },
+      {
+        "who": "colette",
+        "text": "Si, vous fouilliez. C'est bien. Une styliste doit être curieuse."
+      },
+      {
+        "who": "colette",
+        "text": "La robe déchirée, ce n'était pas un sabotage. C'était moi. Je n'ai pas supporté de la revoir. Et puis je vous ai vues la recoudre, toutes les deux.",
+        "choices": [
+          {
+            "text": "« Pourquoi avoir arrêté de créer ? »",
+            "reply": [
+              {
+                "who": "colette",
+                "text": "Une longue histoire. Avec un défilé, une trahison, et un palais fermé depuis vingt ans."
+              }
+            ]
+          },
+          {
+            "text": "« Votre secret est en sécurité. »",
+            "reply": [
+              {
+                "who": "colette",
+                "text": "Je sais. Sinon, vous ne seriez pas ici."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "who": "colette",
+        "text": "Le Palais des Défilés va rouvrir, {name}. Et cette fois, je ne défilerai pas seule."
+      },
+      {
+        "who": "narrateur",
+        "text": "Fin du chapitre 2. Le Palais des Défilés prépare sa réouverture… La suite arrive bientôt !"
+      }
     ]
   }
 }

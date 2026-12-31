@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "0.7.0";
+const VERSION = "0.8.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -68,6 +68,7 @@ const PRECACHE = [
   "data/career.json",
   "data/characters.json",
   "data/city.json",
+  "data/friends.json",
   "data/home.json",
   "data/minigames.json",
   "data/missions.json",
@@ -84,6 +85,7 @@ const PRECACHE = [
   "js/scenes/kit3d.js",
   "js/systems/career.js",
   "js/systems/content.js",
+  "js/systems/friends.js",
   "js/systems/home.js",
   "js/systems/match3.js",
   "js/systems/merge.js",

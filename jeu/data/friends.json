@@ -1,0 +1,320 @@
+{
+  "levels": [
+    0,
+    2,
+    5,
+    9
+  ],
+  "people": {
+    "ines": {
+      "home": "cafe",
+      "titles": [
+        "Copine de fac",
+        "Complice",
+        "Confidente",
+        "Meilleure amie"
+      ],
+      "scenes": [
+        null,
+        {
+          "dialogue": "ami-ines-1",
+          "reward": {
+            "coins": 30
+          }
+        },
+        {
+          "dialogue": "ami-ines-2",
+          "reward": {
+            "sparkles": 2
+          }
+        },
+        {
+          "dialogue": "ami-ines-3",
+          "reward": {
+            "coins": 80,
+            "sparkles": 3
+          }
+        }
+      ]
+    },
+    "colette": {
+      "home": "agence",
+      "titles": [
+        "Nouvelle recrue",
+        "Élève",
+        "Protégée",
+        "Héritière"
+      ],
+      "scenes": [
+        null,
+        {
+          "dialogue": "ami-colette-1",
+          "reward": {
+            "coins": 30
+          }
+        },
+        {
+          "dialogue": "ami-colette-2",
+          "reward": {
+            "xp": 1
+          }
+        },
+        {
+          "dialogue": "ami-colette-3",
+          "reward": {
+            "coins": 100,
+            "sparkles": 3
+          }
+        }
+      ]
+    },
+    "victoire": {
+      "home": "boutique",
+      "titles": [
+        "Rivale",
+        "Rivale tolérée",
+        "Alliée",
+        "Presque amie"
+      ],
+      "scenes": [
+        null,
+        {
+          "dialogue": "ami-victoire-1",
+          "reward": {
+            "coins": 30
+          }
+        },
+        {
+          "dialogue": "ami-victoire-2",
+          "reward": {
+            "sparkles": 2
+          }
+        },
+        {
+          "dialogue": "ami-victoire-3",
+          "reward": {
+            "coins": 80,
+            "sparkles": 3
+          }
+        }
+      ]
+    },
+    "sacha": {
+      "home": "studio",
+      "titles": [
+        "Collègue",
+        "Complice",
+        "Muse",
+        "Meilleur pote"
+      ],
+      "scenes": [
+        null,
+        {
+          "dialogue": "ami-sacha-1",
+          "reward": {
+            "coins": 30
+          }
+        },
+        {
+          "dialogue": "ami-sacha-2",
+          "reward": {
+            "sparkles": 2
+          }
+        },
+        {
+          "dialogue": "ami-sacha-3",
+          "reward": {
+            "coins": 80,
+            "sparkles": 3
+          }
+        }
+      ]
+    }
+  },
+  "dialogues": {
+    "ami-ines-1": [
+      {
+        "who": "ines",
+        "text": "Tiens, {name} : un cupcake. Cadeau de la maison."
+      },
+      {
+        "who": "nima",
+        "text": "Mais… je n'ai rien commandé !"
+      },
+      {
+        "who": "ines",
+        "text": "Justement. Les complices ne commandent pas : elles se servent."
+      }
+    ],
+    "ami-ines-2": [
+      {
+        "who": "ines",
+        "text": "Je peux te dire un secret ? Un vrai, pas un potin."
+      },
+      {
+        "who": "nima",
+        "text": "Je t'écoute."
+      },
+      {
+        "who": "ines",
+        "text": "Un jour, j'ouvrirai mon propre café. Avec un coin boutique. Et tu en dessineras les tabliers."
+      },
+      {
+        "who": "nima",
+        "text": "Marché conclu. Mais je veux des paillettes dessus."
+      }
+    ],
+    "ami-ines-3": [
+      {
+        "who": "ines",
+        "text": "Ferme les yeux. Tends le poignet."
+      },
+      {
+        "who": "narrateur",
+        "text": "Inès noue un petit bracelet rose autour de ton poignet. Elle porte le même."
+      },
+      {
+        "who": "ines",
+        "text": "Voilà. Maintenant c'est officiel : meilleures amies. Et c'est non remboursable."
+      }
+    ],
+    "ami-colette-1": [
+      {
+        "who": "colette",
+        "text": "Un conseil, {name}. Le noir n'est pas une couleur."
+      },
+      {
+        "who": "nima",
+        "text": "C'est quoi, alors ?"
+      },
+      {
+        "who": "colette",
+        "text": "Une ponctuation. On le pose à la fin d'une tenue, comme un point final."
+      }
+    ],
+    "ami-colette-2": [
+      {
+        "who": "colette",
+        "text": "Prenez ceci. Mon premier carnet de croquis."
+      },
+      {
+        "who": "nima",
+        "text": "Madame Colette, je ne peux pas accepter…"
+      },
+      {
+        "who": "colette",
+        "text": "Je ne vous le donne pas. Je vous le prête. Étudiez les ourlets, page douze."
+      }
+    ],
+    "ami-colette-3": [
+      {
+        "who": "colette",
+        "text": "Vous me rappelez quelqu'un, {name}."
+      },
+      {
+        "who": "nima",
+        "text": "Quelqu'un de bien, j'espère ?"
+      },
+      {
+        "who": "colette",
+        "text": "Quelqu'un d'entêté, de curieux et de beaucoup trop bavard. Moi, à votre âge."
+      },
+      {
+        "who": "colette",
+        "text": "Ne le répétez à personne. Surtout pas à Victoire."
+      }
+    ],
+    "ami-victoire-1": [
+      {
+        "who": "victoire",
+        "text": "Tes chaussures. Elles ne sont pas complètement ratées, aujourd'hui."
+      },
+      {
+        "who": "nima",
+        "text": "Merci… je crois ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Ne t'habitue pas. Je note juste les faits."
+      }
+    ],
+    "ami-victoire-2": [
+      {
+        "who": "victoire",
+        "text": "Bon. Entre nous. Qui t'a appris à accorder les couleurs comme ça ?"
+      },
+      {
+        "who": "nima",
+        "text": "Personne. J'essaie, je rate, je recommence."
+      },
+      {
+        "who": "victoire",
+        "text": "…C'est exactement ce que je fais. Mais moi, je ne le dis pas."
+      }
+    ],
+    "ami-victoire-3": [
+      {
+        "who": "victoire",
+        "text": "J'ai un problème. J'ai deux places pour l'avant-première de samedi."
+      },
+      {
+        "who": "nima",
+        "text": "Et c'est un problème ?"
+      },
+      {
+        "who": "victoire",
+        "text": "Je n'ai qu'une seule… personne que je supporte. Toi. Tu viens. Et tu ne le racontes à personne."
+      }
+    ],
+    "ami-sacha-1": [
+      {
+        "who": "sacha",
+        "text": "Ne bouge pas. La lumière, là, sur toi… Clic."
+      },
+      {
+        "who": "nima",
+        "text": "Sacha ! Je n'étais pas prête !"
+      },
+      {
+        "who": "sacha",
+        "text": "Justement. Les meilleures photos, c'est quand on ne pose pas."
+      }
+    ],
+    "ami-sacha-2": [
+      {
+        "who": "sacha",
+        "text": "Je monte une expo. « Les visages de Nini City »."
+      },
+      {
+        "who": "sacha",
+        "text": "J'ai besoin d'une photo pour l'affiche. Et j'ai déjà choisi laquelle."
+      },
+      {
+        "who": "nima",
+        "text": "Laisse-moi deviner… la mienne, pas coiffée ?"
+      },
+      {
+        "who": "sacha",
+        "text": "La tienne, en train de rire. Elle est parfaite."
+      }
+    ],
+    "ami-sacha-3": [
+      {
+        "who": "sacha",
+        "text": "Tu sais pourquoi je porte toujours ce bonnet ?"
+      },
+      {
+        "who": "nima",
+        "text": "Parce que c'est ton style ?"
+      },
+      {
+        "who": "sacha",
+        "text": "Parce que je n'ai jamais su me coiffer. Voilà. Tu es la seule à le savoir."
+      },
+      {
+        "who": "nima",
+        "text": "Ton secret mourra avec moi. Et avec Inès, si elle me pose la question."
+      }
+    ]
+  }
+}

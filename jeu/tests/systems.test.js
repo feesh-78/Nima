@@ -93,6 +93,9 @@ test("histoire : toutes les références existent", () => {
     if (g.type === "minigame") assert.ok(games[g.game], `${step.id} : mini-jeu ${g.game}`);
     if (g.type === "mission") assert.ok(mission(g.mission), `${step.id} : mission ${g.mission}`);
     if (g.type === "rank") assert.ok(career.ranks.some((r) => r.id === g.rank));
+    if (g.type === "talk") assert.ok(read("friends.json").people[g.who], `${step.id} : habitant ${g.who}`);
+    assert.ok(["visit", "minigame", "mission", "own_style", "deliver", "rank", "talk"].includes(g.type), `${step.id} : type d'objectif inconnu`);
+    assert.ok(story.chapters.some((c) => c.id === step.chapter), `${step.id} : chapitre inconnu`);
     for (const key of ["intro", "outro"]) {
       if (step[key]) assert.ok(story.dialogues[step[key]], `${step.id} : dialogue ${step[key]}`);
     }

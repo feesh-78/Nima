@@ -344,6 +344,16 @@ Mission de l'agent, dans l'ordre :
       bloque est le premier reproche fait aux jeux de fusion), et nouveau mini-jeu d'alignement
       « Le grand tri vintage » à la friperie (12 niveaux, objectifs à remplir, difficulté réglée par
       simulation pour rester détendue).
+- [x] **v0.8.0** : relations avec les habitants et chapitre 2.
+      - Carnet « Mes relations » (menu ☰) : on discute chaque jour avec Inès, Madame Colette,
+        Victoire et Sacha en ville (+1 point, une fois par jour et par personne), une mission
+        réussie pour quelqu'un compte aussi. Chaque palier débloque un titre, une scène et un
+        cadeau. On ne perd jamais de points (`data/friends.json`, `js/systems/friends.js`).
+      - Chapitre 2 « La robe disparue » : 11 étapes, fausse piste du sabotage, rivale nuancée,
+        secret de Madame Colette, annonce de la réouverture du Palais des Défilés.
+      - Nouvel objectif d'histoire `talk` (parler à un habitant, en ville ou dans son lieu) ;
+        une étoile s'affiche au-dessus de l'habitant à aller voir.
+      - Sauvegarde en version 5 (champ `friends`), migration automatique.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
@@ -360,8 +370,9 @@ Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la co
 |---|---|---|
 | une tenue | `outfits.json` | champ `look` = son apparence en 3D dans la ville (voir ci-dessous) ; `tags` = styles (`decontracte`, `rock`, `preppy`, `chic`, `classe`, `soiree`), `colors`, `shop` (`boutique`, `friperie`, `luxe`), image 800 × 1200 en WebP préparée avec `tools/prepare-character.py` ou `tools/recolor-outfit.py` |
 | une mission | `missions.json` | `styles` (2 points), `okStyles` (1 point), `color` facultative (1 point). Le test vérifie qu'une tenue du jeu permet les 3 étoiles |
-| une étape d'histoire | `story.json` | une entrée dans `steps` (objectif + récompense) et ses dialogues dans `dialogues`. Types d'objectif : voir `js/systems/story.js` |
+| une étape d'histoire | `story.json` | `chapter` = numéro du chapitre (déclaré dans `chapters`) ; une entrée dans `steps` (objectif + récompense) et ses dialogues dans `dialogues`. Types d'objectif : voir `js/systems/story.js` |
 | un personnage | `characters.json` | portrait détouré dans `assets/characters/` ; `look` = son apparence 3D ; `lines` = ce qu'il dit quand on le touche en ville |
+| une relation avec un habitant | `friends.json` | `home` (lieu où on le trouve), un titre et une scène (dialogue + cadeau) par palier de `levels` |
 | un habitant qui se promène | `city.json` | liste `walkers` : `id` du personnage + `route` (points du plan où il va, en boucle) |
 | un lieu | `city.json` | son modèle 3D dans `js/scenes/buildings3d.js` (une fonction du même nom que son `id`, ajoutée à `MODELS`) ; sprite dans `assets/city/` pour la ville 2D de secours, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
 | un arbre, un lampadaire, une voie de circulation | `city.json` | listes `trees`, `lamps`, `traffic` (positions en pixels du plan ; 100 pixels = 1 unité 3D) |
