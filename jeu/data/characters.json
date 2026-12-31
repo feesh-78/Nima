@@ -5,13 +5,13 @@
       "image": "assets/characters/nima.webp",
       "color": "#ff2e93",
       "look": {
-        "skin": "#c98d63",
-        "hair": "#4b2413",
-        "hair2": "#9a5a26",
+        "skin": "#e2a878",
+        "hair": "#5c2c14",
+        "hair2": "#a7652e",
         "hairStyle": "long",
-        "eyes": "#7c8a78",
-        "lips": "#d9567f",
-        "shadow": "#b98fe0"
+        "eyes": "#8a5a2c",
+        "lips": "#d4667a",
+        "shadow": "#f4f0ff"
       }
     },
     "ines": {
@@ -78,7 +78,8 @@
         "extras": {
           "glasses": "#1c1420",
           "necklace": "#e0b354",
-          "hoops": "#e0b354"
+          "hoops": "#e0b354",
+          "fringe": false
         }
       },
       "lines": [
