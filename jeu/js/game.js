@@ -12,6 +12,8 @@ import { affinity, levelFor, chattedToday, chat, addAffinity, progress } from ".
 import { toast } from "./ui/toast.js";
 import { buildGrid } from "./systems/pathfinding.js";
 import { validPickups, pickupsLeft, collect, discover, isFound, REWARDS } from "./systems/explore.js";
+import { currentBeauty, lookOf } from "./systems/beauty.js";
+import { newlyDone, claim } from "./systems/achievements.js";
 import { rankFor } from "./systems/career.js";
 import { currentStep, completedStep, advance, markIntroSeen, fillName } from "./systems/story.js";
 import { playDialogue, showModal, showReward } from "./ui/overlays.js";
@@ -19,7 +21,7 @@ import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
 import { City3D } from "./scenes/City3D.js";
 
-const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends"];
+const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends", "beauty", "achievements"];
 
 async function fetchJson(name) {
   const res = await fetch(`data/${name}.json`);
@@ -48,6 +50,8 @@ export const game = {
       story: c.story,
       home: c.home,
       friends: c.friends,
+      beauty: c.beauty,
+      achievements: c.achievements.achievements,
     };
     return this.content;
   },
@@ -115,9 +119,36 @@ export const game = {
   city3d: null,
   use3d: City3D.supported(),
 
-  /* Apparence 3D de l'héroïne : sa base (peau, cheveux) + la tenue portée. */
+  /* Apparence 3D de l'héroïne : sa base (peau), ses choix au salon (coiffure, maquillage), la tenue portée. */
   heroLook() {
-    return { ...this.content.characters.nima?.look, ...this.outfit(this.save.outfit)?.look };
+    const beauty = lookOf(currentBeauty(this.save, this.content.beauty), this.content.beauty);
+    const outfit = this.outfit(this.save.outfit)?.look || {};
+    return { ...this.content.characters.nima?.look, ...beauty, ...outfit, extras: { ...beauty.extras, ...(outfit.extras || {}) } };
+  },
+
+  /* ---------- Succès ---------- */
+
+  achievementCtx() {
+    return { story: this.content.story, friends: this.content.friends, beauty: this.content.beauty, rankId: this.rank().rank.id };
+  },
+
+  /* Débloque les succès atteints : un message discret, et la récompense tout de suite. */
+  checkAchievements() {
+    if (!this.save || this.checkingAchievements) return;
+    this.checkingAchievements = true;
+    try {
+      for (let guard = 0; guard < 10; guard++) {
+        const done = newlyDone(this.content.achievements, this.save, this.achievementCtx());
+        if (!done.length) break;
+        for (const a of done) {
+          this.update((s) => applyReward(claim(s, a.id), a.reward));
+          const gift = [a.reward.coins ? `💰 +${a.reward.coins}` : "", a.reward.sparkles ? `💎 +${a.reward.sparkles}` : ""].filter(Boolean).join(" ");
+          toast(`🏆 Succès : ${a.title} ${gift}`);
+        }
+      }
+    } finally {
+      this.checkingAchievements = false;
+    }
   },
 
   cityState() {
@@ -233,6 +264,7 @@ export const game = {
     this.update((s) => applyReward(s, reward));
     const left = pickupsLeft(this.save, this.pickupSpots(), day).length;
     toast(`${reward.sparkles ? `💎 +${reward.sparkles}` : `💰 +${reward.coins}`}${left ? "" : " · Tous les trésors du jour sont ramassés ! ✨"}`);
+    this.checkAchievements();
   },
 
   /* L'héroïne s'approche d'un monument pour la première fois. */
@@ -250,6 +282,7 @@ export const game = {
         await showReward({ emoji: "🗺️", title: "Grande exploratrice !", text: "Tu connais Nini City par cœur : tous les lieux sont découverts.", reward: REWARDS.allLandmarks });
         await this.give(REWARDS.allLandmarks);
       }
+      this.checkAchievements();
     } finally {
       this.discovering = false;
     }
@@ -332,5 +365,6 @@ export const game = {
       current = { type: "state" }; // l'objectif suivant est peut-être déjà rempli
     }
     this.syncCity();
+    this.checkAchievements();
   },
 };

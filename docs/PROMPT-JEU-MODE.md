@@ -382,6 +382,13 @@ Mission de l'agent, dans l'ordre :
       dans cette direction tant qu'on le garde posé (une manette apparaît sous le doigt), court
       si on glisse loin, longe les murs, et entre dans un lieu en passant sur le cercle devant
       sa porte. Le toucher simple (sol, bâtiment, habitant) fonctionne toujours.
+- [x] **v1.4.0 : salon de beauté et succès.**
+      - Salon Bulle (Quartier des Arts) : coupe, couleur des cheveux, lèvres, fard, yeux, avec
+        un aperçu 3D que l'on fait tourner. On essaie librement, on ne paie que ce qui change.
+        Choix et prix dans `data/beauty.json`, règles dans `js/systems/beauty.js`.
+      - Succès : 27 objectifs à long terme (`data/achievements.json`,
+        `js/systems/achievements.js`), débloqués automatiquement avec leur récompense ;
+        liste dans le menu « Mes succès ». Sauvegarde en version 7 (`beauty`, `achievements`).
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),

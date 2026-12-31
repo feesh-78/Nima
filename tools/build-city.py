@@ -87,9 +87,11 @@ places = [
     {"id": "appart", "name": "Chez toi", "emoji": "🏠", "c": 2, "r": 4, "width": 200, "minRank": 1, "footprintHeight": 100},
     {"id": "cafe", "name": "Café Paillettes", "emoji": "☕", "c": 3, "r": 4, "width": 260, "minRank": 1},
     {"id": "friperie", "name": "Vintage Mania", "emoji": "🕶️", "c": 4, "r": 4, "width": 230, "minRank": 1},
+    # la ville 2D de secours n'a pas d'image du salon : elle réutilise celle de la boutique
+    {"id": "salon", "name": "Salon Bulle", "emoji": "💇‍♀️", "c": 6, "r": 2, "width": 250, "minRank": 1, "sprite": "assets/city/boutique.webp"},
 ]
 for p in places:
-    p["sprite"] = f"assets/city/{p['id']}.webp"
+    p.setdefault("sprite", f"assets/city/{p['id']}.webp")
     p["x"], p["y"] = mid_x(p["c"]), door_y(p["r"])
 place_blocks = {(p["c"], p["r"]) for p in places}
 

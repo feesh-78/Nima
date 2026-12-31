@@ -20,6 +20,8 @@ import { cafePlace } from "./places/cafe.js";
 import { atelierPlace } from "./places/atelier.js";
 import { studioPlace } from "./places/studio.js";
 import { defilePlace } from "./places/defile.js";
+import { salonPlace } from "./places/salon.js";
+import { progressOf } from "../systems/achievements.js";
 
 const PLACES = {
   appart: homePlace,
@@ -31,6 +33,7 @@ const PLACES = {
   atelier: atelierPlace,
   studio: studioPlace,
   defile: defilePlace,
+  salon: salonPlace,
 };
 
 /* ---------- Accueil ---------- */
@@ -132,6 +135,37 @@ async function showFriends() {
   });
 }
 
+/* Succès : ce qui est débloqué, et où l'on en est pour le reste. */
+async function showAchievements() {
+  game.checkAchievements();
+  const ctx = game.achievementCtx();
+  const list = game.content.achievements.map((a) => ({ a, p: progressOf(a, game.save, ctx) }));
+  const done = list.filter((x) => x.p.claimed).length;
+  // d'abord ceux en cours (les plus avancés en tête), puis ceux déjà débloqués
+  list.sort((x, y) => Number(x.p.claimed) - Number(y.p.claimed) || y.p.ratio - x.p.ratio);
+  const rows = list.map(({ a, p }) => {
+    const gift = [a.reward.coins ? `💰 ${a.reward.coins}` : "", a.reward.sparkles ? `💎 ${a.reward.sparkles}` : ""].filter(Boolean).join(" · ");
+    return `
+      <li class="ach-card${p.claimed ? " is-done" : ""}">
+        <span class="ach-emoji">${p.claimed ? "🏆" : a.emoji}</span>
+        <div class="ach-info">
+          <div class="ach-title">${escapeHtml(a.title)}<em>${gift}</em></div>
+          <div class="ach-text">${escapeHtml(a.text)}</div>
+          <div class="friend-bar"><i style="width:${Math.round(p.ratio * 100)}%"></i></div>
+          <div class="ach-count">${p.claimed ? "Débloqué ✓" : `${p.value} / ${p.goal}`}</div>
+        </div>
+      </li>`;
+  }).join("");
+  await showModal({
+    className: "is-sheet",
+    emoji: "🏆",
+    title: "Mes succès",
+    html: `<p class="modal-sub">${done} / ${list.length} débloqués. Les récompenses arrivent toutes seules dès qu'un succès est atteint.</p>
+      <ul class="friend-list">${rows}</ul>`,
+    buttons: [{ label: "Fermer", value: true, primary: true }],
+  });
+}
+
 /* Sauvegarde en ligne : le code secret de la partie et l'état de la synchronisation. */
 async function showCloud() {
   await saveManager.flush().catch(() => {});
@@ -200,11 +234,13 @@ async function showMenu() {
     buttons: [
       { label: "Continuer à jouer", value: "play", primary: true },
       { label: "💗 Mes relations", value: "friends" },
+      { label: "🏆 Mes succès", value: "achievements" },
       ...(cloudSync.enabled ? [{ label: "☁️ Sauvegarde en ligne", value: "cloud" }] : []),
       { label: "Retour à l'écran d'accueil", value: "title" },
     ],
   });
   if (choice === "friends") await showFriends();
+  if (choice === "achievements") await showAchievements();
   if (choice === "cloud") await showCloud();
   if (choice === "title") {
     await saveManager.flush().catch(showError);

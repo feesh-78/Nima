@@ -1,7 +1,7 @@
 /* =======================================================================
    Exploration de la grande ville. Logique pure, testée.
 
-   save.explore = { found: ["phare", ...], day: "2027-01-02", picked: [12, 40] }
+   save.explore = { found: ["phare", ...], day: "2027-01-02", picked: [12, 40], total: 57 }
    - found  : monuments déjà découverts (data/city.json : landmarks) ;
    - picked : trésors ramassés aujourd'hui (numéros dans city.pickups).
    Chaque jour, une partie des emplacements possibles reçoit un trésor.
@@ -94,7 +94,7 @@ export function pickupsLeft(save, spots, day, count = PICKUPS_PER_DAY) {
 export function collect(save, id, day) {
   const taken = today(save, day);
   if (taken.includes(id)) return save;
-  return { ...save, explore: { found: save.explore?.found || [], day, picked: [...taken, id] } };
+  return { ...save, explore: { found: save.explore?.found || [], day, picked: [...taken, id], total: (save.explore?.total || 0) + 1 } };
 }
 
 export function isFound(save, id) {
@@ -104,6 +104,6 @@ export function isFound(save, id) {
 /* Découvre un monument. Renvoie la partie inchangée s'il était déjà connu. */
 export function discover(save, id) {
   if (isFound(save, id)) return save;
-  const explore = save.explore || { found: [], day: null, picked: [] };
+  const explore = save.explore || { found: [], day: null, picked: [], total: 0 };
   return { ...save, explore: { ...explore, found: [...explore.found, id] } };
 }

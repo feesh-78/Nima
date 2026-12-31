@@ -1,0 +1,354 @@
+{
+ "prices": {
+  "hairStyle": 30,
+  "hairColor": 40,
+  "lips": 15,
+  "shadow": 15,
+  "eyes": 20
+ },
+ "tabs": [
+  {
+   "id": "hairStyle",
+   "label": "Coupe",
+   "emoji": "✂️",
+   "zoom": "hair"
+  },
+  {
+   "id": "hairColor",
+   "label": "Couleur",
+   "emoji": "🎨",
+   "zoom": "hair"
+  },
+  {
+   "id": "lips",
+   "label": "Lèvres",
+   "emoji": "💄",
+   "zoom": "face"
+  },
+  {
+   "id": "shadow",
+   "label": "Fard",
+   "emoji": "✨",
+   "zoom": "face"
+  },
+  {
+   "id": "eyes",
+   "label": "Yeux",
+   "emoji": "👁️",
+   "zoom": "face"
+  }
+ ],
+ "options": {
+  "hairStyle": [
+   {
+    "id": "long",
+    "name": "Longs ondulés",
+    "emoji": "💁‍♀️",
+    "look": {
+     "hairStyle": "long"
+    }
+   },
+   {
+    "id": "ponytail",
+    "name": "Queue de cheval",
+    "emoji": "🎀",
+    "look": {
+     "hairStyle": "ponytail"
+    }
+   },
+   {
+    "id": "bob",
+    "name": "Carré à frange",
+    "emoji": "💇‍♀️",
+    "look": {
+     "hairStyle": "bob"
+    }
+   },
+   {
+    "id": "bob-raie",
+    "name": "Carré, raie sur le côté",
+    "emoji": "✨",
+    "look": {
+     "hairStyle": "bob",
+     "extras": {
+      "fringe": false
+     }
+    }
+   }
+  ],
+  "hairColor": [
+   {
+    "id": "chatain",
+    "name": "Châtain caramel",
+    "swatch": "#5c2c14",
+    "look": {
+     "hair": "#5c2c14",
+     "hair2": "#a7652e"
+    }
+   },
+   {
+    "id": "brun",
+    "name": "Brun chocolat",
+    "swatch": "#3a1c10",
+    "look": {
+     "hair": "#3a1c10",
+     "hair2": "#6b3a1e"
+    }
+   },
+   {
+    "id": "noir",
+    "name": "Noir corbeau",
+    "swatch": "#1c1418",
+    "look": {
+     "hair": "#1c1418",
+     "hair2": "#3d3140"
+    }
+   },
+   {
+    "id": "miel",
+    "name": "Blond miel",
+    "swatch": "#d9a85a",
+    "look": {
+     "hair": "#d9a85a",
+     "hair2": "#f2d08a"
+    }
+   },
+   {
+    "id": "platine",
+    "name": "Blond platine",
+    "swatch": "#f2e3b8",
+    "look": {
+     "hair": "#f2e3b8",
+     "hair2": "#fff6dc"
+    }
+   },
+   {
+    "id": "roux",
+    "name": "Roux flamboyant",
+    "swatch": "#b8431f",
+    "look": {
+     "hair": "#b8431f",
+     "hair2": "#e07a3a"
+    }
+   },
+   {
+    "id": "bordeaux",
+    "name": "Bordeaux",
+    "swatch": "#7a1238",
+    "look": {
+     "hair": "#7a1238",
+     "hair2": "#b8325e"
+    }
+   },
+   {
+    "id": "rose",
+    "name": "Rose bonbon",
+    "swatch": "#ff8fc0",
+    "look": {
+     "hair": "#ff8fc0",
+     "hair2": "#ffc2de"
+    }
+   },
+   {
+    "id": "lilas",
+    "name": "Lilas",
+    "swatch": "#b58ee8",
+    "look": {
+     "hair": "#b58ee8",
+     "hair2": "#dcc6ff"
+    }
+   },
+   {
+    "id": "nuit",
+    "name": "Bleu nuit",
+    "swatch": "#2a3f8f",
+    "look": {
+     "hair": "#2a3f8f",
+     "hair2": "#5f7fd6"
+    }
+   }
+  ],
+  "lips": [
+   {
+    "id": "nude-rose",
+    "name": "Nude rosé",
+    "swatch": "#d4667a",
+    "look": {
+     "lips": "#d4667a"
+    }
+   },
+   {
+    "id": "bonbon",
+    "name": "Rose bonbon",
+    "swatch": "#ff6fa8",
+    "look": {
+     "lips": "#ff6fa8"
+    }
+   },
+   {
+    "id": "fuchsia",
+    "name": "Fuchsia",
+    "swatch": "#ff2e93",
+    "look": {
+     "lips": "#ff2e93"
+    }
+   },
+   {
+    "id": "rouge",
+    "name": "Rouge glamour",
+    "swatch": "#d11f3f",
+    "look": {
+     "lips": "#d11f3f"
+    }
+   },
+   {
+    "id": "framboise",
+    "name": "Framboise",
+    "swatch": "#b3164f",
+    "look": {
+     "lips": "#b3164f"
+    }
+   },
+   {
+    "id": "corail",
+    "name": "Corail",
+    "swatch": "#ff7f5f",
+    "look": {
+     "lips": "#ff7f5f"
+    }
+   },
+   {
+    "id": "prune",
+    "name": "Prune",
+    "swatch": "#7a2350",
+    "look": {
+     "lips": "#7a2350"
+    }
+   },
+   {
+    "id": "nude",
+    "name": "Nude",
+    "swatch": "#c98a78",
+    "look": {
+     "lips": "#c98a78"
+    }
+   }
+  ],
+  "shadow": [
+   {
+    "id": "nacre",
+    "name": "Blanc nacré",
+    "swatch": "#f4f0ff",
+    "look": {
+     "shadow": "#f4f0ff"
+    }
+   },
+   {
+    "id": "rose",
+    "name": "Rose",
+    "swatch": "#ffb3d9",
+    "look": {
+     "shadow": "#ffb3d9"
+    }
+   },
+   {
+    "id": "lilas",
+    "name": "Lilas",
+    "swatch": "#b98fe0",
+    "look": {
+     "shadow": "#b98fe0"
+    }
+   },
+   {
+    "id": "dore",
+    "name": "Doré",
+    "swatch": "#f2c14e",
+    "look": {
+     "shadow": "#f2c14e"
+    }
+   },
+   {
+    "id": "bleu",
+    "name": "Bleu glacier",
+    "swatch": "#8fd0ff",
+    "look": {
+     "shadow": "#8fd0ff"
+    }
+   },
+   {
+    "id": "menthe",
+    "name": "Vert d'eau",
+    "swatch": "#8fe6bd",
+    "look": {
+     "shadow": "#8fe6bd"
+    }
+   },
+   {
+    "id": "bronze",
+    "name": "Bronze",
+    "swatch": "#b8794a",
+    "look": {
+     "shadow": "#b8794a"
+    }
+   },
+   {
+    "id": "smoky",
+    "name": "Smoky",
+    "swatch": "#5a4a66",
+    "look": {
+     "shadow": "#5a4a66"
+    }
+   }
+  ],
+  "eyes": [
+   {
+    "id": "noisette",
+    "name": "Noisette",
+    "swatch": "#8a5a2c",
+    "look": {
+     "eyes": "#8a5a2c"
+    }
+   },
+   {
+    "id": "marron",
+    "name": "Marron",
+    "swatch": "#5a3418",
+    "look": {
+     "eyes": "#5a3418"
+    }
+   },
+   {
+    "id": "ambre",
+    "name": "Ambre",
+    "swatch": "#c98a2a",
+    "look": {
+     "eyes": "#c98a2a"
+    }
+   },
+   {
+    "id": "vert",
+    "name": "Vert",
+    "swatch": "#4f9a5a",
+    "look": {
+     "eyes": "#4f9a5a"
+    }
+   },
+   {
+    "id": "bleu",
+    "name": "Bleu",
+    "swatch": "#3a8fd9",
+    "look": {
+     "eyes": "#3a8fd9"
+    }
+   },
+   {
+    "id": "gris",
+    "name": "Gris",
+    "swatch": "#8a9aa8",
+    "look": {
+     "eyes": "#8a9aa8"
+    }
+   }
+  ]
+ }
+}
