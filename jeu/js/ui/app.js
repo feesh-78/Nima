@@ -17,6 +17,7 @@ import { agencyPlace } from "./places/agency.js";
 import { cafePlace } from "./places/cafe.js";
 import { atelierPlace } from "./places/atelier.js";
 import { studioPlace } from "./places/studio.js";
+import { defilePlace } from "./places/defile.js";
 
 const PLACES = {
   appart: homePlace,
@@ -27,6 +28,7 @@ const PLACES = {
   cafe: cafePlace,
   atelier: atelierPlace,
   studio: studioPlace,
+  defile: defilePlace,
 };
 
 /* ---------- Accueil ---------- */
