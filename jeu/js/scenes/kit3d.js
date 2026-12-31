@@ -15,21 +15,24 @@
 
 import * as THREE from "../../vendor/three-0.160.0.module.min.js";
 
-/* Dégradé en paliers pour un rendu « dessin animé ». */
-let toonGradient = null;
-function gradientMap() {
-  if (!toonGradient) {
-    const data = new Uint8Array([110, 110, 110, 255, 185, 185, 185, 255, 255, 255, 255, 255]);
-    toonGradient = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
-    toonGradient.minFilter = toonGradient.magFilter = THREE.NearestFilter;
-    toonGradient.needsUpdate = true;
+/* Dégradés en paliers pour un rendu « dessin animé ».
+   "decor" : ombres franches (bâtiments) ; "doux" : ombres légères (personnages). */
+const gradients = {};
+function gradientMap(kind = "decor") {
+  if (!gradients[kind]) {
+    const steps = kind === "doux" ? [196, 232, 255] : [110, 185, 255];
+    const data = new Uint8Array(steps.flatMap((v) => [v, v, v, 255]));
+    const tex = new THREE.DataTexture(data, steps.length, 1, THREE.RGBAFormat);
+    tex.minFilter = tex.magFilter = THREE.NearestFilter;
+    tex.needsUpdate = true;
+    gradients[kind] = tex;
   }
-  return toonGradient;
+  return gradients[kind];
 }
 
 /* Matière éclairée, aux couleurs portées par les sommets. */
-export function litMaterial(options = {}) {
-  return new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: gradientMap(), ...options });
+export function litMaterial({ soft = false, ...options } = {}) {
+  return new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: gradientMap(soft ? "doux" : "decor"), ...options });
 }
 
 /* Matière d'une seule couleur (personnages, objets animés). */
