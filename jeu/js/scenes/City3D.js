@@ -119,7 +119,7 @@ export class City3D {
     this.player.face(0, true);
     this.path = [];
     this.pendingPlace = null;
-    this.focus.set(p.x * U, 0.6, p.y * U - 1.0);
+    this.focus.set(p.x * U, 0.6, p.y * U - 1.45);
     this.swoop = 1; // la caméra plonge sur la ville en arrivant
     this.refresh(this.state);
     this.canvas.hidden = false;
@@ -162,7 +162,8 @@ export class City3D {
     this.grid = buildGrid(this.city);
 
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     // Les ombres du décor sont calculées une seule fois (il ne bouge pas).
     this.renderer.shadowMap.enabled = true;
@@ -210,6 +211,8 @@ export class City3D {
     this.addSparkles();
     this.bindInput();
     addEventListener("resize", this.layout);
+    this.canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+    this.canvas.addEventListener("webglcontextrestored", () => { this.renderer.shadowMap.needsUpdate = true; });
     this.renderer.shadowMap.needsUpdate = true;
     this.built = true;
   }
@@ -558,6 +561,10 @@ export class City3D {
     this.player = new Character(this.state.look || {}, { size: PLAYER_SIZE, lookUp: 0.42 });
     this.lookKey = JSON.stringify(this.state.look || {});
     this.playerShadow = this.blobShadow(0.7);
+    this.playerHit = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 8), new THREE.MeshBasicMaterial({ visible: false }));
+    this.playerHit.position.y = 0.5;
+    this.playerHit.userData.me = true;
+    this.player.group.add(this.playerHit);
     this.scene.add(this.player.group);
   }
 
@@ -696,6 +703,15 @@ export class City3D {
     }
   }
 
+  /* On touche l'héroïne : elle s'arrête, se tourne vers nous et fait coucou. */
+  cheer() {
+    this.path = [];
+    this.pendingPlace = null;
+    this.player.face(0);
+    this.player.wave(1.8);
+    this.idleTime = 1;
+  }
+
   /* Bulle de dialogue au-dessus d'un habitant. */
   say(npc, text) {
     if (!this.bubble) {
@@ -751,7 +767,8 @@ export class City3D {
       down = null;
       if (moved > 14) return; // c'était un glissement, pas un toucher
       const hit = this.pick(e.clientX, e.clientY);
-      if (hit?.npc) this.greet(hit.npc);
+      if (hit?.me) this.cheer();
+      else if (hit?.npc) this.greet(hit.npc);
       else if (hit) this.handleTap(hit.x, hit.y, hit.place);
     });
   }
@@ -761,10 +778,11 @@ export class City3D {
     const r = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
-    const targets = [...this.npcs.map((n) => n.hit), ...[...this.places.values()].map((v) => v.model.userData.lit)];
+    const targets = [this.playerHit, ...this.npcs.map((n) => n.hit), ...[...this.places.values()].map((v) => v.model.userData.lit)];
     const hits = this.raycaster.intersectObjects(targets, false);
     if (hits.length) {
       const data = hits[0].object.userData;
+      if (data.me) return { me: true };
       if (data.npc) return { npc: data.npc };
       return { x: data.place.x, y: data.place.y, place: data.place };
     }
@@ -803,7 +821,7 @@ export class City3D {
     this.zoomNow = THREE.MathUtils.lerp(this.zoomNow ?? this.zoom, this.zoom, 1 - Math.exp(-dt * 5));
     const near = THREE.MathUtils.clamp((1 - this.zoomNow) / 0.38, 0, 1); // 1 = vue de près
     const south = this.city.world.height * U - 1.2; // on ne cadre pas le vide au sud
-    const target = new THREE.Vector3(me.x, 0.6, Math.min(me.z - 1.0 + near * 0.75, south));
+    const target = new THREE.Vector3(me.x, 0.6, Math.min(me.z - 1.45 + near * 1.1, south));
     this.focus.lerp(target, 1 - Math.exp(-dt * 5));
     this.swoop = Math.max(0, this.swoop - dt / 1.6);
     const ease = this.swoop * this.swoop;
@@ -955,11 +973,25 @@ export class City3D {
     }
   }
 
+  /* Si le téléphone peine (moins de 30 images par seconde), on affiche un peu moins fin. */
+  watchSpeed(rawDt) {
+    this.slowFrames = (this.slowFrames || 0) + (rawDt > 1 / 30 ? 1 : -1);
+    this.slowFrames = Math.max(0, this.slowFrames);
+    if (this.slowFrames > 45 && this.pixelRatio > 1) {
+      this.pixelRatio = Math.max(1, this.pixelRatio - 0.5);
+      this.renderer.setPixelRatio(this.pixelRatio);
+      this.layout();
+      this.slowFrames = 0;
+    }
+  }
+
   frame() {
     if (!this.running) return;
     requestAnimationFrame(this.frame);
-    const dt = Math.min(0.05, this.clock.getDelta());
+    const rawDt = this.clock.getDelta();
+    const dt = Math.min(0.05, rawDt);
     if (this.paused) return;
+    this.watchSpeed(rawDt);
     const time = this.clock.elapsedTime;
     this.updatePlayer(dt);
     this.updateWalkers(dt);

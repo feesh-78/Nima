@@ -178,7 +178,9 @@ jeu/
   js/
     main.js               → démarrage
     game.js               → chef d'orchestre : contenu, récompenses, grades, histoire
-    scenes/               → City3D.js (ville 3D, Three.js), TitleScene et CityScene (Phaser)
+    scenes/               → ville 3D (Three.js) : City3D.js (la scène), buildings3d.js (les lieux),
+                            character3d.js (les personnages), kit3d.js (outils de modélisation) ;
+                            TitleScene et CityScene (Phaser) : écran titre et ville 2D de secours
     ui/                   → interface HTML (app.js, dialogues et popups)
     ui/places/            → un module par lieu (chez toi, boutiques, agence, café…)
     ui/games/             → mini-jeux (memory, rush, shooting)
@@ -315,11 +317,23 @@ Mission de l'agent, dans l'ordre :
 - [x] **Phase 6 : l'appartement** (v0.4.0) : pièce sur grille 7 × 7, 18 meubles,
       5 murs et 4 sols, achat, pose, déplacement au doigt, retournement, rangement.
 - [x] **Ville en 3D** (v0.5.0), inspirée des exemples montrés par le commanditaire :
-      sol en perspective avec trottoirs en relief, tours du décor aux fenêtres allumées,
-      arbres, lampadaires lumineux, voitures qui roulent et laissent passer l'héroïne,
-      plage au sud, paillettes, caméra qui plonge sur la ville et suit l'héroïne, loupe
-      pour voir de plus haut. Les lieux illustrés et l'héroïne sont des images posées
-      debout dans ce décor. Retour automatique à la ville 2D si la 3D est indisponible.
+      sol en perspective, trottoirs en relief, tours du décor aux fenêtres allumées,
+      arbres, lampadaires, voitures qui laissent passer les piétons, plage au sud,
+      paillettes, caméra qui plonge sur la ville et suit l'héroïne.
+- [x] **Tout en vrais volumes** (v0.6.0), à la demande du commanditaire :
+      - les 9 lieux, la fontaine, les palmiers et les bancs sont modélisés en 3D, en code
+        (`buildings3d.js`), dans l'esprit des illustrations d'origine ;
+      - l'héroïne est une poupée 3D articulée (`character3d.js`) : elle marche vraiment
+        (jambes, bras, hanches, cheveux), se tourne dans le sens de la marche, pose la main
+        sur la hanche au repos, fait coucou quand on la touche ; elle porte en 3D la tenue
+        choisie dans le dressing (champ `look` de chaque tenue) ;
+      - Inès, Madame Colette, Victoire et Sacha se promènent en ville ; on les touche pour
+        leur dire bonjour (bulle de dialogue) ;
+      - la loupe change de point de vue : normal, de près (on suit l'héroïne dans la rue),
+        de haut ;
+      - un bâtiment devient transparent quand l'héroïne passe derrière ;
+      - la finesse d'affichage baisse toute seule si le téléphone peine ;
+      - la ville 2D (Phaser) reste en secours si la 3D est indisponible.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
@@ -334,14 +348,33 @@ Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la co
 
 | Pour ajouter… | Fichier | À savoir |
 |---|---|---|
-| une tenue | `outfits.json` | `tags` = styles (`decontracte`, `rock`, `preppy`, `chic`, `classe`, `soiree`), `colors`, `shop` (`boutique`, `friperie`, `luxe`), image 800 × 1200 en WebP préparée avec `tools/prepare-character.py` ou `tools/recolor-outfit.py` |
+| une tenue | `outfits.json` | champ `look` = son apparence en 3D dans la ville (voir ci-dessous) ; `tags` = styles (`decontracte`, `rock`, `preppy`, `chic`, `classe`, `soiree`), `colors`, `shop` (`boutique`, `friperie`, `luxe`), image 800 × 1200 en WebP préparée avec `tools/prepare-character.py` ou `tools/recolor-outfit.py` |
 | une mission | `missions.json` | `styles` (2 points), `okStyles` (1 point), `color` facultative (1 point). Le test vérifie qu'une tenue du jeu permet les 3 étoiles |
 | une étape d'histoire | `story.json` | une entrée dans `steps` (objectif + récompense) et ses dialogues dans `dialogues`. Types d'objectif : voir `js/systems/story.js` |
-| un personnage | `characters.json` | portrait détouré dans `assets/characters/` |
-| un lieu | `city.json` | sprite dans `assets/city/`, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
+| un personnage | `characters.json` | portrait détouré dans `assets/characters/` ; `look` = son apparence 3D ; `lines` = ce qu'il dit quand on le touche en ville |
+| un habitant qui se promène | `city.json` | liste `walkers` : `id` du personnage + `route` (points du plan où il va, en boucle) |
+| un lieu | `city.json` | son modèle 3D dans `js/scenes/buildings3d.js` (une fonction du même nom que son `id`, ajoutée à `MODELS`) ; sprite dans `assets/city/` pour la ville 2D de secours, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
 | un arbre, un lampadaire, une voie de circulation | `city.json` | listes `trees`, `lamps`, `traffic` (positions en pixels du plan ; 100 pixels = 1 unité 3D) |
 | un meuble | `home.json` | `w` × `h` = cases occupées, `size` = largeur de l'image en cases, `flat` pour un tapis |
 | un grade | `career.json` | `xp` = étoiles nécessaires |
+
+**Apparence 3D (`look`)** d'une tenue ou d'un personnage :
+
+```json
+{
+  "top": { "type": "tee | sweater | blouse | bustier | jacket", "color": "#ffffff", "crop": true },
+  "coat": "#d9b98f",
+  "bottom": { "type": "flare | slim | skirt | gown", "color": "#8fb8e8", "color2": "#8a5a3a" },
+  "socks": "#ffffff",
+  "shoes": { "type": "sneakers | heels | loafers", "color": "#ffffff" },
+  "extras": { "bag": "#1c1420", "clutch": "#e0b354", "headband": "#e0b354", "hoops": "#e0b354",
+              "earrings": "#f2c14e", "necklace": "#e0b354", "glasses": "#1c1420" }
+}
+```
+
+Pour un personnage, on ajoute `skin`, `hair`, `hair2` (mèches), `hairStyle`
+(`long`, `bob`, `ponytail`, `beanie`), `eyes`, `lips`, `shadow` (fard) et `build` (`"m"`
+pour une silhouette masculine). Les tests (`tests/city3d.test.js`) vérifient ces champs.
 
 Après toute modification : augmenter la version (`js/version.js` et `sw.js`), ajouter
 les nouveaux fichiers à `PRECACHE` dans `sw.js`, lancer `npm test`.
