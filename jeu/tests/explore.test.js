@@ -133,5 +133,7 @@ test("une ancienne sauvegarde arrive dans la grande ville, de retour chez soi", 
   const migrated = migrateSave(v5);
   assert.equal(migrated.version, SAVE_VERSION);
   assert.equal(migrated.pos, null, "l'ancienne position n'a plus de sens sur le nouveau plan");
-  assert.deepEqual(migrated.explore, { found: [], day: null, picked: [] });
+  assert.deepEqual(migrated.explore, { found: [], day: null, picked: [], total: 0 });
+  assert.deepEqual(migrated.beauty, {});
+  assert.deepEqual(migrated.achievements, []);
 });

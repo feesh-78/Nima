@@ -758,6 +758,50 @@ function banc(b, W) {
   return { height: 0.5, lights: [] };
 }
 
+/* ---------- Salon Bulle : coiffure et maquillage ---------- */
+
+function salon(b, W, D) {
+  const lights = [];
+  const zf = -0.22;
+  const d = D - 0.22;
+  const zc = zf - d / 2;
+  const h = 1.5;
+  const MINT = "#a8ecd9";
+  const ROSE = "#ff7fb5";
+  b.box(W + 0.04, 0.1, d + 0.04, ROSE, 0, 0.05, zc);
+  b.box(W, h, d, MINT, 0, h / 2 + 0.05, zc);
+  b.box(W + 0.08, 0.1, d + 0.08, "#fff0f8", 0, h + 0.1, zc);
+  parapet(b, W + 0.04, d + 0.04, h + 0.15, zc, "#fff0f8", 0.1);
+  // grande vitrine ronde, façon miroir de loge, et porte
+  b.cyl(0.5, 0.5, 0.06, "#fff0f8", -W / 4 - 0.05, 0.78, zf + 0.01, { rx: PI / 2, seg: 24 });
+  b.cyl(0.43, 0.43, 0.04, "#ffe9f6", -W / 4 - 0.05, 0.78, zf + 0.04, { rx: PI / 2, seg: 24, glow: true });
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * PI * 2;
+    b.sphere(0.03, "#fff3b8", -W / 4 - 0.05 + Math.cos(a) * 0.5, 0.78 + Math.sin(a) * 0.5, zf + 0.06, { seg: 6, rings: 4, glow: true });
+  }
+  b.sphere(0.1, "#c98d63", -W / 4 - 0.05, 0.82, zf + 0.07, { seg: 8, rings: 6 });
+  b.sphere(0.13, "#5c2c14", -W / 4 - 0.05, 0.88, zf + 0.05, { seg: 8, rings: 6 });
+  b.shape(archShape(0.42, 0.84), 0.06, "#fff0f8", W / 4, 0.08, zf + 0.01);
+  b.shape(archShape(0.34, 0.78), 0.06, ROSE, W / 4, 0.08, zf + 0.03);
+  b.shape(heartShape(0.13), 0.03, "#fff0f8", W / 4, 0.56, zf + 0.08);
+  b.awning(W + 0.04, 0.26, ROSE, WHITE, 0, h - 0.08, zf, 10);
+  plant(b, W / 4 - 0.34, 0, zf + 0.12, 1, "#fff0f8");
+  plant(b, W / 4 + 0.34, 0, zf + 0.12, 1, "#fff0f8");
+  // toit : rouge à lèvres géant, peigne et sèche-cheveux
+  const ry = h + 0.16;
+  b.cyl(0.2, 0.2, 0.5, GOLD, -0.5, ry + 0.25, zc, { seg: 14, gloss: 1 });
+  b.cyl(0.17, 0.17, 0.14, "#fff0f8", -0.5, ry + 0.57, zc, { seg: 14 });
+  b.cyl(0.14, 0.14, 0.3, "#ff2e63", -0.5, ry + 0.79, zc, { seg: 14 });
+  b.cyl(0.02, 0.14, 0.16, "#ff2e63", -0.5, ry + 1.0, zc + 0.03, { seg: 14, rx: 0.5 });
+  b.box(0.7, 0.2, 0.05, "#b58ee8", 0.25, ry + 0.5, zc + 0.2, { rz: 0.35 });
+  for (let i = 0; i < 8; i++) b.box(0.035, 0.26, 0.04, "#b58ee8", 0.02 + i * 0.075, ry + 0.3 + i * 0.027, zc + 0.2, { rz: 0.35 });
+  b.cyl(0.19, 0.16, 0.5, ROSE, 0.55, ry + 0.34, zc - 0.15, { rz: PI / 2, seg: 14 });
+  b.box(0.12, 0.34, 0.14, ROSE, 0.62, ry + 0.14, zc - 0.15, { rz: 0.2 });
+  b.cyl(0.15, 0.15, 0.03, "#3a2a66", 0.29, ry + 0.34, zc - 0.15, { rz: PI / 2, seg: 14 });
+  lights.push({ x: -W / 4 - 0.05, y: 0.78, z: zf + 0.2, color: 0xfff3b8, size: 1.5, opacity: 0.45 });
+  return { height: ry + 1.2, lights };
+}
+
 /* ---------- Monuments à découvrir ---------- */
 /* spin(pivot, axe, vitesse, dessin) ajoute une partie qui tourne (grande roue, carrousel, phare). */
 
@@ -1173,7 +1217,7 @@ export function drawBuilding(b, { x, z, w, d, h, style, tint }) {
 /* ---------- Catalogue ---------- */
 
 const MODELS = {
-  boutique, cafe, agence, studio, luxe, atelier, appart, friperie, defile, fontaine, palmier, banc,
+  boutique, cafe, agence, studio, luxe, atelier, appart, friperie, defile, salon, fontaine, palmier, banc,
   observatoire, universite, "tour-miroir": tourMiroir, musee, cinema, theatre, marche, carrousel, kiosque, lac,
   "grande-roue": grandeRoue, marina, phare,
 };

@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
@@ -73,6 +73,8 @@ const PRECACHE = [
   "assets/outfits/soiree-rose.webp",
   "assets/outfits/soiree.webp",
   "css/game.css",
+  "data/achievements.json",
+  "data/beauty.json",
   "data/career.json",
   "data/characters.json",
   "data/city.json",
@@ -92,6 +94,8 @@ const PRECACHE = [
   "js/scenes/buildings3d.js",
   "js/scenes/character3d.js",
   "js/scenes/kit3d.js",
+  "js/systems/achievements.js",
+  "js/systems/beauty.js",
   "js/systems/career.js",
   "js/systems/clients.js",
   "js/systems/cloud.js",
@@ -126,6 +130,7 @@ const PRECACHE = [
   "js/ui/places/deco.js",
   "js/ui/places/defile.js",
   "js/ui/places/home.js",
+  "js/ui/places/salon.js",
   "js/ui/places/shop.js",
   "js/ui/places/studio.js",
   "js/ui/plan.js",

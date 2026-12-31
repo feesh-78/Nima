@@ -1737,3 +1737,63 @@ body {
   border: 3px solid #fff;
   box-shadow: 0 3px 8px rgba(74, 20, 102, 0.4);
 }
+
+/* =======================================================================
+   SALON DE BEAUTÉ
+   ======================================================================= */
+
+.screen--place[data-place="salon"] { background: linear-gradient(180deg, #1d6f6a 0%, #5fd6c0 50%, #ffb3d9 130%); }
+
+.salon { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.salon-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 180px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.18) 70%);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.salon-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.salon-hint { position: absolute; bottom: 6px; right: 12px; font: 800 11.5px var(--font-body); color: rgba(42, 11, 61, 0.55); pointer-events: none; }
+.salon-tabs { flex: 0 0 auto; display: flex; gap: 6px; }
+.salon-tab {
+  appearance: none; flex: 1 1 0; min-width: 0; padding: 6px 2px 5px; border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.3);
+  font-size: 20px; line-height: 1.1; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.salon-tab span { font: 900 11px var(--font-body); }
+.salon-tab.is-on { background: #fff; color: var(--magenta); }
+.salon-options {
+  flex: 0 0 auto; max-height: 34%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 2px;
+}
+.salon-option {
+  appearance: none; display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 14px;
+  border: 3px solid transparent; background: rgba(255, 255, 255, 0.94); text-align: left;
+  font: 800 12.5px/1.15 var(--font-body); color: var(--ink);
+}
+.salon-option span { flex: 1 1 auto; min-width: 0; }
+.salon-option em { flex: 0 0 auto; font-style: normal; font-weight: 900; font-size: 11.5px; color: var(--magenta); }
+.salon-option.is-on { border-color: var(--hot); background: #fff3fa; }
+.salon-swatch { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(42, 11, 61, 0.25); }
+.salon-emoji { flex: 0 0 auto; width: 26px; font-size: 20px; font-style: normal; text-align: center; }
+.salon-actions { flex: 0 0 auto; display: flex; gap: 8px; }
+.salon-actions .btn--primary { flex: 1 1 auto; }
+.salon-actions .btn:disabled { opacity: 0.55; }
+
+/* =======================================================================
+   SUCCÈS
+   ======================================================================= */
+
+.ach-card { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 16px; background: #fff; }
+.ach-card.is-done { background: #fff8dc; }
+.ach-emoji { flex: 0 0 auto; width: 42px; font-size: 30px; text-align: center; }
+.ach-info { flex: 1 1 auto; min-width: 0; }
+.ach-title { font-weight: 900; font-size: 14.5px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+.ach-title em { flex: 0 0 auto; font-style: normal; font-size: 12px; color: var(--magenta); }
+.ach-text { font-size: 12.5px; color: var(--ink-soft); line-height: 1.25; }
+.ach-count { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }

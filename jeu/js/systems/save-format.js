@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -24,6 +24,8 @@ const MIGRATIONS = {
   // v5 → v6 : arrivée de la grande ville (monuments découverts, trésors du jour).
   // L'ancienne position ne correspond plus au nouveau plan : on repart de chez soi.
   5: (s) => ({ ...s, version: 6, pos: null, explore: { found: [], day: null, picked: [] } }),
+  // v6 → v7 : arrivée du salon de beauté et des succès.
+  6: (s) => ({ ...s, version: 7, beauty: {}, achievements: [], explore: { ...s.explore, total: s.explore?.picked?.length || 0 } }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -45,7 +47,9 @@ function startingCareer() {
     pos: null, // position dans la ville
     home: null, // déco de l'appartement, créée à la première visite
     friends: {}, // relations avec les habitants : { ines: { pts, day } }
-    explore: { found: [], day: null, picked: [] }, // monuments découverts, trésors ramassés aujourd'hui
+    explore: { found: [], day: null, picked: [], total: 0 }, // monuments découverts, trésors du jour, total ramassé
+    beauty: {}, // coiffure et maquillage choisis au salon (vide = apparence d'origine)
+    achievements: [], // succès déjà débloqués
   };
 }
 
@@ -94,6 +98,8 @@ export function validateSave(save) {
   if (!save.missionsDone || typeof save.missionsDone !== "object") errors.push("missions invalides");
   if (!save.friends || typeof save.friends !== "object") errors.push("relations invalides");
   if (!Array.isArray(save.explore?.found) || !Array.isArray(save.explore?.picked)) errors.push("exploration invalide");
+  if (!save.beauty || typeof save.beauty !== "object") errors.push("look invalide");
+  if (!Array.isArray(save.achievements)) errors.push("succès invalides");
   return errors;
 }
 
