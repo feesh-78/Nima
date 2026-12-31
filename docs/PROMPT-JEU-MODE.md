@@ -157,7 +157,8 @@ les visuels du jeu rangés par sections.
 ### 6.1 Technologies
 | Besoin | Choix | Pourquoi |
 |---|---|---|
-| Moteur 2D (carte, mini-jeux, appartement) | **Phaser 3.90.0**, copié dans `jeu/vendor/` | Moteur 2D de référence pour le web, gère tactile, caméra et animations. La copie locale garantit le hors ligne |
+| Ville en 3D | **Three.js 0.160**, copié dans `jeu/vendor/` | Moteur 3D de référence pour le web : perspective, lumières, volumes. La copie locale garantit le hors ligne |
+| Écran titre, ville 2D de secours | **Phaser 3.90.0**, copié dans `jeu/vendor/` | Sert d'écran d'accueil, et de ville en 2D si un téléphone ne sait pas afficher la 3D |
 | Menus, dressing, dialogues, boutiques | **HTML + CSS** par-dessus le canvas | Plus simple et plus net pour les interfaces |
 | Code | **JavaScript moderne (modules ES)**, **sans étape de build** | Même approche que le reste du site : rien à installer, GitHub Pages sert les fichiers tels quels |
 | Hors connexion + écran d'accueil | **PWA** : `manifest.webmanifest` + service worker écrit à la main | Plein écran, icône, fonctionne sans réseau |
@@ -177,7 +178,7 @@ jeu/
   js/
     main.js               → démarrage
     game.js               → chef d'orchestre : contenu, récompenses, grades, histoire
-    scenes/               → scènes Phaser (écran titre, ville)
+    scenes/               → City3D.js (ville 3D, Three.js), TitleScene et CityScene (Phaser)
     ui/                   → interface HTML (app.js, dialogues et popups)
     ui/places/            → un module par lieu (chez toi, boutiques, agence, café…)
     ui/games/             → mini-jeux (memory, rush, shooting)
@@ -313,6 +314,12 @@ Mission de l'agent, dans l'ordre :
         (studio), Atelier de fusion avec commandes et énergie.
 - [x] **Phase 6 : l'appartement** (v0.4.0) : pièce sur grille 7 × 7, 18 meubles,
       5 murs et 4 sols, achat, pose, déplacement au doigt, retournement, rangement.
+- [x] **Ville en 3D** (v0.5.0), inspirée des exemples montrés par le commanditaire :
+      sol en perspective avec trottoirs en relief, tours du décor aux fenêtres allumées,
+      arbres, lampadaires lumineux, voitures qui roulent et laissent passer l'héroïne,
+      plage au sud, paillettes, caméra qui plonge sur la ville et suit l'héroïne, loupe
+      pour voir de plus haut. Les lieux illustrés et l'héroïne sont des images posées
+      debout dans ce décor. Retour automatique à la ville 2D si la 3D est indisponible.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
@@ -332,6 +339,7 @@ Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la co
 | une étape d'histoire | `story.json` | une entrée dans `steps` (objectif + récompense) et ses dialogues dans `dialogues`. Types d'objectif : voir `js/systems/story.js` |
 | un personnage | `characters.json` | portrait détouré dans `assets/characters/` |
 | un lieu | `city.json` | sprite dans `assets/city/`, position de la porte (`x`, `y`), `minRank`. Pour qu'on puisse y entrer : un module dans `js/ui/places/`, déclaré dans `js/ui/app.js` |
+| un arbre, un lampadaire, une voie de circulation | `city.json` | listes `trees`, `lamps`, `traffic` (positions en pixels du plan ; 100 pixels = 1 unité 3D) |
 | un meuble | `home.json` | `w` × `h` = cases occupées, `size` = largeur de l'image en cases, `flat` pour un tapis |
 | un grade | `career.json` | `xp` = étoiles nécessaires |
 

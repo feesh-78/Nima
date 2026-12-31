@@ -27,14 +27,14 @@ manifest.webmanifest  → nom et icône de l'app
 css/game.css          → le style (couleurs et polices dans :root)
 js/main.js            → démarrage
 js/game.js            → chef d'orchestre (contenu, récompenses, grades, histoire)
-js/scenes/            → scènes Phaser (écran titre, ville)
+js/scenes/            → City3D.js : la ville en 3D (Three.js) ; TitleScene et CityScene (Phaser) : écran titre et ville 2D de secours
 js/ui/                → interface (app.js, dialogues, popups)
 js/ui/places/         → un module par lieu de la ville
 js/ui/games/          → mini-jeux
 js/systems/           → règles du jeu et sauvegarde (sans affichage, testées)
 data/                 → ⭐ tout le contenu : tenues, ville, missions, histoire, meubles…
 assets/               → images (tenues, ville, personnages, meubles)
-vendor/               → Phaser 3.90.0 (copie locale pour le hors ligne)
+vendor/               → Three.js 0.160 et Phaser 3.90.0 (copies locales pour le hors ligne)
 tests/                → tests automatiques
 ```
 

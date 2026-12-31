@@ -169,7 +169,8 @@ async function enterGame() {
   await game.loadContent();
   renderHud();
   showScreen("screen-city");
-  game.startCity();
+  await game.startCity();
+  $("#btn-zoom").hidden = !game.use3d;
   await game.playIntroIfNeeded();
   await game.notify({ type: "state" });
   renderHud();
@@ -214,6 +215,7 @@ export function initApp() {
   on("#btn-new-back", "click", renderTitle);
   on("#btn-objective", "click", showObjectives);
   on("#btn-menu", "click", showMenu);
+  on("#btn-zoom", "click", () => { game.city3d?.toggleZoom(); });
   on("#btn-profile", "click", showObjectives);
 
   on("#place-back", "click", () => {
