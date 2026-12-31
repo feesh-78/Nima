@@ -339,7 +339,7 @@ export function initApp() {
       if (saveManager.save) saveManager.save = { ...saveManager.save, pos };
     },
     onTalk: (id) => game.talk(id),
-    onDiscover: (item) => { game.discover(item).catch(showError); },
+    onNear: (item) => { game.near(item).catch(showError); },
     onPickup: (pk) => game.pickup(pk),
     onDistrict: (d) => { $("#hud-district").textContent = d.name; },
   };

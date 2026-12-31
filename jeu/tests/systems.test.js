@@ -94,7 +94,9 @@ test("histoire : toutes les références existent", () => {
     if (g.type === "mission") assert.ok(mission(g.mission), `${step.id} : mission ${g.mission}`);
     if (g.type === "rank") assert.ok(career.ranks.some((r) => r.id === g.rank));
     if (g.type === "talk") assert.ok(read("friends.json").people[g.who], `${step.id} : habitant ${g.who}`);
-    assert.ok(["visit", "minigame", "mission", "own_style", "deliver", "rank", "talk"].includes(g.type), `${step.id} : type d'objectif inconnu`);
+    if (g.type === "reach") assert.ok(city.landmarks.some((l) => l.id === g.landmark), `${step.id} : monument ${g.landmark}`);
+    if (g.type === "pickups") assert.ok(g.count > 0 && g.count <= 28, `${step.id} : on doit pouvoir les ramasser en une journée`);
+    assert.ok(["visit", "minigame", "mission", "own_style", "deliver", "rank", "talk", "reach", "beauty", "pickups"].includes(g.type), `${step.id} : type d'objectif inconnu`);
     assert.ok(story.chapters.some((c) => c.id === step.chapter), `${step.id} : chapitre inconnu`);
     for (const key of ["intro", "outro"]) {
       if (step[key]) assert.ok(story.dialogues[step[key]], `${step.id} : dialogue ${step[key]}`);
@@ -248,4 +250,32 @@ test("déco : chaque meuble du catalogue a son image et tient dans la pièce", a
     assert.ok(Number.isInteger(f.price) && f.price >= 0, f.id);
   }
   for (const p of cfg.starter.placed) assert.ok(ids.includes(p.item));
+});
+
+test("histoire, chapitre 4 : aller à un monument, relooking, trésors comptés depuis l'étape", async () => {
+  const { goalMet, advance, pickupsSince } = await import("../js/systems/story.js");
+  const { collect } = await import("../js/systems/explore.js");
+  const { createNewSave } = await import("../js/systems/save-format.js");
+  let save = createNewSave({ name: "Nima" });
+  const ctx = () => ({ save, outfits: [], rankId: 1, homes: {} });
+  // monument : seul l'événement « près de ce monument » compte
+  assert.ok(goalMet({ type: "reach", landmark: "phare" }, { type: "near", landmark: "phare" }, ctx()));
+  assert.ok(!goalMet({ type: "reach", landmark: "phare" }, { type: "near", landmark: "musee" }, ctx()));
+  assert.ok(!goalMet({ type: "reach", landmark: "phare" }, { type: "state" }, ctx()));
+  // relooking : il faut valider un look au salon
+  assert.ok(goalMet({ type: "beauty" }, { type: "beauty" }, ctx()));
+  assert.ok(!goalMet({ type: "beauty" }, { type: "visit", place: "salon" }, ctx()));
+  // trésors : ceux ramassés avant l'étape ne comptent pas
+  for (let i = 0; i < 20; i++) save = collect(save, i, "2027-01-01");
+  save = advance(save);
+  assert.equal(pickupsSince(save), 0);
+  assert.ok(!goalMet({ type: "pickups", count: 3 }, { type: "state" }, ctx()));
+  for (let i = 0; i < 3; i++) save = collect(save, i, "2027-01-02");
+  assert.equal(pickupsSince(save), 3);
+  assert.ok(goalMet({ type: "pickups", count: 3 }, { type: "state" }, ctx()));
+  // le chapitre 4 existe, avec un dialogue par étape
+  const ch4 = story.steps.filter((s) => s.chapter === 4);
+  assert.ok(ch4.length >= 10);
+  for (const s of ch4) assert.ok(story.dialogues[s.outro]?.length >= 3, `${s.id} : dialogue ${s.outro}`);
+  assert.ok(story.chapters.some((c) => c.id === 4));
 });
