@@ -6,6 +6,7 @@ import { buyOutfit, wearOutfit, canAfford } from "../../systems/save-format.js";
 import { delegate, buzz, escapeHtml } from "../dom.js";
 import { toast } from "../toast.js";
 import { playRush } from "../games/rush.js";
+import { playMatch3, currentLevel } from "../games/match3.js";
 
 const INTRO = {
   boutique: "Les dernières tendances, et des soldes à ne pas rater !",
@@ -21,6 +22,7 @@ function renderShop(view) {
   view.body.innerHTML = `
     <p class="place-intro">${INTRO[view.place.id] || ""}</p>
     ${view.place.id === "boutique" ? `<button class="btn btn--primary game-cta" data-action="rush">🛍️ Jouer au Rush des soldes</button>` : ""}
+    ${view.place.id === "friperie" ? `<button class="btn btn--primary game-cta" data-action="match3">🧺 Le grand tri vintage · niveau ${currentLevel(save, game.content.minigames.match3) + 1}</button>` : ""}
     <div class="shop-grid">
       ${items.map((o) => {
         const owned = save.wardrobe.includes(o.id);
@@ -62,6 +64,7 @@ export const shopPlace = {
         view.refreshHud();
       },
       rush: () => playRush(view, () => { view.home(); }),
+      match3: () => playMatch3(view, () => { view.home(); }),
     });
   },
 };

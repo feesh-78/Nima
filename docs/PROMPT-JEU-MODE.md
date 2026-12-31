@@ -339,6 +339,11 @@ Mission de l'agent, dans l'ordre :
       avec eye-liner, lèvres en relief, chevelure en mèches ondulées avec mèches plus claires,
       mains, pieds articulés, reflets (cheveux, satin, lèvres), liseré de lumière,
       clignement des yeux, jupes plissées, robes sirène, trench avec ceinture.
+- [x] **v0.7.0** : mises à jour automatiques de l'app (appliquées sur l'écran d'accueil ou quand on
+      quitte l'app), atelier sans attente (réserve d'énergie grande et vite rechargée : l'énergie qui
+      bloque est le premier reproche fait aux jeux de fusion), et nouveau mini-jeu d'alignement
+      « Le grand tri vintage » à la friperie (12 niveaux, objectifs à remplir, difficulté réglée par
+      simulation pour rester détendue).
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
