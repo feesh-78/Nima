@@ -49,7 +49,9 @@ class SaveManager {
   /* Modifie la partie (fn reçoit la sauvegarde et renvoie la nouvelle),
      prévient l'interface, puis enregistre en arrière-plan. */
   update(fn) {
-    this.save = fn(this.save);
+    // changedAt : date du dernier vrai changement (sert à comparer deux téléphones ;
+    // le simple enregistrement automatique du temps de jeu ne compte pas)
+    this.save = { ...fn(this.save), changedAt: Date.now() };
     this.#emit();
     this.flush().catch((err) => console.error("[sauvegarde]", err));
     return this.save;
