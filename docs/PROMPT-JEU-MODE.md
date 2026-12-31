@@ -354,6 +354,12 @@ Mission de l'agent, dans l'ordre :
       - Nouvel objectif d'histoire `talk` (parler à un habitant, en ville ou dans son lieu) ;
         une étoile s'affiche au-dessus de l'habitant à aller voir.
       - Sauvegarde en version 5 (champ `friends`), migration automatique.
+- [x] **v0.9.0** : « Conseil cliente » et nouvelles tenues.
+      - Mini-jeu « Conseil cliente » chez Glam & Co, inspiré des jeux de boutique de mode : une
+        cliente décrit une occasion (le style est à deviner), parfois une couleur, et son budget ;
+        on lui propose une tenue de la réserve. Chaque refus explique pourquoi. Trois clientes
+        par séance (`js/systems/clients.js`, réglages dans `minigames.json`).
+      - 8 nouvelles tenues (variantes de couleur) : 18 au total, réparties dans les 3 boutiques.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
