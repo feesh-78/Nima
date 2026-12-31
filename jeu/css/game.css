@@ -1710,3 +1710,30 @@ body {
 .plan-wrap { width: 100%; display: flex; justify-content: center; }
 .plan-canvas { height: min(58vh, 520px); max-width: 100%; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 4px 14px rgba(74, 20, 102, 0.3); touch-action: manipulation; }
 .plan-pick { min-height: 2.6em; margin: 8px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+
+/* Manette qui apparaît sous le doigt quand on glisse pour se déplacer */
+.city-stick {
+  position: absolute;
+  left: -58px;
+  top: -58px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(255, 46, 147, 0.25);
+  z-index: 3000;
+}
+.city-stick[hidden] { display: none; }
+.city-stick i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff7ac4, #ff2e93);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(74, 20, 102, 0.4);
+}
