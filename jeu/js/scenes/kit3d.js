@@ -35,6 +35,33 @@ export function litMaterial({ soft = false, ...options } = {}) {
   return new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: gradientMap(soft ? "doux" : "decor"), ...options });
 }
 
+/* Matière des personnages : ombrage doux en paliers, liseré de lumière sur les
+   contours et reflets brillants (cheveux, satin, lèvres) là où « gloss » > 0. */
+export function characterMaterial() {
+  const steps = [150, 205, 240, 255];
+  const data = new Uint8Array(steps.flatMap((v) => [v, v, v, 255]));
+  const ramp = new THREE.DataTexture(data, steps.length, 1, THREE.RGBAFormat);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter;
+  ramp.needsUpdate = true;
+  const mat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp });
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float gloss;\nvarying float vGloss;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGloss = gloss;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vGloss;")
+      .replace("#include <opaque_fragment>", `
+        vec3 nnViewDir = normalize( vViewPosition );
+        float nnRim = pow( 1.0 - saturate( dot( nnViewDir, normal ) ), 2.6 );
+        outgoingLight += diffuseColor.rgb * nnRim * 0.4 + vec3( 1.0, 0.82, 0.93 ) * nnRim * 0.1;
+        vec3 nnHalf = normalize( nnViewDir + normalize( vec3( -0.45, 0.8, 0.45 ) ) );
+        float nnSpec = pow( saturate( dot( normal, nnHalf ) ), 26.0 );
+        outgoingLight += vec3( 1.0, 0.97, 0.94 ) * nnSpec * vGloss * 0.6;
+        #include <opaque_fragment>`);
+  };
+  return mat;
+}
+
 /* Matière d'une seule couleur (personnages, objets animés). */
 export function colorMaterial(color, options = {}) {
   return new THREE.MeshToonMaterial({ color, gradientMap: gradientMap(), ...options });
@@ -88,7 +115,7 @@ const tmpEuler = new THREE.Euler();
 
 export class Builder {
   constructor() {
-    this.lit = { positions: [], normals: [], colors: [] };
+    this.lit = { positions: [], normals: [], colors: [], gloss: [] };
     this.glow = { positions: [], normals: [], colors: [] };
   }
 
@@ -108,6 +135,7 @@ export class Builder {
       target.positions.push(pos[i], pos[i + 1], pos[i + 2]);
       target.normals.push(nor[i], nor[i + 1], nor[i + 2]);
       target.colors.push(c.r, c.g, c.b);
+      if (target.gloss) target.gloss.push(o.gloss || 0);
     }
     geo.dispose();
     if (geo !== geometry) geometry.dispose();
@@ -137,6 +165,62 @@ export class Builder {
 
   gem(r, color, x, y, z, o = {}) {
     return this.add(new THREE.OctahedronGeometry(r, 0), color, x, y, z, o);
+  }
+
+  /* Forme de révolution (corps, jambes, robes) : profile = [[rayon, hauteur], ...] du bas vers le haut
+     ou du haut vers le bas. o.phiStart, o.phiLength : pour une forme ouverte (manteau). */
+  lathe(profile, color, x, y, z, o = {}) {
+    const pts = profile.map(([r, h]) => new THREE.Vector2(Math.max(0.0001, r), h));
+    if (pts[0].y > pts[pts.length - 1].y) pts.reverse();
+    return this.add(new THREE.LatheGeometry(pts, o.seg || 14, o.phiStart || 0, o.phiLength ?? Math.PI * 2), color, x, y, z, o);
+  }
+
+  /* Mèche de cheveux : un tube ondulé qui s'affine, le long de points [x, y, z, rayon].
+     o.thick : aplatissement (1 = rond) ; o.turn : orientation de la section (radians). */
+  lock(path, color, o = {}) {
+    const curve = new THREE.CatmullRomCurve3(path.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+    const rings = o.rings || Math.max(6, path.length * 2);
+    const sides = o.sides || 7;
+    const thick = o.thick ?? 0.62;
+    const pos = [];
+    const idx = [];
+    for (let i = 0; i <= rings; i++) {
+      const t = i / rings;
+      const c = curve.getPoint(t);
+      const tan = curve.getTangent(t);
+      // rayon interpolé entre les points de contrôle
+      const f = t * (path.length - 1);
+      const k = Math.min(path.length - 2, Math.floor(f));
+      const r = path[k][3] + (path[k + 1][3] - path[k][3]) * (f - k);
+      // repère de la section : « large » le long de la tête, « épais » vers l'extérieur
+      const turn = o.turn ?? Math.atan2(c.x, c.z);
+      const wide = new THREE.Vector3(Math.cos(turn), 0, -Math.sin(turn));
+      const out = new THREE.Vector3().crossVectors(wide, tan).normalize();
+      if (out.dot(new THREE.Vector3(Math.sin(turn), 0, Math.cos(turn))) < 0) out.negate();
+      const w2 = new THREE.Vector3().crossVectors(tan, out).normalize();
+      for (let j = 0; j < sides; j++) {
+        const a = (j / sides) * Math.PI * 2;
+        pos.push(
+          c.x + (w2.x * Math.cos(a) + out.x * Math.sin(a) * thick) * r,
+          c.y + (w2.y * Math.cos(a) + out.y * Math.sin(a) * thick) * r,
+          c.z + (w2.z * Math.cos(a) + out.z * Math.sin(a) * thick) * r,
+        );
+      }
+    }
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < sides; j++) {
+        const a = i * sides + j;
+        const b2 = i * sides + ((j + 1) % sides);
+        const c2 = a + sides;
+        const d = b2 + sides;
+        idx.push(a, c2, b2, b2, c2, d);
+      }
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    return this.add(geo, color, 0, 0, 0, o);
   }
 
   /* Boule à facettes (feuillages, buissons). */
@@ -198,6 +282,7 @@ export class Builder {
     geo.setAttribute("position", new THREE.Float32BufferAttribute(part.positions, 3));
     geo.setAttribute("normal", new THREE.Float32BufferAttribute(part.normals, 3));
     geo.setAttribute("color", new THREE.Float32BufferAttribute(part.colors, 3));
+    if (part.gloss) geo.setAttribute("gloss", new THREE.Float32BufferAttribute(part.gloss, 1));
     return geo;
   }
 

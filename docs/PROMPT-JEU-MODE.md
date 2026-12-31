@@ -334,6 +334,11 @@ Mission de l'agent, dans l'ordre :
       - un bâtiment devient transparent quand l'héroïne passe derrière ;
       - la finesse d'affichage baisse toute seule si le téléphone peine ;
       - la ville 2D (Phaser) reste en secours si la 3D est indisponible.
+- [x] **Personnages 3D plus proches des illustrations** (v0.6.1) :
+      silhouettes lisses (formes de révolution), tête au menton fin, grands yeux en amande
+      avec eye-liner, lèvres en relief, chevelure en mèches ondulées avec mèches plus claires,
+      mains, pieds articulés, reflets (cheveux, satin, lèvres), liseré de lumière,
+      clignement des yeux, jupes plissées, robes sirène, trench avec ceinture.
 - [ ] **Phase 7 : sauvegarde cloud** (Supabase) : à faire avec le commanditaire, il
       faut l'URL du projet et la clé publique.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
@@ -373,8 +378,9 @@ Tout se fait dans `jeu/data/`, sans toucher au moteur. `npm test` vérifie la co
 ```
 
 Pour un personnage, on ajoute `skin`, `hair`, `hair2` (mèches), `hairStyle`
-(`long`, `bob`, `ponytail`, `beanie`), `eyes`, `lips`, `shadow` (fard) et `build` (`"m"`
-pour une silhouette masculine). Les tests (`tests/city3d.test.js`) vérifient ces champs.
+(`long`, `bob`, `ponytail`, `beanie`), `eyes`, `lips`, `shadow` (fard), `brows` (sourcils) et `build` (`"m"`
+pour une silhouette masculine). `hair2` est facultatif (par défaut : la couleur des cheveux éclaircie) ;
+`extras.fringe: false` retire la frange d'un carré. Les tests (`tests/city3d.test.js`) vérifient ces champs.
 
 Après toute modification : augmenter la version (`js/version.js` et `sw.js`), ajouter
 les nouveaux fichiers à `PRECACHE` dans `sw.js`, lancer `npm test`.
