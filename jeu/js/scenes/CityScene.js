@@ -104,6 +104,23 @@ export class CityScene extends Phaser.Scene {
       }
     }
 
+    // grande ville : plage, mer, jetée, lac, immeubles et monuments en formes simples
+    const beach = this.city.beach;
+    if (beach) {
+      g.fillStyle(0xffd9c2, 1).fillRect(0, beach.y0, width, beach.y1 - beach.y0);
+      g.fillStyle(0x6fd3f5, 1).fillRect(0, beach.y1, width, height - beach.y1);
+    }
+    for (const r of this.city.walkways || []) g.fillStyle(0xe7c9a8, 1).fillRect(r.x, r.y, r.w, r.h);
+    for (const w of this.city.waters || []) g.fillStyle(0x6fd3f5, 1).fillEllipse(w.x, w.y, w.rx * 2, w.ry * 2);
+    const tints = [0xffb3d9, 0xffe6a3, 0xc9b3f2, 0xa8e6d6, 0xffc9a8, 0xf7c6e8];
+    for (const b of this.city.buildings || []) {
+      g.fillStyle(tints[b.tint % tints.length], 1).fillRoundedRect(b.x - b.w / 2, b.y - b.d, b.w, b.d, 10);
+      g.lineStyle(4, 0xffffff, 0.9).strokeRoundedRect(b.x - b.w / 2, b.y - b.d, b.w, b.d, 10);
+    }
+    for (const l of this.city.landmarks || []) {
+      this.add.text(l.x, l.y - 70, l.emoji, { fontSize: "92px" }).setOrigin(0.5).setDepth(l.y);
+    }
+
     for (const s of this.city.streets) {
       g.fillStyle(STREET_EDGE, 0.9).fillRect(s.x - 5, s.y - 5, s.w + 10, s.h + 10);
     }

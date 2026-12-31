@@ -758,25 +758,452 @@ function banc(b, W) {
   return { height: 0.5, lights: [] };
 }
 
+/* ---------- Monuments à découvrir ---------- */
+/* spin(pivot, axe, vitesse, dessin) ajoute une partie qui tourne (grande roue, carrousel, phare). */
+
+function observatoire(b, W, D) {
+  const zc = -D / 2;
+  b.cyl(0.78, 0.84, 0.12, "#d9cfe8", 0, 0.06, zc, { seg: 20 });
+  b.cyl(0.62, 0.66, 1.25, "#f3ecff", 0, 0.74, zc, { seg: 20 });
+  b.cyl(0.68, 0.68, 0.08, "#b9a0ec", 0, 1.4, zc, { seg: 20 });
+  b.sphere(0.62, "#c9c6e0", 0, 1.42, zc, { thetaLength: PI / 2, seg: 20, gloss: 0.6 });
+  b.box(0.16, 0.5, 0.7, "#3a2a66", 0, 1.78, zc + 0.2, { rx: -0.6 });
+  b.cyl(0.07, 0.09, 0.7, "#8f8aa3", 0, 1.98, zc + 0.36, { rx: 0.95, seg: 8 });
+  b.sphere(0.07, "#cfe6ff", 0, 2.2, zc + 0.66, { seg: 8, rings: 5, glow: true });
+  for (let i = 0; i < 6; i++) {
+    const a = -1.0 + i * 0.4;
+    b.box(0.16, 0.3, 0.03, "#ffeec2", Math.sin(a) * 0.66, 0.8, zc + Math.cos(a) * 0.66, { ry: a, glow: true });
+  }
+  b.shape(archShape(0.3, 0.52), 0.06, "#8f5fd6", 0, 0.12, zc + 0.66);
+  for (let i = 0; i < 3; i++) b.box(0.6 - i * 0.1, 0.04, 0.3, "#d9cfe8", 0, 0.02 + i * 0.04, zc + 0.86 - i * 0.05);
+  return { height: 2.5, lights: [{ x: 0, y: 2.2, z: zc + 0.7, color: 0xcfe6ff, size: 0.9, opacity: 0.6 }] };
+}
+
+function universite(b, W, D) {
+  const lights = [];
+  const zf = -0.4;
+  const d = D - 0.4;
+  const zc = zf - d / 2;
+  const BRICK = "#c9805e";
+  const CREAM = "#fff1d6";
+  b.box(W, 0.12, d + 0.3, CREAM, 0, 0.06, zc + 0.1);
+  b.box(W, 1.5, d, BRICK, 0, 0.87, zc);
+  b.box(W + 0.08, 0.1, d + 0.08, CREAM, 0, 1.67, zc);
+  b.frustum(W + 0.04, d + 0.04, W - 0.3, d - 0.4, 0.3, "#8a4b3a", 0, 1.72, zc);
+  // fronton et colonnes
+  b.box(1.5, 1.55, 0.3, CREAM, 0, 0.9, zf + 0.05);
+  b.frustum(1.6, 0.36, 1.6, 0.02, 0.42, CREAM, 0, 1.67, zf + 0.05, { ry: 0 });
+  for (let i = 0; i < 5; i++) b.cyl(0.07, 0.08, 1.4, "#fffaf0", -0.6 + i * 0.3, 0.82, zf + 0.26, { seg: 10 });
+  b.cyl(0.2, 0.2, 0.05, "#fffaf0", 0, 1.9, zf + 0.22, { rx: PI / 2, seg: 16 });
+  b.box(0.02, 0.14, 0.02, "#3a2a66", 0, 1.94, zf + 0.26, { rz: 0.5 });
+  b.box(0.02, 0.1, 0.02, "#3a2a66", 0.03, 1.9, zf + 0.26, { rz: -1.2 });
+  b.shape(archShape(0.34, 0.66), 0.04, "#6b3a2a", 0, 0.14, zf + 0.21);
+  for (const s of [-1, 1]) {
+    for (let f = 0; f < 2; f++) for (let i = 0; i < 2; i++) b.archWindow(0.2, 0.34, WARM, CREAM, s * (W / 2 - 0.3 - i * 0.36), 0.3 + f * 0.66, zf + 0.42);
+    b.box(0.02, 0.7, 0.02, "#8f8aa3", s * (W / 2 - 0.12), 2.1, zc);
+    b.box(0.26, 0.16, 0.02, s < 0 ? "#ff5fa8" : "#b58ee8", s * (W / 2 - 0.12) + 0.14, 2.36, zc);
+  }
+  for (let i = 0; i < 3; i++) b.box(1.7 - i * 0.12, 0.045, 0.34, CREAM, 0, 0.022 + i * 0.045, zf + 0.42 - i * 0.05);
+  return { height: 2.6, lights };
+}
+
+function tourMiroir(b, W, D) {
+  const lights = [];
+  const zc = -D / 2;
+  const H = 6.4;
+  const GLASS = ["#9fd0ff", "#b8b6ff", "#8fe3f0"];
+  b.box(W + 0.1, 0.2, D + 0.1, "#3a3f66", 0, 0.1, zc);
+  let y = 0.2;
+  let w = W;
+  let d = D;
+  for (let i = 0; i < 4; i++) {
+    const h = [2.2, 1.9, 1.4, 0.9][i];
+    b.box(w, h, d, "#5d6aa8", 0, y + h / 2, zc);
+    const cols = Math.max(2, Math.round(w / 0.3));
+    const rows = Math.round(h / 0.36);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const lit = (r * 7 + c * 3 + i) % 5 !== 0;
+        b.box(w / cols - 0.05, h / rows - 0.07, 0.02, lit ? GLASS[(r + c + i) % 3] : "#3a4580", -w / 2 + (c + 0.5) * (w / cols), y + (r + 0.5) * (h / rows), zc + d / 2 + 0.01, { glow: true });
+      }
+      b.box(0.02, h / rows - 0.07, d - 0.1, GLASS[(r + i) % 3], w / 2 + 0.01, y + (r + 0.5) * (h / rows), zc, { glow: true });
+      b.box(0.02, h / rows - 0.07, d - 0.1, GLASS[(r + i + 1) % 3], -w / 2 - 0.01, y + (r + 0.5) * (h / rows), zc, { glow: true });
+    }
+    b.box(w + 0.06, 0.06, d + 0.06, "#e4e3f4", 0, y + h + 0.03, zc);
+    y += h + 0.06;
+    w -= 0.24;
+    d -= 0.14;
+  }
+  b.cyl(0.02, 0.04, 0.9, "#e4e3f4", 0, y + 0.45, zc, { seg: 6 });
+  b.sphere(0.06, "#ff5fa8", 0, y + 0.92, zc, { seg: 8, rings: 5, glow: true });
+  lights.push({ x: 0, y: y + 0.92, z: zc, color: 0xff5fa8, size: 1.1, opacity: 0.7 });
+  b.box(0.7, 0.24, 0.05, "#ff2e93", 0, 0.48, zc + D / 2 + 0.04, { glow: true });
+  return { height: Math.max(H, y + 1), lights };
+}
+
+function musee(b, W, D) {
+  const lights = [];
+  const zf = -0.46;
+  const d = D - 0.46;
+  const zc = zf - d / 2;
+  const STONE = "#fbf6ee";
+  for (let i = 0; i < 4; i++) b.box(W - i * 0.14, 0.05, 0.5 - i * 0.1 + d, i % 2 ? "#efe6d6" : STONE, 0, 0.025 + i * 0.05, zc + 0.23 - i * 0.05);
+  b.box(W - 0.5, 1.45, d, STONE, 0, 0.92, zc);
+  b.box(W - 0.36, 0.12, d + 0.3, STONE, 0, 1.7, zc + 0.1);
+  b.frustum(W - 0.4, 0.5, W - 0.4, 0.02, 0.44, "#efe6d6", 0, 1.76, zf + 0.12);
+  for (let i = 0; i < 6; i++) {
+    const x = -(W - 0.8) / 2 + (i * (W - 0.8)) / 5;
+    b.cyl(0.075, 0.085, 1.42, "#ffffff", x, 0.92, zf + 0.22, { seg: 10 });
+    b.box(0.2, 0.05, 0.2, "#efe6d6", x, 1.63, zf + 0.22);
+  }
+  b.shape(archShape(0.42, 0.8), 0.04, "#c2187a", 0, 0.2, zf + 0.03);
+  for (const s of [-1, 1]) {
+    b.box(0.24, 0.9, 0.03, s < 0 ? "#ff5fa8" : "#8f5fd6", s * 0.62, 1.0, zf + 0.05);
+    b.shape(starShape(0.14), 0.02, GOLD, s * 0.62, 1.22, zf + 0.08);
+    b.window(0.3, 0.5, WARM, "#efe6d6", s * 1.02, 0.86, zf + 0.02);
+  }
+  b.cyl(0.5, 0.56, 0.16, "#efe6d6", 0, 2.05, zc, { seg: 18 });
+  b.sphere(0.48, "#f2c7df", 0, 2.12, zc, { thetaLength: PI / 2, seg: 18, gloss: 0.5 });
+  b.cone(0.04, 0.24, GOLD, 0, 2.7, zc, { seg: 6 });
+  lights.push({ x: 0, y: 0.7, z: zf + 0.3, color: 0xffd9a0, size: 1.3, opacity: 0.45 });
+  return { height: 2.9, lights };
+}
+
+function cinema(b, W, D) {
+  const lights = [];
+  const zf = -0.3;
+  const d = D - 0.3;
+  const zc = zf - d / 2;
+  b.box(W, 1.9, d, "#3a1f6e", 0, 0.95, zc);
+  b.box(W + 0.06, 0.1, d + 0.06, "#ff5fb7", 0, 1.95, zc);
+  for (const s of [-1, 1]) b.box(0.3, 2.3, d - 0.1, "#5425a3", s * (W / 2 - 0.15), 1.15, zc);
+  // marquise lumineuse
+  b.box(W - 0.5, 0.36, 0.5, "#ff2e93", 0, 0.98, zf + 0.2);
+  b.box(W - 0.6, 0.24, 0.02, "#fff6ea", 0, 0.98, zf + 0.46, { glow: true });
+  for (let i = 0; i < 7; i++) b.box(0.14, 0.03, 0.03, "#3a1f6e", -0.9 + i * 0.3, 0.98 + ((i % 2) * 0.06 - 0.03), zf + 0.475);
+  bulbs(b, -(W - 0.56) / 2, (W - 0.56) / 2, 0.78, zf + 0.46, 13, ["#fff3b8", "#ff9fd0"]);
+  bulbs(b, -(W - 0.56) / 2, (W - 0.56) / 2, 1.2, zf + 0.46, 13, ["#ff9fd0", "#fff3b8"]);
+  // enseigne verticale
+  b.box(0.34, 1.5, 0.14, "#ff2e93", 0, 2.1, zf + 0.06);
+  for (let i = 0; i < 4; i++) b.box(0.2, 0.24, 0.02, "#fff3b8", 0, 2.66 - i * 0.36, zf + 0.14, { glow: true });
+  b.shape(starShape(0.5), 0.08, "#ffe066", 0, 3.06, zf + 0.06, { glow: true });
+  lights.push({ x: 0, y: 3.0, z: zf + 0.2, color: 0xffe066, size: 1.4, opacity: 0.6 });
+  // portes et affiches
+  b.box(0.7, 0.62, 0.04, "#1c1038", 0, 0.37, zf + 0.02);
+  b.box(0.3, 0.5, 0.02, "#ffe9f6", -0.17, 0.36, zf + 0.045, { glow: true });
+  b.box(0.3, 0.5, 0.02, "#ffe9f6", 0.17, 0.36, zf + 0.045, { glow: true });
+  for (const s of [-1, 1]) {
+    b.box(0.34, 0.5, 0.03, GOLD, s * 0.72, 0.42, zf + 0.02);
+    b.box(0.28, 0.44, 0.02, s < 0 ? "#ff9fd0" : "#9fe6ff", s * 0.72, 0.42, zf + 0.04, { glow: true });
+  }
+  carpet(b, 0.6, zf, "#d12a4a");
+  return { height: 3.5, lights };
+}
+
+function theatre(b, W, D) {
+  const lights = [];
+  const zf = -0.36;
+  const d = D - 0.36;
+  const zc = zf - d / 2;
+  const RED = "#c2385c";
+  b.box(W, 0.14, d + 0.4, "#f3e6c8", 0, 0.07, zc + 0.14);
+  b.box(W - 0.2, 1.7, d, "#fbefe0", 0, 0.99, zc);
+  b.box(W - 0.1, 0.1, d + 0.1, GOLD, 0, 1.89, zc);
+  b.frustum(W - 0.16, d + 0.04, W - 0.7, d - 0.5, 0.36, "#8a1f44", 0, 1.94, zc);
+  // trois grandes arches à rideaux rouges
+  for (const x of [-0.82, 0, 0.82]) {
+    b.shape(archShape(0.62, 1.2), 0.06, GOLD, x, 0.16, zf + 0.01);
+    b.shape(archShape(0.5, 1.1), 0.06, RED, x, 0.16, zf + 0.03);
+    b.box(0.16, 0.9, 0.03, "#8a1f44", x - 0.15, 0.62, zf + 0.07, { rz: 0.12 });
+    b.box(0.16, 0.9, 0.03, "#8a1f44", x + 0.15, 0.62, zf + 0.07, { rz: -0.12 });
+    b.box(0.18, 0.5, 0.02, "#ffd36b", x, 0.42, zf + 0.065, { glow: true });
+  }
+  for (const x of [-1.24, -0.41, 0.41, 1.24]) b.cyl(0.06, 0.07, 1.6, "#fffaf0", x, 0.96, zf + 0.12, { seg: 10 });
+  bulbs(b, -(W - 0.4) / 2, (W - 0.4) / 2, 1.8, zf + 0.08, 15, ["#fff3b8"]);
+  b.cyl(0.46, 0.5, 0.12, GOLD, 0, 2.36, zc, { seg: 18 });
+  b.sphere(0.44, "#d9506e", 0, 2.42, zc, { thetaLength: PI / 2, seg: 18, gloss: 0.5 });
+  b.shape(starShape(0.3), 0.05, GOLD, 0, 3.0, zc, { glow: true });
+  lights.push({ x: 0, y: 3.0, z: zc + 0.1, color: 0xffe08a, size: 1.1, opacity: 0.55 });
+  for (let i = 0; i < 3; i++) b.box(2.2 - i * 0.14, 0.045, 0.4, "#f3e6c8", 0, 0.16 + i * 0.045, zf + 0.36 - i * 0.06);
+  carpet(b, 0.5, zf + 0.2, "#d12a4a", 0.3);
+  return { height: 3.3, lights };
+}
+
+function marche(b, W, D) {
+  const zc = -D / 2;
+  const COLORS2 = [["#ff7fb5", WHITE], ["#8fe6bd", WHITE], ["#ffd24d", WHITE], ["#b58ee8", WHITE], ["#ff8f7d", WHITE], ["#7af3ff", WHITE]];
+  const FL = ["#ff5fa8", "#ffd24d", "#ffffff", "#c9a6f2", "#ff8f7d", "#ff2e93"];
+  let k = 0;
+  for (const row of [0, 1]) {
+    for (let i = 0; i < 3; i++) {
+      const x = -W / 2 + 0.45 + i * ((W - 0.9) / 2);
+      const z = zc + (row ? 0.42 : -0.42);
+      const [a, c] = COLORS2[k % COLORS2.length];
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.cyl(0.015, 0.015, 0.72, "#fffaf0", x + sx * 0.3, 0.36, z + sz * 0.2, { seg: 5 });
+      b.awning(0.74, 0.3, a, c, x, 0.82, z - 0.24, 6);
+      b.box(0.7, 0.03, 0.5, a, x, 0.74, z - 0.02);
+      b.box(0.62, 0.24, 0.34, "#c9a37a", x, 0.2, z);
+      for (let f = 0; f < 6; f++) b.sphere(0.055, FL[(k + f) % FL.length], x - 0.24 + (f % 3) * 0.24, 0.36 + (f > 2 ? 0.04 : 0), z + (f > 2 ? -0.08 : 0.08), { seg: 6, rings: 4, glow: true });
+      k++;
+    }
+  }
+  for (const x of [-W / 2 + 0.1, W / 2 - 0.1]) {
+    b.cyl(0.02, 0.02, 1.2, "#8f5fd6", x, 0.6, zc + D / 2 - 0.1, { seg: 5 });
+    b.cyl(0.02, 0.02, 1.2, "#8f5fd6", x, 0.6, zc - D / 2 + 0.1, { seg: 5 });
+  }
+  for (const z of [zc + D / 2 - 0.1, zc - D / 2 + 0.1]) bulbs(b, -W / 2 + 0.1, W / 2 - 0.1, 1.18, z, 12, ["#fff3b8", "#ff9fd0", "#9ff0e2"]);
+  return { height: 1.35, lights: [] };
+}
+
+function carrousel(b, W, D, spin) {
+  const r = Math.min(W, D) / 2 - 0.05;
+  const zc = -D / 2;
+  b.cyl(r + 0.08, r + 0.12, 0.1, "#ff9fd0", 0, 0.05, zc, { seg: 24 });
+  b.cyl(r, r, 0.06, "#fff0f8", 0, 0.13, zc, { seg: 24 });
+  b.cyl(0.12, 0.14, 1.5, GOLD, 0, 0.9, zc, { seg: 10 });
+  spin([0, 0, zc], "y", 0.45, (p) => {
+    const C = ["#ff5fa8", "#b58ee8", "#7af3ff", "#ffd24d", "#ff8f7d", "#8fe6bd"];
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * PI * 2;
+      const x = Math.sin(a) * r * 0.68;
+      const z = Math.cos(a) * r * 0.68;
+      p.cyl(0.012, 0.012, 1.2, GOLD, x, 0.76, z, { seg: 5 });
+      const y = 0.5 + (i % 2) * 0.16;
+      p.sphere(0.13, WHITE, x, y, z, { sx: 0.7, sz: 1.5, sy: 0.9, ry: a + PI / 2, seg: 10, rings: 7 });
+      p.sphere(0.07, WHITE, x + Math.cos(a) * 0.17, y + 0.14, z - Math.sin(a) * 0.17, { seg: 8, rings: 6 });
+      p.box(0.1, 0.03, 0.2, C[i], x, y + 0.1, z, { ry: a + PI / 2 });
+      for (const s of [-1, 1]) p.box(0.02, 0.2, 0.02, WHITE, x + Math.cos(a) * 0.08 * s, y - 0.18, z - Math.sin(a) * 0.08 * s);
+    }
+    // chapiteau rayé
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * PI * 2;
+      p.cyl(r + 0.1, r + 0.1, 0.16, i % 2 ? "#ff5fa8" : WHITE, 0, 1.42, 0, { seg: 3, thetaStart: a, thetaLength: PI / 6 });
+    }
+    p.cone(r + 0.12, 0.5, "#ff9fd0", 0, 1.75, 0, { seg: 12 });
+    p.sphere(0.08, GOLD, 0, 2.04, 0, { seg: 8, rings: 6, gloss: 1 });
+    bulbs(p, -r, r, 1.34, r * 0.72, 7);
+    bulbs(p, -r, r, 1.34, -r * 0.72, 7);
+  });
+  return { height: 2.2, lights: [{ x: 0, y: 1.2, z: zc + r, color: 0xffd9a0, size: 1.8, opacity: 0.4 }] };
+}
+
+function kiosque(b, W, D) {
+  const r = Math.min(W, D) / 2 - 0.08;
+  const zc = -D / 2;
+  b.cyl(r + 0.06, r + 0.1, 0.26, "#f3ecff", 0, 0.13, zc, { seg: 8 });
+  b.cyl(r, r, 0.04, "#d9c4ee", 0, 0.28, zc, { seg: 8 });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * PI * 2 + PI / 8;
+    b.cyl(0.03, 0.035, 1.0, WHITE, Math.sin(a) * r * 0.92, 0.8, zc + Math.cos(a) * r * 0.92, { seg: 6 });
+    if (i !== 7 && i !== 0) b.box(r * 0.72, 0.04, 0.03, "#b9a0ec", Math.sin(a + PI / 8) * r * 0.85, 0.5, zc + Math.cos(a + PI / 8) * r * 0.85, { ry: a + PI / 8 });
+  }
+  b.cyl(r + 0.12, r + 0.12, 0.06, "#b9a0ec", 0, 1.32, zc, { seg: 8 });
+  b.cone(r + 0.1, 0.5, "#8f5fd6", 0, 1.6, zc, { seg: 8 });
+  b.sphere(0.07, GOLD, 0, 1.9, zc, { seg: 8, rings: 6, gloss: 1 });
+  for (let i = 0; i < 3; i++) b.box(0.5, 0.08, 0.16, "#f3ecff", 0, 0.04 + i * 0.08, zc + r + 0.26 - i * 0.08);
+  bulbs(b, -r * 0.8, r * 0.8, 1.26, zc + r * 0.86, 7, ["#fff3b8", "#ff9fd0"]);
+  return { height: 2.0, lights: [] };
+}
+
+/* Le lac lui-même est dessiné par la ville (data : waters) ; ici, les cygnes, les nénuphars et le petit ponton. */
+function lac(b) {
+  for (const [x, z, a] of [[-0.5, -1.5, 0.4], [0.5, -2.1, -2.2]]) {
+    b.sphere(0.13, WHITE, x, 0.15, z, { sx: 0.8, sz: 1.5, sy: 0.75, ry: a, seg: 10, rings: 7 });
+    b.cyl(0.03, 0.04, 0.24, WHITE, x + Math.sin(a) * 0.14, 0.28, z + Math.cos(a) * 0.14, { seg: 6, rx: 0.3, ry: a });
+    b.sphere(0.045, WHITE, x + Math.sin(a) * 0.19, 0.41, z + Math.cos(a) * 0.19, { seg: 6, rings: 5 });
+    b.cone(0.018, 0.06, "#ff8f3d", x + Math.sin(a) * 0.25, 0.4, z + Math.cos(a) * 0.25, { rx: PI / 2, ry: a, seg: 5 });
+  }
+  for (const [x, z] of [[-1.1, -1.0], [1.0, -1.3], [0.1, -2.6], [-0.9, -2.3], [1.3, -2.2]]) {
+    b.cyl(0.11, 0.11, 0.012, "#3fae6a", x, 0.07, z, { seg: 8 });
+    b.sphere(0.04, "#ff9fd0", x + 0.03, 0.1, z, { seg: 6, rings: 4, glow: true });
+  }
+  b.box(0.5, 0.04, 0.7, "#c9a37a", 0, 0.1, -0.4);
+  for (const s of [-1, 1]) b.cyl(0.03, 0.03, 0.3, "#8a5a3e", s * 0.22, 0.1, -0.72, { seg: 6 });
+  return { height: 0.5, lights: [] };
+}
+
+function grandeRoue(b, W, D, spin) {
+  const zc = -D / 2;
+  const R = 1.55;
+  const hub = R + 0.5;
+  b.box(W * 0.8, 0.12, D, "#f3ecff", 0, 0.06, zc);
+  for (const s of [-1, 1]) {
+    for (const z of [zc - 0.22, zc + 0.22]) b.box(0.07, hub + 0.2, 0.07, "#e4e3f4", s * 0.5, hub / 2, z, { rz: s * 0.24 });
+  }
+  b.cyl(0.14, 0.14, 0.6, "#ff5fa8", 0, hub, zc, { rx: PI / 2, seg: 12 });
+  b.box(0.5, 0.3, 0.4, "#ff9fd0", 0, 0.27, zc + D / 2 - 0.2);
+  b.awning(0.56, 0.2, "#ff5fa8", WHITE, 0, 0.46, zc + D / 2, 5);
+  spin([0, hub, zc], "z", 0.22, (p) => {
+    const C = ["#ff5fa8", "#b58ee8", "#7af3ff", "#ffd24d", "#ff8f7d", "#8fe6bd"];
+    for (const z of [-0.14, 0.14]) {
+      p.torus(R, 0.03, "#e4e3f4", 0, 0, z, { seg: 40 });
+      p.torus(R * 0.55, 0.02, "#e4e3f4", 0, 0, z, { seg: 30 });
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * PI * 2;
+      p.box(0.025, R, 0.025, "#f3ecff", Math.cos(a) * R / 2, Math.sin(a) * R / 2, 0, { rz: a - PI / 2 });
+      p.sphere(0.15, C[i % C.length], Math.cos(a) * R, Math.sin(a) * R, 0, { seg: 10, rings: 7, gloss: 0.5 });
+      p.sphere(0.04, "#fff3b8", Math.cos(a + 0.26) * R, Math.sin(a + 0.26) * R, 0.16, { seg: 5, rings: 3, glow: true });
+    }
+    p.shape(heartShape(0.5), 0.06, "#ff2e93", 0, 0, 0.2, { glow: true });
+  });
+  return { height: hub + R + 0.3, lights: [{ x: 0, y: hub, z: zc + 0.4, color: 0xff7ac4, size: 2.6, opacity: 0.35 }] };
+}
+
+/* Les voiliers et les bouées, dans la mer de part et d'autre du ponton. */
+function marina(b) {
+  const sail = ["#ffffff", "#ffd9e8", "#fff3c4", "#d9f6ff"];
+  const hull = ["#ff5fa8", "#7af3ff", "#b58ee8", "#ffd24d"];
+  [[-1.25, 0.9, 0.3], [1.3, 0.7, -0.2], [-1.4, 2.0, 0.1], [1.2, 1.9, 0.4]].forEach(([x, z, a], i) => {
+    b.sphere(0.3, hull[i], x, 0.1, z, { sx: 0.5, sy: 0.4, sz: 1.5, ry: a, seg: 10, rings: 6 });
+    b.box(0.26, 0.04, 0.8, "#fff6ea", x, 0.2, z, { ry: a });
+    b.cyl(0.015, 0.015, 1.1, "#8a5a3e", x, 0.75, z, { seg: 5 });
+    b.cone(0.3, 0.95, sail[i], x + Math.sin(a) * 0.14, 0.78, z + Math.cos(a) * 0.14, { seg: 3, ry: a, sx: 0.12 });
+  });
+  for (const [x, z] of [[0.75, 1.4], [-0.8, 2.7], [2.0, 2.6]]) {
+    b.sphere(0.08, "#ff5466", x, 0.1, z, { seg: 8, rings: 6 });
+    b.sphere(0.03, "#fff3b8", x, 0.2, z, { seg: 5, rings: 3, glow: true });
+  }
+  return { height: 1.4, lights: [] };
+}
+
+function phare(b, W, D, spin) {
+  const zc = -D / 2;
+  b.cyl(0.5, 0.55, 0.16, "#f3e6c8", 0, 0.08, zc, { seg: 16 });
+  const stripes = 6;
+  for (let i = 0; i < stripes; i++) {
+    const r0 = 0.4 - i * 0.035;
+    b.cyl(r0 - 0.035, r0, 0.36, i % 2 ? WHITE : "#ff5466", 0, 0.34 + i * 0.36, zc, { seg: 16 });
+  }
+  const top = 0.16 + stripes * 0.36;
+  b.cyl(0.34, 0.34, 0.06, "#3a3f66", 0, top + 0.03, zc, { seg: 16 });
+  b.torus(0.33, 0.012, "#3a3f66", 0, top + 0.2, zc, { rx: PI / 2, seg: 16 });
+  b.cyl(0.19, 0.19, 0.34, "#fff3b8", 0, top + 0.23, zc, { seg: 12, glow: true });
+  b.cone(0.26, 0.26, "#ff5466", 0, top + 0.53, zc, { seg: 12 });
+  b.sphere(0.04, GOLD, 0, top + 0.68, zc, { seg: 6, rings: 4 });
+  b.shape(archShape(0.2, 0.36), 0.04, "#3a3f66", 0, 0.16, zc + 0.4);
+  spin([0, top + 0.23, zc], "y", 0.9, (p) => {
+    p.box(0.1, 0.1, 3.2, "#fff3b8", 0, 0, 1.7, { glow: true, sx: 1 });
+    p.box(0.26, 0.16, 0.3, "#fffbe0", 0, 0, 3.3, { glow: true });
+  });
+  return { height: top + 0.9, lights: [{ x: 0, y: top + 0.23, z: zc, color: 0xfff3b8, size: 2.2, opacity: 0.7 }] };
+}
+
+/* ---------- Immeubles du décor (data/city.json : buildings) ---------- */
+
+const PALETTES = { // [mur, bordures, accent]
+  centre: [["#ffb3d9", "#fff0f8", "#ff5fa8"], ["#ffe6a3", "#fff6d0", "#ff8fbf"], ["#c9b3f2", "#f3ecff", "#8f5fd6"], ["#a8e6d6", "#f0fff9", "#3fc1b0"], ["#ffc9a8", "#fff1e6", "#ff8f7d"], ["#f7c6e8", "#fff0fa", "#d4147a"]],
+  chic: [["#f6f0e4", "#fffaf0", "#1d1626"], ["#efe3f5", "#fff7ff", "#6b2fc0"], ["#f3e6d0", "#fffaf0", "#b3167a"], ["#e9eef7", "#ffffff", "#3a3f66"], ["#f7e9ee", "#fffafc", "#c2385c"], ["#f1ecd9", "#fffbea", "#8a6b1f"]],
+  campus: [["#c9805e", "#fff1d6", "#6b3a2a"], ["#d99a6c", "#fff1d6", "#8a4b3a"], ["#b86f5a", "#fbe9d0", "#5a2d1a"], ["#e0b48a", "#fff6e0", "#8a4b3a"], ["#c98f6b", "#fff1d6", "#3a5f4a"], ["#d6a07a", "#fff1d6", "#6b3a2a"]],
+  office: [["#8fa8d9", "#e4e9f7", "#5d6aa8"], ["#a9a3e0", "#ecebfa", "#6a5cc0"], ["#8fc9d9", "#e6f6fa", "#4a8fa8"], ["#b3b9d6", "#f1f2fa", "#5d6aa8"], ["#9fb6e8", "#eaf0fc", "#3a4f96"], ["#a8c6d6", "#eef6fa", "#4a7f96"]],
+  arts: [["#ff9f5a", "#fff1d6", "#3fc1b0"], ["#3fc1b0", "#eafff9", "#ff8f7d"], ["#8f5fd6", "#f3ecff", "#ffd24d"], ["#ff6f91", "#fff0f4", "#3a3f66"], ["#ffd24d", "#fff9d6", "#8f5fd6"], ["#5fb0e8", "#eaf6ff", "#ff9f5a"]],
+  house: [["#ffe0ec", "#ffffff", "#ff8fbf"], ["#e6dcff", "#ffffff", "#8f5fd6"], ["#dff5ea", "#ffffff", "#3fae8f"], ["#fff1c9", "#ffffff", "#e0902a"], ["#dcecff", "#ffffff", "#5f8fd6"], ["#ffe3d3", "#ffffff", "#ff8f7d"]],
+  beach: [["#ffffff", "#e6fbff", "#3fc1d6"], ["#fff6e6", "#ffffff", "#ff8f7d"], ["#e6fbff", "#ffffff", "#ff5fa8"], ["#fffbe0", "#ffffff", "#3fae8f"], ["#fdeef5", "#ffffff", "#7af3ff"], ["#ffffff", "#fff1e6", "#ffb300"]],
+  tower: [["#5d6aa8", "#e4e3f4", "#9fd0ff"], ["#6a5cc0", "#ecebfa", "#c9b8ff"], ["#4a7fa8", "#e6f6fa", "#8fe3f0"], ["#7a5cb0", "#f3ecff", "#ffb8e6"], ["#4f5f96", "#e4e9f7", "#a8c8ff"], ["#5a6fb8", "#eaf0fc", "#b8ffe9"]],
+};
+
+/* Dessine un immeuble du décor aux coordonnées du monde.
+   spec : { x, z (façade sud), w, d, h, style, tint } en unités 3D. */
+export function drawBuilding(b, { x, z, w, d, h, style, tint }) {
+  const [wall, trim, accent] = (PALETTES[style] || PALETTES.centre)[tint % 6];
+  const zc = z - d / 2;
+  const rnd = (n) => { // petit hasard stable, propre à chaque immeuble
+    const v = Math.sin(x * 127.1 + z * 311.7 + n * 74.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const shop = style === "centre" || style === "arts" || style === "beach";
+  const tower = style === "tower" || style === "office";
+  b.box(w + 0.04, 0.08, d + 0.04, accent, x, 0.04, zc);
+  b.box(w, h, d, wall, x, h / 2 + 0.04, zc);
+  const floors = Math.max(1, Math.round(h / (tower ? 0.46 : 0.66)));
+  const fh = h / floors;
+  const cols = Math.max(2, Math.round(w / (tower ? 0.26 : 0.36)));
+  const cw = w / cols;
+  for (let f = 0; f < floors; f++) {
+    const y = 0.04 + (f + 0.52) * fh;
+    for (let c = 0; c < cols; c++) {
+      const cx = x - w / 2 + (c + 0.5) * cw;
+      if (f === 0 && !tower && Math.abs(cx - x) < cw * 0.6) continue; // place de la porte
+      const lit = rnd(f * 17 + c) > 0.28;
+      const light = tower ? (lit ? accent : "#39437a") : lit ? WARM : "#6a5a8a";
+      if (f === 0 && shop) b.box(cw - 0.06, fh * 0.56, 0.02, WARM, cx, 0.04 + fh * 0.44, z + 0.012, { glow: true });
+      else b.box(cw * (tower ? 0.8 : 0.5), fh * (tower ? 0.7 : 0.5), 0.02, light, cx, y, z + 0.012, { glow: true });
+    }
+    if (!tower && f > 0) b.box(w + 0.03, 0.03, d + 0.03, trim, x, 0.04 + f * fh, zc);
+    for (const s of [-1, 1]) {
+      const lit = rnd(f * 5 + s) > 0.4;
+      b.box(0.02, fh * 0.5, d * 0.36, lit ? (tower ? accent : WARM) : "#6a5a8a", x + s * (w / 2 + 0.006), y, zc, { glow: true });
+    }
+  }
+  if (!tower) {
+    b.box(cw * 0.7, fh * 0.72, 0.03, accent, x, 0.04 + fh * 0.36, z + 0.012);
+    b.sphere(0.014, GOLD, x + cw * 0.2, 0.04 + fh * 0.36, z + 0.035, { seg: 5, rings: 3 });
+  } else {
+    b.box(w * 0.4, 0.3, 0.03, "#2a2f55", x, 0.19, z + 0.012);
+    b.box(w * 0.34, 0.24, 0.02, "#dff3ff", x, 0.19, z + 0.03, { glow: true });
+  }
+  if (shop) b.awning(w - 0.04, 0.2, accent, WHITE, x, 0.04 + fh * 0.92, z, Math.max(4, Math.round(w / 0.16)));
+  const top = h + 0.04;
+  if (style === "house") {
+    b.frustum(w + 0.1, d + 0.1, w + 0.1, 0.03, 0.38 + rnd(3) * 0.14, accent, x, top, zc);
+    b.box(0.1, 0.3, 0.1, trim, x + w * 0.28, top + 0.28, zc - d * 0.18);
+  } else if (style === "chic" || style === "campus") {
+    b.box(w + 0.06, 0.06, d + 0.06, trim, x, top + 0.03, zc);
+    b.frustum(w + 0.04, d + 0.04, w - 0.24, d - 0.24, 0.3, accent, x, top + 0.06, zc);
+    if (rnd(4) > 0.5) b.box(0.1, 0.26, 0.1, trim, x - w * 0.25, top + 0.42, zc);
+  } else {
+    b.box(w + 0.05, 0.07, d + 0.05, trim, x, top + 0.035, zc);
+    const pick = rnd(5);
+    if (tower) {
+      b.box(w * 0.5, 0.2, d * 0.5, wall, x, top + 0.17, zc);
+      b.cyl(0.015, 0.02, 0.5, trim, x, top + 0.5, zc, { seg: 5 });
+      b.box(w + 0.07, 0.03, 0.03, accent, x, top + 0.085, z + 0.02, { glow: true });
+    } else if (pick < 0.34) {
+      b.box(0.24, 0.16, 0.2, "#c9c4d6", x + w * 0.2, top + 0.15, zc);
+    } else if (pick < 0.67) {
+      b.ico(0.1, GREEN, x - w * 0.22, top + 0.2, zc + d * 0.2);
+      b.cyl(0.06, 0.05, 0.1, accent, x - w * 0.22, top + 0.12, zc + d * 0.2, { seg: 8 });
+    } else {
+      b.cyl(0.12, 0.12, 0.2, trim, x + w * 0.18, top + 0.17, zc - d * 0.12, { seg: 10 });
+      b.cone(0.14, 0.1, accent, x + w * 0.18, top + 0.32, zc - d * 0.12, { seg: 10 });
+    }
+  }
+}
+
 /* ---------- Catalogue ---------- */
 
-const MODELS = { boutique, cafe, agence, studio, luxe, atelier, appart, friperie, defile, fontaine, palmier, banc };
+const MODELS = {
+  boutique, cafe, agence, studio, luxe, atelier, appart, friperie, defile, fontaine, palmier, banc,
+  observatoire, universite, "tour-miroir": tourMiroir, musee, cinema, theatre, marche, carrousel, kiosque, lac,
+  "grande-roue": grandeRoue, marina, phare,
+};
 
 export function hasModel(id) {
   return id in MODELS;
 }
 
 /* Fabrique un modèle. W, D : largeur et profondeur au sol (unités 3D).
-   Renvoie un groupe Three.js ; userData : { lit, glow, height }. */
+   Renvoie un groupe Three.js ; userData : { lit, glow, height, spinners }. */
 export function buildModel(id, W, D) {
   const b = new Builder();
-  const { height, lights } = MODELS[id](b, W, D);
+  const moving = [];
+  const spin = (pivot, axis, speed, draw) => moving.push({ pivot, axis, speed, draw });
+  const { height, lights } = MODELS[id](b, W, D, spin);
   const group = b.build();
   for (const l of lights) {
     const halo = haloSprite(l.color, l.size, l.opacity);
     halo.position.set(l.x, l.y, l.z);
     group.add(halo);
   }
+  // parties qui tournent : userData.spinners = [{ object, axis, speed }] (la ville les anime)
+  group.userData.spinners = moving.map((m) => {
+    const pb = new Builder();
+    m.draw(pb);
+    const part = pb.build();
+    part.position.set(...m.pivot);
+    group.add(part);
+    return { object: part, axis: m.axis, speed: m.speed };
+  });
   group.userData.height = height;
   return group;
 }

@@ -10,6 +10,8 @@ import { saveManager } from "./systems/save-manager.js";
 import { applyReward, dayKey } from "./systems/save-format.js";
 import { affinity, levelFor, chattedToday, chat, addAffinity, progress } from "./systems/friends.js";
 import { toast } from "./ui/toast.js";
+import { buildGrid } from "./systems/pathfinding.js";
+import { validPickups, pickupsLeft, collect, discover, isFound, REWARDS } from "./systems/explore.js";
 import { rankFor } from "./systems/career.js";
 import { currentStep, completedStep, advance, markIntroSeen, fillName } from "./systems/story.js";
 import { playDialogue, showModal, showReward } from "./ui/overlays.js";
@@ -123,6 +125,8 @@ export const game = {
     return {
       rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook(),
       talkTarget: goal?.type === "talk" ? goal.who : null,
+      found: this.save.explore.found,
+      pickups: pickupsLeft(this.save, this.pickupSpots(), dayKey()),
     };
   },
 
@@ -209,6 +213,46 @@ export const game = {
     if (this.save.story.introSeen) return;
     this.update(markIntroSeen);
     if (step?.intro) await this.dialogue(step.intro);
+  },
+
+  /* ---------- Exploration de la ville ---------- */
+
+  /* Emplacements de trésors que l'on peut vraiment atteindre (calculés une fois). */
+  pickupSpots() {
+    this.spots ??= validPickups(this.content.city, buildGrid(this.content.city));
+    return this.spots;
+  },
+
+  /* L'héroïne passe sur un trésor. */
+  pickup(pk) {
+    const day = dayKey();
+    const e = this.save.explore;
+    if (e.day === day && e.picked.includes(pk.id)) return; // déjà ramassé
+    this.update((s) => collect(s, pk.id, day));
+    const reward = REWARDS[pk.kind] || REWARDS.coin;
+    this.update((s) => applyReward(s, reward));
+    const left = pickupsLeft(this.save, this.pickupSpots(), day).length;
+    toast(`${reward.sparkles ? `💎 +${reward.sparkles}` : `💰 +${reward.coins}`}${left ? "" : " · Tous les trésors du jour sont ramassés ! ✨"}`);
+  },
+
+  /* L'héroïne s'approche d'un monument pour la première fois. */
+  async discover(item) {
+    if (isFound(this.save, item.id) || this.discovering) return;
+    this.discovering = true;
+    try {
+      this.update((s) => discover(s, item.id));
+      this.syncCity();
+      const total = this.content.city.landmarks.length;
+      const count = this.save.explore.found.length;
+      await showReward({ emoji: item.emoji, title: `Découvert : ${item.name}`, text: `${item.text} (${count} / ${total} lieux découverts)`, reward: REWARDS.landmark });
+      await this.give(REWARDS.landmark);
+      if (count === total) {
+        await showReward({ emoji: "🗺️", title: "Grande exploratrice !", text: "Tu connais Nini City par cœur : tous les lieux sont découverts.", reward: REWARDS.allLandmarks });
+        await this.give(REWARDS.allLandmarks);
+      }
+    } finally {
+      this.discovering = false;
+    }
   },
 
   /* ---------- Relations avec les habitants ---------- */
