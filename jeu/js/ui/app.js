@@ -283,6 +283,13 @@ async function enterGame() {
   await game.playIntroIfNeeded();
   await game.notify({ type: "state" });
   renderHud();
+  // astuce affichée une seule fois : le déplacement au doigt
+  try {
+    if (game.use3d && !localStorage.getItem("nini-city:astuce-doigt")) {
+      localStorage.setItem("nini-city:astuce-doigt", "1");
+      setTimeout(() => toast("👆 Astuce : pose ton doigt et glisse-le pour te promener. Plus tu glisses loin, plus elle court !"), 1500);
+    }
+  } catch { /* rien */ }
 }
 
 export function initApp() {

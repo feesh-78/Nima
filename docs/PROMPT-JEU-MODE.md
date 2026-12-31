@@ -378,6 +378,10 @@ Mission de l'agent, dans l'ordre :
       - Plan de la ville (bouton en bas à gauche, qui affiche aussi le quartier) : lieux connus,
         « ? » pour les lieux à découvrir, taxi vers un lieu connu en le touchant deux fois.
       - L'héroïne court sur les longs trajets. Sauvegarde en version 6 (champ `explore`).
+- [x] **v1.3.0 : déplacement au doigt.** On pose le doigt et on le glisse : l'héroïne avance
+      dans cette direction tant qu'on le garde posé (une manette apparaît sous le doigt), court
+      si on glisse loin, longe les murs, et entre dans un lieu en passant sur le cercle devant
+      sa porte. Le toucher simple (sol, bâtiment, habitant) fonctionne toujours.
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),

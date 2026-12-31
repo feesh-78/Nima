@@ -4,8 +4,10 @@
      habitants qui se promènent).
    - Les lieux sont modélisés dans buildings3d.js, les personnages dans
      character3d.js, à partir de formes simples (voir kit3d.js).
-   - On touche le sol pour s'y rendre, un bâtiment pour y entrer, un
-     habitant pour lui dire bonjour.
+   - On glisse le doigt pour avancer dans cette direction (tant qu'on le
+     garde posé), ou on touche le sol pour s'y rendre. On touche un bâtiment
+     pour y entrer (ou on marche sur le cercle devant sa porte), un habitant
+     pour lui dire bonjour.
    L'interface reçoit les événements par le « pont » (bridge) :
      bridge.onEnter(place), bridge.onLocked(place), bridge.onMove({x, y}),
      bridge.onTalk(id) → la phrase que l'habitant dit dans sa bulle,
@@ -15,7 +17,7 @@
    ======================================================================= */
 
 import * as THREE from "../../vendor/three-0.160.0.module.min.js";
-import { buildGrid, cellOf, nearestFree, findPath, pathToPoints, footprint } from "../systems/pathfinding.js";
+import { buildGrid, cellOf, nearestFree, findPath, pathToPoints, footprint, isFree } from "../systems/pathfinding.js";
 import { Builder, haloSprite } from "./kit3d.js";
 import { buildModel, hasModel, drawBuilding } from "./buildings3d.js";
 import { Character } from "./character3d.js";
@@ -27,6 +29,7 @@ const VIEW_WIDTH = 5.0; // largeur de ville visible à hauteur de l'héroïne
 const ZOOMS = [1, 0.62, 1.6]; // normal, de près, de haut
 const SPEED = 2.5; // unités par seconde, en marchant
 const RUN_SPEED = 4.4; // sur les longs trajets, elle court
+const STICK_RADIUS = 56; // course du doigt (pixels) pour aller à pleine vitesse
 const RUN_FROM = 9; // distance (unités) à partir de laquelle elle court
 const NPC_SPEED = 1.15;
 const CURB = 0.06; // hauteur des trottoirs
@@ -146,6 +149,7 @@ export class City3D {
   }
 
   pause() {
+    this.releaseStick?.();
     this.paused = true;
   }
 
@@ -893,6 +897,7 @@ export class City3D {
     this.pendingPlace = null;
     if (place) {
       this.player.face(Math.PI); // face à la porte
+      this.doorLatch = place.id; // en ressortant, il faudra s'éloigner avant de pouvoir rentrer au doigt
       this.bridge.onEnter?.(place);
     }
   }
@@ -900,20 +905,120 @@ export class City3D {
   /* ---------- Toucher l'écran ---------- */
 
   bindInput() {
-    let down = null;
+    let touch = null; // doigt posé : { id, x, y, stick (vrai dès qu'il glisse) }
+    const stickEl = document.createElement("div");
+    stickEl.className = "city-stick";
+    stickEl.hidden = true;
+    const knob = document.createElement("i");
+    stickEl.appendChild(knob);
+    this.labelsEl.appendChild(stickEl);
+    const release = () => {
+      const wasStick = touch?.stick;
+      touch = null;
+      this.stick = null;
+      stickEl.hidden = true;
+      if (wasStick) {
+        const p = this.playerPos;
+        this.bridge.onMove?.({ x: Math.round(p.x), y: Math.round(p.y) });
+        this.idleTime = 0;
+      }
+      return wasStick;
+    };
+    this.releaseStick = release;
     this.canvas.addEventListener("pointerdown", (e) => {
-      down = { x: e.clientX, y: e.clientY };
+      if (this.paused || touch) return;
+      touch = { id: e.pointerId, x: e.clientX, y: e.clientY, stick: false };
+      try { this.canvas.setPointerCapture(e.pointerId); } catch { /* rien */ }
     });
-    this.canvas.addEventListener("pointerup", (e) => {
-      if (!down || this.paused) return;
-      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
-      down = null;
-      if (moved > 14) return; // c'était un glissement, pas un toucher
+    this.canvas.addEventListener("pointermove", (e) => {
+      if (!touch || e.pointerId !== touch.id || this.paused) return;
+      const dx = e.clientX - touch.x;
+      const dy = e.clientY - touch.y;
+      const len = Math.hypot(dx, dy);
+      if (!touch.stick) {
+        if (len < 16) return; // tant que le doigt ne glisse pas, c'est peut-être un simple toucher
+        touch.stick = true;
+        this.path = [];
+        this.pendingPlace = null;
+        stickEl.style.transform = `translate3d(${touch.x}px, ${touch.y}px, 0)`;
+        stickEl.hidden = false;
+      }
+      const k = Math.min(1, len / STICK_RADIUS);
+      const ux = len ? dx / len : 0;
+      const uy = len ? dy / len : 0;
+      this.stick = { x: ux * k, y: uy * k };
+      knob.style.transform = `translate(${ux * k * STICK_RADIUS}px, ${uy * k * STICK_RADIUS}px)`;
+    });
+    const end = (e) => {
+      if (!touch || e.pointerId !== touch.id) return;
+      const start = touch;
+      if (release() || this.paused) return; // c'était un glissement : elle s'arrête
+      if (e.type === "pointercancel") return;
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 14) return;
       const hit = this.pick(e.clientX, e.clientY);
       if (hit?.me) this.cheer();
       else if (hit?.npc) this.greet(hit.npc);
       else if (hit) this.handleTap(hit.x, hit.y, hit.place);
-    });
+    };
+    this.canvas.addEventListener("pointerup", end);
+    this.canvas.addEventListener("pointercancel", end);
+  }
+
+  /* Peut-on se tenir à cet endroit (unités 3D) ? */
+  walkable(x, z) {
+    const { width, height } = this.city.world;
+    const px = x / U;
+    const py = z / U;
+    if (px < 8 || py < 8 || px > width - 8 || py > height - 8) return false;
+    const c = cellOf(this.grid, px, py);
+    return isFree(this.grid, c.cx, c.cy);
+  }
+
+  /* Déplacement au doigt : elle avance dans la direction du glissement et longe les obstacles.
+     Renvoie vrai si elle a bougé. */
+  moveWithStick(dt) {
+    const mag = Math.hypot(this.stick.x, this.stick.y);
+    if (mag < 0.18) return false;
+    const g = this.player.group;
+    const dx = this.stick.x / mag;
+    const dz = this.stick.y / mag;
+    this.sprinting = mag > 0.9;
+    const step = (this.sprinting ? RUN_SPEED : SPEED * (0.55 + mag * 0.5)) * dt;
+    const pad = 0.1; // on garde une petite marge avec les murs
+    const tryMove = (mx, mz) => {
+      const nx = g.position.x + mx * step;
+      const nz = g.position.z + mz * step;
+      if (!this.walkable(nx + Math.sign(mx) * pad, nz + Math.sign(mz) * pad)) return false;
+      g.position.x = nx;
+      g.position.z = nz;
+      return true;
+    };
+    const moved = tryMove(dx, dz) || (Math.abs(dx) > 0.2 && tryMove(Math.sign(dx), 0)) || (Math.abs(dz) > 0.2 && tryMove(0, Math.sign(dz)));
+    this.player.face(Math.atan2(dx, dz));
+    if (moved) this.checkDoors();
+    return moved;
+  }
+
+  /* En marchant au doigt, on entre dans un lieu en passant sur le cercle devant sa porte. */
+  checkDoors() {
+    const me = this.player.group.position;
+    for (const v of this.places.values()) {
+      const d = Math.hypot(me.x - v.place.x * U, me.z - (v.place.y * U + 0.24));
+      if (this.doorLatch === v.place.id) {
+        if (d > 0.75) this.doorLatch = null; // elle s'est éloignée : la porte « se réarme »
+        continue;
+      }
+      if (d > 0.3) continue;
+      this.doorLatch = v.place.id;
+      if (this.state.rankId < (v.place.minRank || 1)) {
+        this.bridge.onLocked?.(v.place);
+        continue;
+      }
+      this.releaseStick?.();
+      this.player.face(Math.PI);
+      this.bridge.onEnter?.(v.place);
+      return;
+    }
   }
 
   /* Que touche-t-on à cet endroit de l'écran ? Un habitant, un lieu, ou un point du sol. */
@@ -1071,10 +1176,16 @@ export class City3D {
   }
 
   updatePlayer(dt) {
-    const far = this.path.length ? this.remaining() : 0;
-    this.sprinting = this.path.length ? (this.sprinting ? far > 2.5 : far > RUN_FROM) : false;
-    const speed = this.sprinting ? RUN_SPEED : SPEED;
-    const moving = this.advance(this.player.group, this.player, this.path, speed * dt);
+    let moving;
+    if (this.stick) {
+      moving = this.moveWithStick(dt);
+      if (!moving) this.sprinting = false;
+    } else {
+      const far = this.path.length ? this.remaining() : 0;
+      this.sprinting = this.path.length ? (this.sprinting ? far > 2.5 : far > RUN_FROM) : false;
+      const speed = this.sprinting ? RUN_SPEED : SPEED;
+      moving = this.advance(this.player.group, this.player, this.path, speed * dt);
+    }
     this.player.update(dt, moving, this.sprinting ? 1.45 : 1);
     if (moving) {
       this.player.group.position.y = this.heightAt(this.player.group.position.x / U, this.player.group.position.z / U);
@@ -1084,7 +1195,7 @@ export class City3D {
         this.explore();
       }
     }
-    if (moving && !this.path.length) this.arrive();
+    if (moving && !this.stick && !this.path.length) this.arrive();
     if (!moving) {
       // au repos depuis un moment : elle se tourne vers nous
       this.idleTime += dt;
