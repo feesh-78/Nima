@@ -27,7 +27,8 @@ manifest.webmanifest  → nom et icône de l'app
 css/game.css          → le style (couleurs et polices dans :root)
 js/main.js            → démarrage
 js/game.js            → chef d'orchestre (contenu, récompenses, grades, histoire)
-js/scenes/            → City3D.js : la ville en 3D (Three.js) ; TitleScene et CityScene (Phaser) : écran titre et ville 2D de secours
+js/scenes/            → la ville en 3D (Three.js) : City3D.js (scène), buildings3d.js (lieux), character3d.js (personnages), kit3d.js (outils) ;
+                        TitleScene et CityScene (Phaser) : écran titre et ville 2D de secours
 js/ui/                → interface (app.js, dialogues, popups)
 js/ui/places/         → un module par lieu de la ville
 js/ui/games/          → mini-jeux

@@ -1,10 +1,173 @@
 {
   "characters": {
-    "nima": { "name": "{name}", "image": "assets/characters/nima.webp", "color": "#ff2e93" },
-    "ines": { "name": "Inès", "role": "Ta meilleure amie, serveuse au Café Paillettes", "image": "assets/characters/ines.webp", "color": "#f7b500" },
-    "colette": { "name": "Madame Colette", "role": "Directrice de l'agence Étoile", "image": "assets/characters/colette.webp", "color": "#7a2bd1" },
-    "victoire": { "name": "Victoire", "role": "Styliste star… et ta rivale", "image": "assets/characters/victoire.webp", "color": "#3aa0d8" },
-    "sacha": { "name": "Sacha", "role": "Photographe du Studio Flash", "image": "assets/characters/sacha.webp", "color": "#8b6bd9" },
-    "narrateur": { "name": "", "image": null, "color": "#8a4a78" }
+    "nima": {
+      "name": "{name}",
+      "image": "assets/characters/nima.webp",
+      "color": "#ff2e93",
+      "look": {
+        "skin": "#c98d63",
+        "hair": "#4b2413",
+        "hair2": "#9a5a26",
+        "hairStyle": "long",
+        "eyes": "#7c8a78",
+        "lips": "#d9567f",
+        "shadow": "#b98fe0"
+      }
+    },
+    "ines": {
+      "name": "Inès",
+      "role": "Ta meilleure amie, serveuse au Café Paillettes",
+      "image": "assets/characters/ines.webp",
+      "color": "#f7b500",
+      "look": {
+        "skin": "#e3a67e",
+        "hair": "#ff8fc0",
+        "hairStyle": "bob",
+        "eyes": "#6a4424",
+        "lips": "#e0507a",
+        "shadow": "#ffd24d",
+        "brows": "#c2187a",
+        "top": {
+          "type": "sweater",
+          "color": "#ffd84d"
+        },
+        "bottom": {
+          "type": "skirt",
+          "color": "#ff7ac4",
+          "color2": "#ffffff"
+        },
+        "shoes": {
+          "type": "sneakers",
+          "color": "#ffffff"
+        },
+        "extras": {
+          "earrings": "#f2c14e"
+        }
+      },
+      "lines": [
+        "Coucou toi ! Tu passes au café ?",
+        "J'ai un nouveau potin… viens vite !",
+        "Ton look est trop stylé aujourd'hui !"
+      ]
+    },
+    "colette": {
+      "name": "Madame Colette",
+      "role": "Directrice de l'agence Étoile",
+      "image": "assets/characters/colette.webp",
+      "color": "#7a2bd1",
+      "look": {
+        "skin": "#8f5d3e",
+        "hair": "#cfcfdc",
+        "hairStyle": "bob",
+        "eyes": "#4a2c16",
+        "lips": "#b01c3a",
+        "shadow": "#8f5fd6",
+        "brows": "#5a4a48",
+        "top": {
+          "type": "sweater",
+          "color": "#231a2b"
+        },
+        "bottom": {
+          "type": "slim",
+          "color": "#231a2b"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#b01c3a"
+        },
+        "extras": {
+          "glasses": "#1c1420",
+          "necklace": "#e0b354",
+          "hoops": "#e0b354"
+        }
+      },
+      "lines": [
+        "Le style, c'est une attitude.",
+        "J'attends ton prochain look à l'agence.",
+        "Une styliste ne cesse jamais d'observer."
+      ]
+    },
+    "victoire": {
+      "name": "Victoire",
+      "role": "Styliste star… et ta rivale",
+      "image": "assets/characters/victoire.webp",
+      "color": "#3aa0d8",
+      "look": {
+        "skin": "#f3c9a8",
+        "hair": "#f5d98a",
+        "hairStyle": "ponytail",
+        "eyes": "#3a8fd9",
+        "lips": "#e06a8a",
+        "shadow": "#8fd0ff",
+        "brows": "#b08a4a",
+        "top": {
+          "type": "jacket",
+          "color": "#ffffff",
+          "under": "#ffe3f0"
+        },
+        "bottom": {
+          "type": "skirt",
+          "color": "#ffffff",
+          "color2": "#f08cc0"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#f08cc0"
+        },
+        "extras": {
+          "necklace": "#fff6ea",
+          "earrings": "#fff6ea",
+          "scrunchie": "#f08cc0"
+        }
+      },
+      "lines": [
+        "Tiens, tiens… la petite nouvelle.",
+        "Joli… pour une débutante.",
+        "On se retrouve au défilé. Si tu y arrives."
+      ]
+    },
+    "sacha": {
+      "name": "Sacha",
+      "role": "Photographe du Studio Flash",
+      "image": "assets/characters/sacha.webp",
+      "color": "#8b6bd9",
+      "look": {
+        "build": "m",
+        "skin": "#a56a45",
+        "hair": "#1c1420",
+        "hairStyle": "beanie",
+        "eyes": "#4a2c16",
+        "lips": "#7a3b2a",
+        "top": {
+          "type": "jacket",
+          "color": "#9a7be0",
+          "under": "#ffffff"
+        },
+        "bottom": {
+          "type": "slim",
+          "color": "#2a2438"
+        },
+        "shoes": {
+          "type": "sneakers",
+          "color": "#ffffff",
+          "accent": "#9a7be0"
+        },
+        "extras": {
+          "beard": true,
+          "beanie": "#b58ee8",
+          "camera": true
+        }
+      },
+      "lines": [
+        "Tu passes au studio ? La lumière est parfaite.",
+        "Ce look mérite une photo !",
+        "Souris, tu es en ville !"
+      ]
+    },
+    "narrateur": {
+      "name": "",
+      "image": null,
+      "color": "#8a4a78"
+    }
   }
 }
