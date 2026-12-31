@@ -6,7 +6,8 @@
 
 import { game } from "../game.js";
 import { saveManager } from "../systems/save-manager.js";
-import { formatPlayTime } from "../systems/save-format.js";
+import { formatPlayTime, dayKey } from "../systems/save-format.js";
+import { chattedToday } from "../systems/friends.js";
 import { $, $$, showScreen, on, escapeHtml } from "./dom.js";
 import { showError, toast } from "./toast.js";
 import { showModal } from "./overlays.js";
@@ -70,18 +71,59 @@ async function showObjectives() {
   const { story } = game.content;
   const index = game.save.story.step;
   const { rank, next } = game.rank();
+  const finished = index >= story.steps.length;
+  // on affiche le chapitre en cours (le dernier si l'histoire est terminée)
+  const chapterId = finished ? story.steps[story.steps.length - 1].chapter : story.steps[index].chapter;
+  const chapter = story.chapters.find((c) => c.id === chapterId);
   const rows = story.steps.map((s, i) => {
+    if (s.chapter !== chapterId) return "";
     const state = i < index ? "done" : i === index ? "current" : "todo";
     const label = state === "todo" ? "???" : escapeHtml(s.label);
     return `<li class="objective-row is-${state}"><span>${state === "done" ? "✅" : state === "current" ? s.emoji || "🎯" : "🔒"}</span>${label}</li>`;
   }).join("");
   await showModal({
     className: "is-sheet",
-    title: story.chapters[0].title,
+    title: chapter.title,
     html: `
       <p class="modal-sub">${rank.title} · ⭐ ${game.save.xp}${next ? ` (prochain grade à ${next.xp})` : ""}</p>
       <ul class="objective-list">${rows}</ul>
-      ${index >= story.steps.length ? "<p>Chapitre terminé ! La suite de l'histoire arrive bientôt. 💕</p>" : ""}`,
+      ${finished ? "<p>Chapitre terminé ! La suite de l'histoire arrive bientôt. 💕</p>" : ""}`,
+    buttons: [{ label: "Fermer", value: true, primary: true }],
+  });
+}
+
+/* Carnet de relations : où on en est avec chaque habitant. */
+async function showFriends() {
+  const { friends, characters } = game.content;
+  const today = dayKey();
+  const cards = Object.keys(friends.people).map((id) => {
+    const who = characters[id];
+    const f = game.friend(id);
+    const max = friends.levels.length - 1;
+    const hearts = "💗".repeat(f.level) + "🤍".repeat(max - f.level);
+    const chatted = chattedToday(game.save, id, today);
+    const place = game.place(friends.people[id].home);
+    const hint = f.next === null
+      ? "Relation au maximum ✨"
+      : chatted ? "Déjà discuté aujourd'hui ✓ · une mission réussie pour cette personne compte aussi"
+        : `Va lui parler en ville (souvent près de ${place.emoji} ${escapeHtml(place.name)})`;
+    return `
+      <li class="friend-card">
+        <img class="friend-portrait" src="${who.image}" alt="" />
+        <div class="friend-info">
+          <div class="friend-name">${escapeHtml(who.name)} <span class="friend-hearts">${hearts}</span></div>
+          <div class="friend-title">${escapeHtml(f.title)}</div>
+          <div class="friend-bar"><i style="width:${Math.round(f.ratio * 100)}%"></i></div>
+          <div class="friend-hint">${hint}</div>
+        </div>
+      </li>`;
+  }).join("");
+  await showModal({
+    className: "is-sheet",
+    emoji: "💗",
+    title: "Mes relations",
+    html: `<p class="modal-sub">Discute chaque jour avec les habitants : chaque palier débloque une scène et un cadeau.</p>
+      <ul class="friend-list">${cards}</ul>`,
     buttons: [{ label: "Fermer", value: true, primary: true }],
   });
 }
@@ -94,9 +136,11 @@ async function showMenu() {
     html: `<p class="modal-sub">Ta partie est enregistrée automatiquement.</p>`,
     buttons: [
       { label: "Continuer à jouer", value: "play", primary: true },
+      { label: "💗 Mes relations", value: "friends" },
       { label: "Retour à l'écran d'accueil", value: "title" },
     ],
   });
+  if (choice === "friends") await showFriends();
   if (choice === "title") {
     await saveManager.flush().catch(showError);
     await renderTitle();
@@ -186,6 +230,7 @@ export function initApp() {
     onMove: (pos) => {
       if (saveManager.save) saveManager.save = { ...saveManager.save, pos };
     },
+    onTalk: (id) => game.talk(id),
   };
 
   saveManager.onChange((save) => renderHud(save));

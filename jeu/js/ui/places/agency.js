@@ -103,6 +103,7 @@ async function submit(view) {
     failText: `${missionHint(mission, game.content.missions)} Essaie une autre tenue, ou passe en boutique !`,
   });
   if (reward) await game.give(reward);
+  if (reward && result >= 2) await game.befriend(mission.client, 1);
   await game.notify({ type: "mission", mission: mission.id, stars: result });
   view.refreshHud();
   if (choice === "again" || result === 0) renderMission(view, mission, outfit.id);

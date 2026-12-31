@@ -7,7 +7,8 @@
    - On touche le sol pour s'y rendre, un bâtiment pour y entrer, un
      habitant pour lui dire bonjour.
    L'interface reçoit les événements par le « pont » (bridge) :
-     bridge.onEnter(place), bridge.onLocked(place), bridge.onMove({x, y}).
+     bridge.onEnter(place), bridge.onLocked(place), bridge.onMove({x, y}),
+     bridge.onTalk(id) → la phrase que l'habitant dit dans sa bulle.
 
    Unités : 1 unité 3D = 100 « pixels » du plan de la ville.
    ======================================================================= */
@@ -582,6 +583,11 @@ export class City3D {
     this.scene.add(char.group);
     const npc = { id: w.id, who, char, hit, route: w.route, index: 0, path: [], wait: 1 + this.npcs.length * 1.3, shadow: this.blobShadow(0.64) };
     hit.userData.npc = npc;
+    npc.star = document.createElement("div"); // étoile quand l'histoire demande d'aller lui parler
+    npc.star.className = "city-npc-star"; // le conteneur suit l'habitant, l'étoile à l'intérieur rebondit
+    npc.star.innerHTML = '<div class="city-star">⭐</div>';
+    npc.star.hidden = true;
+    this.labelsEl.appendChild(npc.star);
     this.npcs.push(npc);
   }
 
@@ -608,7 +614,8 @@ export class City3D {
 
   /* ---------- État venu de l'interface ---------- */
 
-  /* state : { rankId, target (id du lieu de l'objectif en cours ou null), look (apparence de l'héroïne) } */
+  /* state : { rankId, target (id du lieu de l'objectif en cours ou null), look (apparence de l'héroïne),
+     talkTarget (habitant à qui l'histoire demande de parler, ou null) } */
   refresh(state) {
     this.state = { ...this.state, ...state };
     const lookKey = JSON.stringify(this.state.look || {});
@@ -616,6 +623,7 @@ export class City3D {
       this.lookKey = lookKey;
       this.player.setLook(this.state.look || {});
     }
+    for (const n of this.npcs) n.star.hidden = this.state.talkTarget !== n.id;
     for (const v of this.places.values()) {
       const locked = this.state.rankId < (v.place.minRank || 1);
       const target = this.state.target === v.place.id && !locked;
@@ -691,7 +699,7 @@ export class City3D {
     npc.char.face(Math.atan2(me.x - p.x, me.z - p.z));
     npc.char.wave(2.2);
     const lines = npc.who.lines || ["Coucou !"];
-    this.say(npc, lines[Math.floor(Math.random() * lines.length)]);
+    this.say(npc, this.bridge.onTalk?.(npc.id) || lines[Math.floor(Math.random() * lines.length)]);
     const d = Math.hypot(me.x - p.x, me.z - p.z);
     if (d > 0.9) {
       const k = 0.7 / d;
@@ -960,6 +968,13 @@ export class City3D {
           if (!m.isSpriteMaterial) m.opacity = v.opacity;
         }
       }
+    }
+    for (const n of this.npcs) {
+      if (n.star.hidden) continue;
+      const g = n.char.group.position;
+      const p = new THREE.Vector3(g.x, CURB + NPC_SIZE * 1.2, g.z).project(this.camera);
+      n.star.style.transform = `translate3d(${((p.x + 1) / 2) * w}px, ${((1 - p.y) / 2) * h}px, 0) translate(-50%, -100%)`;
+      n.star.style.visibility = p.z < 1 ? "visible" : "hidden";
     }
     if (this.bubbleFor) {
       this.bubbleLife -= dt;

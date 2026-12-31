@@ -7,15 +7,17 @@
 /* global Phaser */
 
 import { saveManager } from "./systems/save-manager.js";
-import { applyReward } from "./systems/save-format.js";
+import { applyReward, dayKey } from "./systems/save-format.js";
+import { affinity, levelFor, chattedToday, chat, addAffinity, progress } from "./systems/friends.js";
+import { toast } from "./ui/toast.js";
 import { rankFor } from "./systems/career.js";
-import { currentStep, completedStep, advance, markIntroSeen } from "./systems/story.js";
+import { currentStep, completedStep, advance, markIntroSeen, fillName } from "./systems/story.js";
 import { playDialogue, showModal, showReward } from "./ui/overlays.js";
 import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
 import { City3D } from "./scenes/City3D.js";
 
-const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home"];
+const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends"];
 
 async function fetchJson(name) {
   const res = await fetch(`data/${name}.json`);
@@ -43,6 +45,7 @@ export const game = {
       minigames: c.minigames,
       story: c.story,
       home: c.home,
+      friends: c.friends,
     };
     return this.content;
   },
@@ -99,6 +102,7 @@ export const game = {
     if (goal.type === "mission") return "agence";
     if (goal.type === "own_style") return "boutique";
     if (goal.type === "deliver") return "atelier";
+    if (goal.type === "talk") return this.content.friends.people[goal.who]?.home || null;
     return null;
   },
 
@@ -115,7 +119,11 @@ export const game = {
   },
 
   cityState() {
-    return { rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook() };
+    const goal = this.step()?.goal;
+    return {
+      rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook(),
+      talkTarget: goal?.type === "talk" ? goal.who : null,
+    };
   },
 
   async startCity() {
@@ -191,7 +199,7 @@ export const game = {
   /* ---------- Histoire ---------- */
 
   dialogue(id) {
-    const lines = this.content.story.dialogues[id];
+    const lines = this.content.story.dialogues[id] || this.content.friends.dialogues[id];
     if (!lines) return Promise.resolve();
     return playDialogue(lines, this.content.characters, this.save.player.name);
   },
@@ -203,12 +211,73 @@ export const game = {
     if (step?.intro) await this.dialogue(step.intro);
   },
 
+  /* ---------- Relations avec les habitants ---------- */
+
+  /* Où en est-on avec quelqu'un : { pts, level, next, ratio, title } */
+  friend(id) {
+    const f = this.content.friends;
+    const state = progress(this.save, id, f.levels);
+    return { ...state, title: f.people[id].titles[state.level] };
+  },
+
+  /* Joue la scène et donne le cadeau de chaque palier franchi depuis « before ». */
+  async friendLevelUps(id, before) {
+    const f = this.content.friends;
+    const person = f.people[id];
+    const who = this.content.characters[id];
+    const now = levelFor(affinity(this.save, id), f.levels);
+    for (let level = before + 1; level <= now; level++) {
+      const scene = person.scenes[level];
+      if (scene?.dialogue) await this.dialogue(scene.dialogue);
+      await showReward({ emoji: "💗", title: `${who.name} : ${person.titles[level]}`, text: "Votre relation grandit !", reward: scene?.reward });
+      await this.give(scene?.reward);
+    }
+  },
+
+  /* Ajoute de l'affinité avec quelqu'un (mission réussie pour cette personne, par exemple). */
+  async befriend(id, n = 1) {
+    const f = this.content.friends;
+    if (!f.people[id]) return;
+    const before = levelFor(affinity(this.save, id), f.levels);
+    this.update((s) => addAffinity(s, id, n));
+    toast(`💗 +${n} avec ${this.content.characters[id].name}`);
+    await this.friendLevelUps(id, before);
+  },
+
+  /* On discute avec un habitant en ville. Renvoie ce qu'il dit dans sa bulle ;
+     l'affinité, les scènes et l'histoire suivent juste après. */
+  talk(id) {
+    const who = this.content.characters[id];
+    const f = this.content.friends;
+    const goal = this.step()?.goal;
+    const wanted = goal?.type === "talk" && goal.who === id;
+    const lines = who.lines?.length ? who.lines : ["Coucou !"];
+    const line = wanted ? "Ah, {name}, justement ! Il faut que je te parle…" : lines[Math.floor(Math.random() * lines.length)];
+    if (f.people[id] && !this.talking) {
+      this.talking = true;
+      const before = levelFor(affinity(this.save, id), f.levels);
+      const today = dayKey();
+      const gained = !chattedToday(this.save, id, today);
+      if (gained) {
+        this.update((s) => chat(s, id, today).save);
+        toast(`💗 +1 avec ${who.name}`);
+      }
+      (async () => {
+        await new Promise((resolve) => setTimeout(resolve, 1100)); // le temps de lire la bulle
+        await this.friendLevelUps(id, before);
+        await this.notify({ type: "talk", who: id });
+      })().catch((err) => console.error(err)).finally(() => { this.talking = false; });
+    }
+    return fillName(line, this.save.player.name);
+  },
+
   /* Signale un événement du jeu ; fait avancer l'histoire si l'objectif est atteint.
-     event : { type: "visit" | "minigame" | "mission" | "deliver" | "buy" | "rank", … } */
+     event : { type: "visit" | "minigame" | "mission" | "deliver" | "buy" | "rank" | "talk", … } */
   async notify(event) {
     let current = event;
     for (let guard = 0; guard < 20; guard++) {
-      const ctx = { save: this.save, outfits: this.content.outfits, rankId: this.rank().rank.id };
+      const homes = Object.fromEntries(Object.entries(this.content.friends.people).map(([id, f]) => [id, f.home]));
+      const ctx = { save: this.save, outfits: this.content.outfits, rankId: this.rank().rank.id, homes };
       const step = completedStep(this.save, this.content.story, current, ctx);
       if (!step) break;
       this.update(advance);

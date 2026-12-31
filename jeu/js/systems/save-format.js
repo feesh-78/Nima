@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -19,6 +19,8 @@ const MIGRATIONS = {
   2: (s) => ({ ...s, version: 3, ...startingCareer() }),
   // v3 → v4 : arrivée de la déco de l'appartement (créée à la première visite).
   3: (s) => ({ ...s, version: 4, home: null }),
+  // v4 → v5 : arrivée des relations avec les habitants.
+  4: (s) => ({ ...s, version: 5, friends: {} }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -39,6 +41,7 @@ function startingCareer() {
     missionsDone: {}, // missions de l'histoire : meilleures étoiles
     pos: null, // position dans la ville
     home: null, // déco de l'appartement, créée à la première visite
+    friends: {}, // relations avec les habitants : { ines: { pts, day } }
   };
 }
 
@@ -85,6 +88,7 @@ export function validateSave(save) {
   if (!save.games || typeof save.games !== "object") errors.push("mini-jeux invalides");
   if (!save.daily || typeof save.daily.missions !== "object") errors.push("missions du jour invalides");
   if (!save.missionsDone || typeof save.missionsDone !== "object") errors.push("missions invalides");
+  if (!save.friends || typeof save.friends !== "object") errors.push("relations invalides");
   return errors;
 }
 

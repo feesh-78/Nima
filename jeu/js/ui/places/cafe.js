@@ -10,6 +10,13 @@ const POTINS = [
   "Sacha cherche une muse pour sa prochaine expo… Je dis ça, je dis rien.",
   "La Maison Étoile prépare une collection secrète. Personne ne l'a encore vue !",
   "On raconte que le Palais des Défilés rouvrira bientôt ses portes…",
+  "Quelqu'un a commandé douze cupcakes roses à livrer à l'Atelier. En pleine nuit !",
+  "Victoire prend des cours de couture en cachette. Chut, je ne t'ai rien dit.",
+  "Le vieux libraire jure qu'une grande créatrice a vécu ici, il y a vingt ans.",
+  "Sacha ne retire jamais son bonnet. Jamais. Même à la piscine, paraît-il.",
+  "Madame Colette a souri hier. Trois témoins. On attend encore la photo.",
+  "La friperie a reçu un carton de robes des années 2000. Des pépites !",
+  "Un inconnu laisse des croquis signés « C. L. » dans la boîte aux lettres de l'agence…",
 ];
 
 function renderCafe(view) {

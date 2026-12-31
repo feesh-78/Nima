@@ -10,13 +10,15 @@
    - own_style  { style }                : posséder une tenue de ce style
    - deliver    {}                       : livrer une commande à l'atelier
    - rank       { rank }                 : atteindre un grade
+   - talk       { who }                  : parler à un habitant, en ville ou en
+                                           entrant dans le lieu où il travaille
    ======================================================================= */
 
 export function currentStep(save, story) {
   return story.steps[save.story.step] || null;
 }
 
-/* event : { type, ... } ; ctx : { save, outfits, rankId } */
+/* event : { type, ... } ; ctx : { save, outfits, rankId, homes: { personnage: lieu } } */
 export function goalMet(goal, event, ctx) {
   switch (goal.type) {
     case "visit":
@@ -27,6 +29,9 @@ export function goalMet(goal, event, ctx) {
       return event?.type === "mission" && event.mission === goal.mission && event.stars >= (goal.minStars || 1);
     case "deliver":
       return event?.type === "deliver";
+    case "talk":
+      return (event?.type === "talk" && event.who === goal.who) ||
+        (event?.type === "visit" && !!ctx.homes && ctx.homes[goal.who] === event.place);
     case "own_style":
       return ctx.outfits.some((o) => ctx.save.wardrobe.includes(o.id) && o.tags.includes(goal.style));
     case "rank":
