@@ -204,6 +204,10 @@ export class CityScene extends Phaser.Scene {
   /* state : { rankId, target (id du lieu de l'objectif en cours ou null) } */
   refresh(state) {
     this.state = { ...this.state, ...state };
+    // trésors du jour : de simples gemmes posées au sol
+    this.gems?.forEach((g) => g.destroy());
+    this.gems = (this.state.pickups || []).map((pk) =>
+      this.add.text(pk.x, pk.y, pk.kind === "sparkle" ? "💎" : "🪙", { fontSize: "34px", padding: { x: 4, y: 6 } }).setOrigin(0.5).setDepth(pk.y));
     for (const { place, img, label, marker, pill } of this.placeViews.values()) {
       const locked = this.state.rankId < (place.minRank || 1);
       img.setTint(locked ? 0x9a86b8 : 0xffffff).setAlpha(locked ? 0.9 : 1);
@@ -277,7 +281,30 @@ export class CityScene extends Phaser.Scene {
     this.bridge.onMove?.({ x: Math.round(this.player.x), y: Math.round(this.player.y) });
     const place = this.pendingPlace;
     this.pendingPlace = null;
-    if (place) this.bridge.onEnter?.(place);
+    if (place) {
+      this.bridge.onEnter?.(place);
+      return;
+    }
+    this.lookAround();
+  }
+
+  /* Ville de secours : en arrivant quelque part, on découvre le monument voisin et on ramasse
+     les trésors tout proches, pour que l'histoire ne soit jamais bloquée sans la 3D. */
+  lookAround() {
+    const { x, y } = this.player;
+    for (const l of this.city.landmarks || []) {
+      const radius = Math.max(l.width || 200, 200) * 0.5 + 170;
+      if (Math.hypot(x - l.x, y - (l.y - 60)) < radius) {
+        this.bridge.onNear?.(l);
+        break;
+      }
+    }
+    for (const pk of this.state.pickups || []) {
+      if (!pk.taken && Math.hypot(x - pk.x, y - pk.y) < 90) {
+        pk.taken = true;
+        this.bridge.onPickup?.(pk);
+      }
+    }
   }
 
   update(time, delta) {

@@ -95,8 +95,10 @@ test("histoire : toutes les références existent", () => {
     if (g.type === "rank") assert.ok(career.ranks.some((r) => r.id === g.rank));
     if (g.type === "talk") assert.ok(read("friends.json").people[g.who], `${step.id} : habitant ${g.who}`);
     if (g.type === "reach") assert.ok(city.landmarks.some((l) => l.id === g.landmark), `${step.id} : monument ${g.landmark}`);
+    if (g.type === "found") assert.ok(g.count > 0 && g.count <= city.landmarks.length, `${step.id} : pas assez de lieux dans la ville`);
+    for (const id of step.reward?.outfits || []) assert.ok(read("outfits.json").outfits.some((o) => o.id === id && o.gift), `${step.id} : tenue offerte ${id}`);
     if (g.type === "pickups") assert.ok(g.count > 0 && g.count <= 28, `${step.id} : on doit pouvoir les ramasser en une journée`);
-    assert.ok(["visit", "minigame", "mission", "own_style", "deliver", "rank", "talk", "reach", "beauty", "pickups"].includes(g.type), `${step.id} : type d'objectif inconnu`);
+    assert.ok(["visit", "minigame", "mission", "own_style", "deliver", "rank", "talk", "reach", "beauty", "pickups", "brand", "found"].includes(g.type), `${step.id} : type d'objectif inconnu`);
     assert.ok(story.chapters.some((c) => c.id === step.chapter), `${step.id} : chapitre inconnu`);
     for (const key of ["intro", "outro"]) {
       if (step[key]) assert.ok(story.dialogues[step[key]], `${step.id} : dialogue ${step[key]}`);
@@ -278,4 +280,55 @@ test("histoire, chapitre 4 : aller à un monument, relooking, trésors comptés 
   assert.ok(ch4.length >= 10);
   for (const s of ch4) assert.ok(story.dialogues[s.outro]?.length >= 3, `${s.id} : dialogue ${s.outro}`);
   assert.ok(story.chapters.some((c) => c.id === 4));
+});
+
+test("chapitre 5 : la marque (nom nettoyé, choix valides), objectifs et tenues offertes", async () => {
+  const { cleanBrandName, makeBrand, isValidBrand, suggestions, setBrand, brandColor, MAX_BRAND_NAME } = await import("../js/systems/brand.js");
+  const { goalMet, fillBrand } = await import("../js/systems/story.js");
+  const { createNewSave, validateSave, migrateSave, applyReward, SAVE_VERSION } = await import("../js/systems/save-format.js");
+  const { discover } = await import("../js/systems/explore.js");
+  const cfg = read("brand.json");
+  assert.ok(cfg.emblems.length >= 6 && cfg.colors.length >= 6);
+  for (const c of cfg.colors) assert.match(c.hex, /^#[0-9a-f]{6}$/i);
+  // le nom : pas de balises ni de signes bizarres, longueur limitée, jamais vide
+  assert.equal(cleanBrandName("  Maison   <b>Nima</b> "), "Maison bNimab");
+  assert.equal(cleanBrandName("L'Atelier d'Élodie & Co."), "L'Atelier d'Élodie".slice(0, MAX_BRAND_NAME));
+  assert.ok(cleanBrandName("x".repeat(60)).length <= MAX_BRAND_NAME);
+  assert.equal(makeBrand(cfg, { name: "   ", emblem: "❌", color: "fluo" }, "Nima").name, "Maison Nima");
+  assert.deepEqual(suggestions(cfg, "Nima").slice(0, 2), ["Maison Nima", "Nima Paris"]);
+  const brand = makeBrand(cfg, { name: "Nini Couture", emblem: cfg.emblems[2], color: cfg.colors[1].id }, "Nima");
+  assert.ok(isValidBrand(brand, cfg));
+  assert.ok(isValidBrand(makeBrand(cfg, {}, "Nima"), cfg));
+  assert.equal(brandColor(brand, cfg), cfg.colors[1].hex);
+  // sauvegarde
+  let save = createNewSave({ name: "Nima" });
+  assert.equal(save.brand, null);
+  const ctx = () => ({ save, outfits: [], rankId: 1, homes: {} });
+  assert.ok(!goalMet({ type: "brand" }, { type: "state" }, ctx()));
+  save = setBrand(save, brand);
+  assert.ok(goalMet({ type: "brand" }, { type: "state" }, ctx()));
+  assert.deepEqual(validateSave(save), []);
+  const v7 = { ...createNewSave({ name: "Nima" }), version: 7 };
+  delete v7.brand;
+  assert.equal(migrateSave(v7).version, SAVE_VERSION);
+  assert.equal(migrateSave(v7).brand, null);
+  // lieux découverts
+  assert.ok(!goalMet({ type: "found", count: 2 }, { type: "state" }, ctx()));
+  save = discover(discover(save, "phare"), "musee");
+  assert.ok(goalMet({ type: "found", count: 2 }, { type: "state" }, ctx()));
+  // {brand} dans les dialogues
+  assert.equal(fillBrand([{ who: "nima", text: "Voici {brand} !" }, { who: "ines", text: "Oh." }], "Nini Couture")[0].text, "Voici Nini Couture !");
+  // tenues offertes : elles rejoignent le dressing une seule fois, et ne sont vendues nulle part
+  const gifts = read("outfits.json").outfits.filter((o) => o.gift);
+  assert.equal(gifts.length, 2);
+  for (const o of gifts) assert.ok(!o.shop && o.look && o.image, `${o.id} : tenue offerte mal décrite`);
+  const reward = story.steps.find((s) => s.id === "m-lancement").reward;
+  save = applyReward(save, reward);
+  assert.ok(gifts.every((o) => save.wardrobe.includes(o.id)));
+  const again = applyReward(save, reward);
+  assert.equal(again.wardrobe.length, save.wardrobe.length);
+  // le chapitre 5 : un dialogue par étape
+  const ch5 = story.steps.filter((s) => s.chapter === 5);
+  assert.ok(ch5.length >= 10);
+  for (const s of ch5) assert.ok(story.dialogues[s.outro]?.length >= 3, `${s.id} : dialogue ${s.outro}`);
 });

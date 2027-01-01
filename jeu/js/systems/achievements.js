@@ -14,6 +14,7 @@
    - pickups    : trésors ramassés en tout
    - beauty     : éléments du look changés au salon
    - furniture  : meubles possédés
+   - brand      : 1 si la marque est créée
    - coins      : pièces en poche
    ======================================================================= */
 
@@ -45,6 +46,8 @@ export function valueOf(check, save, ctx) {
       return changes(currentBeauty(save, ctx.beauty), ctx.beauty);
     case "furniture":
       return save.home?.owned?.length || 0;
+    case "brand":
+      return save.brand ? 1 : 0;
     case "coins":
       return save.wallet.coins;
     default:

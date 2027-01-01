@@ -4,7 +4,8 @@
     "decontracte": "décontracté", "rock": "rock", "preppy": "preppy", "chic": "chic",
     "classe": "classe", "soiree": "soirée"
   },
-  "colorNames": { "rose": "rose", "rouge": "rouge", "vert": "vert", "noir": "noir", "blanc": "blanc", "beige": "beige", "lilas": "lilas", "bleu": "bleu", "creme": "crème" },
+  "colorNames": { "rose": "rose", "rouge": "rouge", "vert": "vert", "noir": "noir", "blanc": "blanc", "beige": "beige", "lilas": "lilas", "bleu": "bleu", "creme": "crème",
+    "or": "doré" },
   "missions": [
     { "id": "premier-jour", "story": true, "title": "Premier jour à l'agence", "client": "colette", "emoji": "💼",
       "brief": "Pour ton premier jour, je veux une allure impeccable : une tenue classe, s'il te plaît.",

@@ -13,6 +13,7 @@ import { showError, toast } from "./toast.js";
 import { showModal } from "./overlays.js";
 import { cloudSync } from "./cloud-sync.js";
 import { showPlan } from "./plan.js";
+import { brandBadge } from "./brand.js";
 import { homePlace } from "./places/home.js";
 import { shopPlace } from "./places/shop.js";
 import { agencyPlace } from "./places/agency.js";
@@ -93,6 +94,7 @@ async function showObjectives() {
     title: chapter.title,
     html: `
       <p class="modal-sub">${rank.title} · ⭐ ${game.save.xp}${next ? ` (prochain grade à ${next.xp})` : ""}</p>
+      ${game.save.brand ? `<p class="brand-line">${brandBadge(game.save.brand, game.content.brand)}</p>` : ""}
       <ul class="objective-list">${rows}</ul>
       ${finished ? "<p>Chapitre terminé ! La suite de l'histoire arrive bientôt. 💕</p>" : ""}`,
     buttons: [{ label: "Fermer", value: true, primary: true }],

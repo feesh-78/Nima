@@ -16,6 +16,8 @@
    - beauty     {}                       : valider un nouveau look au salon
    - pickups    { count }                : ramasser des trésors en ville (comptés
                                            depuis le début de l'étape)
+   - brand      {}                       : avoir créé sa marque
+   - found      { count }                : avoir découvert ce nombre de lieux de la ville
    ======================================================================= */
 
 export function currentStep(save, story) {
@@ -42,6 +44,10 @@ export function goalMet(goal, event, ctx) {
       return event?.type === "beauty";
     case "pickups":
       return pickupsSince(ctx.save) >= goal.count;
+    case "brand":
+      return !!ctx.save.brand;
+    case "found":
+      return (ctx.save.explore?.found?.length || 0) >= goal.count;
     case "own_style":
       return ctx.outfits.some((o) => ctx.save.wardrobe.includes(o.id) && o.tags.includes(goal.style));
     case "rank":
@@ -75,4 +81,9 @@ export function markIntroSeen(save) {
 /* Remplace {name} par le prénom de la joueuse. */
 export function fillName(text, name) {
   return text.replaceAll("{name}", name);
+}
+
+/* Remplace {brand} par le nom de sa marque dans les répliques d'un dialogue. */
+export function fillBrand(lines, brandName) {
+  return lines.map((l) => (l.text?.includes("{brand}") ? { ...l, text: l.text.replaceAll("{brand}", brandName) } : l));
 }
