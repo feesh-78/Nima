@@ -404,17 +404,48 @@ Mission de l'agent, dans l'ordre :
         (`gift` dans `outfits.json`, jamais en boutique) sont offertes à la fin du chapitre.
         Recettes de recoloration dans `tools/recolor-variants.json`.
       - Sauvegarde en version 8 (`brand`).
+- [x] **v1.7.0 : l'immobilier, façon mini Sims.**
+      - Quatre résidences en ville où l'on entre (`res-lilas`, `res-voiles`, `tour-azur`, `villa` dans
+        `tools/build-city.py`, modèles 3D `residence()` dans `buildings3d.js`), 10 logements à acheter.
+      - Contenu dans `data/estate.json` (résidences, logements, 12 locataires), règles dans
+        `js/systems/estate.js`, écrans dans `js/ui/places/estate.js`, menu ☰ → « Mes biens ».
+      - Un logement acheté est livré vide ; on le décore avec l'éditeur de l'appartement
+        (`openDeco` accepte maintenant une autre pièce : taille, catalogue, lecture et écriture).
+        Chaque meuble posé donne des points de confort, d'où 0 à 3 étoiles.
+      - Pour louer : un lit posé et au moins 1 étoile. Trois candidats par jour, chacun avec un
+        souhait (un meuble) : souhait comblé = loyer +20 %. Premier loyer versé à la signature,
+        puis un loyer par jour réel (accumulé sur 3 jours au plus). À la fin du bail le locataire
+        part avec un mot et des paillettes ; le logement et ses meubles restent : rien n'est perdu.
+      - 7 nouveaux succès (`estates`, `tenants`, `rent`). Sauvegarde en version 9 (`estate`).
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
         écran d'accueil → « Retrouver ma partie avec un code ». Pas de compte ni de mot de passe.
         Entre deux téléphones, on garde la partie dont le dernier vrai changement (`changedAt`)
         est le plus récent ; hors connexion rien ne bloque, l'envoi se fait plus tard.
-      - Reste : créer le projet Supabase, y exécuter `docs/supabase-nini-city.sql`, puis
-        remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique (« anon »,
-        jamais la clé « service_role »). Tant que ce fichier est vide, la fonction est invisible.
-      - Vérifié seulement avec un faux serveur local, pas encore avec le vrai Supabase. : à faire avec le commanditaire, il
-      faut l'URL du projet et la clé publique.
+      - Sécurité (janvier 2027) : `docs/supabase-nini-city.sql` isole chaque partie par RLS
+        (sécurité au niveau des lignes). Une requête ne voit que la ligne dont l'empreinte
+        correspond au code secret fourni ; sans code, la table paraît vide. Les deux fonctions
+        `nini_save` / `nini_load` s'exécutent avec les droits du jeu (`security invoker`) et
+        ne contournent donc pas ces règles. Supprimer une ligne est interdit.
+      - Sauvegardes locales : « Retrouver ma partie » demande confirmation s'il y a déjà une
+        partie sur le téléphone, la met en copie de secours, l'envoie en ligne sous son propre
+        code et garde ce code noté (menu ☰ → Sauvegarde en ligne). Retaper son propre code ne
+        fait jamais revenir la partie en arrière.
+      - Tests : `tools/cloud-local/start.sh` monte une « mini Supabase » locale (PostgreSQL +
+        PostgREST, le moteur d'API de Supabase). Avec les variables qu'il affiche, `npm test`
+        lance en plus `tests/cloud-live.test.js` (envoi, restauration, isolation par l'API) et
+        `tests/cloud-rls.test.js` (règles RLS dans la base) ; `tools/cloud-local/e2e-cloud.cjs`
+        rejoue le tout dans le jeu avec trois téléphones simulés. Sans ces variables, ces
+        tests sont passés et le reste tourne comme avant.
+      - Projet Supabase « Nima » créé (gratuit, région Paris) après mise en pause de l'ancien
+        projet `mywishlist`, avec l'accord du commanditaire. `docs/supabase-nini-city.sql` y est
+        installé. Vérifié sur le vrai projet : règles RLS dans la base, puis envoi, restauration
+        et isolation par l'API avec la clé publique, et accès depuis le site du jeu (CORS).
+        L'avis de sécurité de Supabase ne signale rien.
+      - Reste : remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique
+        (jamais une clé secrète), puis publier. Tant que ce fichier est vide, la fonction est
+        invisible dans le jeu.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
 
 Idées pour la suite (non commencées) : chapitre 2 de l'histoire, Palais des Défilés

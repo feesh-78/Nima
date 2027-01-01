@@ -1214,12 +1214,115 @@ export function drawBuilding(b, { x, z, w, d, h, style, tint }) {
   }
 }
 
+/* ---------- Résidences où l'on achète des logements : un même plan, quatre allures ---------- */
+
+/* o : { floors, floorH, cols, base, wall, trim, accent, door, glass (couleurs des baies vitrées, sinon
+   fenêtres en arche), balcony, roof: "mansard" | "flat" | "tower" | "villa" } */
+function residence(b, W, D, o) {
+  const lights = [];
+  const zf = -0.16;
+  const d = D - 0.16;
+  const zc = zf - d / 2;
+  const hf = o.floorH || 0.58;
+  const top = hf * o.floors + 0.1;
+  const cols = o.cols || 3;
+  b.box(W + 0.04, 0.1, d + 0.04, o.base, 0, 0.05, zc);
+  b.box(W, top, d, o.wall, 0, top / 2, zc);
+  for (let f = 1; f < o.floors; f++) b.box(W + 0.05, 0.04, d + 0.05, o.trim, 0, f * hf + 0.1, zc);
+  b.box(W + 0.1, 0.08, d + 0.1, o.trim, 0, top + 0.04, zc);
+  const cw = W / cols;
+  const mid = (cols - 1) / 2;
+  for (let f = 0; f < o.floors; f++) {
+    for (let i = 0; i < cols; i++) {
+      if (f === 0 && Math.abs(i - mid) < 0.6) continue; // place de la porte
+      const x = -W / 2 + (i + 0.5) * cw;
+      const y = f * hf + 0.1;
+      const lit = (f * 5 + i * 3) % 7 !== 0;
+      if (o.glass) {
+        b.box(cw - 0.07, hf - 0.14, 0.02, lit ? o.glass[(f + i) % o.glass.length] : "#3a4580", x, y + hf / 2, zf + 0.012, { glow: true });
+      } else {
+        b.archWindow(Math.min(0.26, cw - 0.14), 0.34, lit ? WARM : "#ffd3ea", o.trim, x, y + 0.12, zf + 0.02);
+      }
+      if (o.balcony && f > 0) {
+        b.box(cw - 0.08, 0.03, 0.13, o.trim, x, y + 0.05, zf + 0.07);
+        b.box(cw - 0.08, 0.09, 0.015, o.accent, x, y + 0.11, zf + 0.13);
+      }
+    }
+    // fenêtres sur les côtés
+    for (const side of [-1, 1]) b.box(0.02, hf * 0.45, d * 0.4, o.glass ? o.glass[f % o.glass.length] : WARM, side * (W / 2 + 0.006), f * hf + 0.1 + hf / 2, zc, { glow: true });
+  }
+  // porte, et son auvent
+  b.shape(archShape(0.36, 0.56), 0.06, o.trim, 0, 0.08, zf + 0.01);
+  b.shape(archShape(0.28, 0.5), 0.06, o.door, 0, 0.08, zf + 0.03);
+  b.sphere(0.018, GOLD, 0.08, 0.28, zf + 0.07, { seg: 5, rings: 3 });
+  b.box(0.5, 0.04, 0.2, o.accent, 0, 0.68, zf + 0.09);
+  b.box(0.42, 0.04, 0.14, o.trim, 0, 0.06, zf + 0.07);
+  for (const side of [-1, 1]) {
+    bush(b, side * 0.36, 0, zf + 0.09, 0.9);
+    lantern(b, side * 0.26, 0.46, zf, lights);
+  }
+  // panneau « à vendre » : une clé dorée sur un panneau lumineux
+  const sx = Math.min(W / 2 - 0.2, 0.75);
+  b.box(0.025, 0.46, 0.025, WHITE, sx, 0.23, zf + 0.2);
+  b.box(0.3, 0.22, 0.03, o.accent, sx, 0.55, zf + 0.2, { glow: true });
+  b.cyl(0.05, 0.05, 0.02, GOLD, sx - 0.06, 0.55, zf + 0.225, { rx: PI / 2, seg: 10 });
+  b.box(0.13, 0.025, 0.02, GOLD, sx + 0.035, 0.55, zf + 0.225);
+  b.box(0.025, 0.05, 0.02, GOLD, sx + 0.08, 0.525, zf + 0.225);
+  lights.push({ x: sx, y: 0.55, z: zf + 0.3, color: 0xffe38a, size: 0.6, opacity: 0.45 });
+
+  let height = top + 0.3;
+  if (o.roof === "mansard") {
+    b.frustum(W + 0.08, d + 0.08, W - 0.26, d - 0.26, 0.4, o.accent, 0, top + 0.08, zc);
+    parapet(b, W - 0.26, d - 0.26, top + 0.5, zc, o.trim, 0.07, 0.03);
+    b.box(0.4, 0.36, 0.2, o.trim, 0, top + 0.28, zc + d / 2 - 0.06);
+    b.shape(heartShape(0.22), 0.04, o.door, 0, top + 0.34, zc + d / 2 + 0.05, { glow: true });
+    plant(b, -W / 2 + 0.4, top + 0.5, zc, 1.1, o.trim);
+    height = top + 0.9;
+  } else if (o.roof === "flat") {
+    parapet(b, W, d, top + 0.08, zc, o.trim, 0.09, 0.04);
+    // terrasse : parasol, transat, palmier en pot
+    b.cyl(0.012, 0.012, 0.4, WHITE, -W / 4, top + 0.28, zc, { seg: 5 });
+    b.cone(0.26, 0.12, o.accent, -W / 4, top + 0.52, zc, { seg: 10 });
+    b.box(0.18, 0.03, 0.36, o.door, -W / 4 + 0.3, top + 0.14, zc + 0.04, { rx: -0.3 });
+    plant(b, W / 4, top + 0.08, zc - 0.05, 1.4, o.trim);
+    bulbs(b, -W / 2 + 0.1, W / 2 - 0.1, top + 0.3, zc + d / 2 - 0.05, 9, ["#fff3b8", o.accent]);
+    height = top + 0.8;
+  } else if (o.roof === "tower") {
+    b.box(W - 0.3, 0.5, d - 0.2, o.wall, 0, top + 0.33, zc);
+    b.box(W - 0.36, 0.34, 0.02, o.glass[0], 0, top + 0.33, zc + (d - 0.2) / 2 + 0.01, { glow: true });
+    b.box(W - 0.24, 0.05, d - 0.14, o.trim, 0, top + 0.6, zc);
+    b.box(W + 0.12, 0.03, 0.03, o.accent, 0, top + 0.1, zf + 0.02, { glow: true });
+    b.cyl(0.015, 0.03, 0.7, o.trim, 0, top + 0.97, zc, { seg: 6 });
+    b.sphere(0.05, o.accent, 0, top + 1.34, zc, { seg: 8, rings: 5, glow: true });
+    lights.push({ x: 0, y: top + 1.34, z: zc, color: 0x7af3ff, size: 1, opacity: 0.7 });
+    height = top + 1.5;
+  } else { // villa : toit de tuiles, cheminée, et une aile basse avec piscine sur la terrasse
+    b.frustum(W + 0.14, d + 0.14, W * 0.45, d * 0.3, 0.42, o.accent, 0, top + 0.08, zc);
+    b.box(0.14, 0.34, 0.14, o.trim, W / 4, top + 0.42, zc - 0.1);
+    const wx = -W / 2 - 0.02;
+    const ww = 0.62;
+    b.box(ww, hf + 0.1, d * 0.7, o.wall, wx - ww / 2, (hf + 0.1) / 2, zc + d * 0.15);
+    b.box(ww + 0.06, 0.05, d * 0.7 + 0.06, o.trim, wx - ww / 2, hf + 0.12, zc + d * 0.15);
+    b.box(ww - 0.16, 0.03, d * 0.7 - 0.2, "#6fe3ff", wx - ww / 2, hf + 0.16, zc + d * 0.15, { glow: true });
+    b.archWindow(0.24, 0.32, WARM, o.trim, wx - ww / 2, 0.2, zf + d * 0.15 - d * 0.2 + 0.36);
+    lights.push({ x: wx - ww / 2, y: hf + 0.3, z: zc + d * 0.15, color: 0x6fe3ff, size: 0.9, opacity: 0.4 });
+    height = top + 0.7;
+  }
+  return { height, lights };
+}
+
+const resLilas = (b, W, D) => residence(b, W, D, { floors: 3, cols: 3, base: "#b592d6", wall: "#e2cdf7", trim: "#fff5fd", accent: "#a77be8", door: "#ff8cc6", balcony: true, roof: "mansard" });
+const resVoiles = (b, W, D) => residence(b, W, D, { floors: 3, cols: 4, floorH: 0.56, base: "#8fc7dd", wall: "#fdfaf2", trim: "#ffffff", accent: "#3fb6d9", door: "#ff9f6b", balcony: true, roof: "flat" });
+const tourAzur = (b, W, D) => residence(b, W, D, { floors: 6, cols: 4, floorH: 0.5, base: "#2f3a7a", wall: "#4f68c4", trim: "#e6f0ff", accent: "#7af3ff", door: "#9fd0ff", glass: ["#9fd0ff", "#8fe3f0", "#b8c6ff"], roof: "tower" });
+const villa = (b, W, D) => residence(b, W, D, { floors: 2, cols: 4, floorH: 0.62, base: "#e0b79a", wall: "#fff3e0", trim: "#ffffff", accent: "#e8795a", door: "#ff6fa8", balcony: true, roof: "villa" });
+
 /* ---------- Catalogue ---------- */
 
 const MODELS = {
   boutique, cafe, agence, studio, luxe, atelier, appart, friperie, defile, salon, fontaine, palmier, banc,
   observatoire, universite, "tour-miroir": tourMiroir, musee, cinema, theatre, marche, carrousel, kiosque, lac,
   "grande-roue": grandeRoue, marina, phare,
+  "res-lilas": resLilas, "res-voiles": resVoiles, "tour-azur": tourAzur, villa,
 };
 
 export function hasModel(id) {

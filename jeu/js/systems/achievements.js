@@ -16,6 +16,9 @@
    - furniture  : meubles possédés
    - brand      : 1 si la marque est créée
    - coins      : pièces en poche
+   - estates    : logements achetés
+   - tenants    : locataires logés (partis ou encore là)
+   - rent       : loyers encaissés en tout
    ======================================================================= */
 
 import { levelFor, affinity } from "./friends.js";
@@ -50,6 +53,12 @@ export function valueOf(check, save, ctx) {
       return save.brand ? 1 : 0;
     case "coins":
       return save.wallet.coins;
+    case "estates":
+      return Object.keys(save.estate?.units || {}).length;
+    case "tenants":
+      return (save.estate?.tenants || 0) + Object.values(save.estate?.units || {}).filter((u) => u.tenant).length;
+    case "rent":
+      return save.estate?.rent || 0;
     default:
       return 0;
   }

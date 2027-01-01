@@ -10,9 +10,15 @@ import { toast } from "../toast.js";
 const CELL_H = 0.8; // hauteur d'une case par rapport à sa largeur (vue légèrement plongeante)
 const WALL_H = 1.5; // hauteur du mur, en largeurs de case
 
-export function openDeco(view, onBack) {
-  const cfg = game.content.home;
-  let home = homeSys.isValidHome(game.save.home, cfg) ? game.save.home : homeSys.createHome(cfg);
+/* options (pour décorer un autre logement que « chez toi », voir places/estate.js) :
+     cfg    : réglages de la pièce (taille, catalogue)
+     read   : () => déco enregistrée ; write : (déco) => l'enregistre
+     title  : titre de l'écran ; status : (déco) => texte affiché au-dessus de la pièce */
+export function openDeco(view, onBack, options = {}) {
+  const cfg = options.cfg || game.content.home;
+  const read = options.read || (() => game.save.home);
+  const write = options.write || ((next) => game.update((s) => ({ ...s, home: next })));
+  let home = homeSys.isValidHome(read(), cfg) ? read() : homeSys.createHome(cfg);
   let selected = -1;
   let tab = "stock";
   let drag = null;
@@ -20,16 +26,18 @@ export function openDeco(view, onBack) {
   const def = (id) => homeSys.furnitureDef(cfg, id);
   const commit = (next) => {
     home = next;
-    game.update((s) => ({ ...s, home }));
+    write(home);
+    renderStatus();
   };
 
-  view.setTitle("🛋️ Ma déco");
+  view.setTitle(options.title || "🛋️ Ma déco");
   view.setBack(onBack);
   view.body.classList.remove("place-body--scroll");
   const root = document.createElement("div");
   root.className = "game-root deco";
   view.body.replaceChildren(root);
   root.innerHTML = `
+    <div class="deco-status" id="deco-status" hidden></div>
     <div class="fit-area"><div class="room" id="room"></div></div>
     <div class="deco-tools" id="deco-tools"></div>
     <div class="deco-tabs">
@@ -42,6 +50,12 @@ export function openDeco(view, onBack) {
   const room = root.querySelector("#room");
   const tools = root.querySelector("#deco-tools");
   const tray = root.querySelector("#deco-tray");
+  const statusEl = root.querySelector("#deco-status");
+  function renderStatus() {
+    if (!options.status) return;
+    statusEl.hidden = false;
+    statusEl.innerHTML = options.status(home);
+  }
   const { cols, rows } = cfg.room;
   const totalH = WALL_H + rows * CELL_H; // hauteur de la pièce, en largeurs de case
   room.style.aspectRatio = `${cols} / ${totalH}`;
@@ -261,6 +275,7 @@ export function openDeco(view, onBack) {
     }
   });
 
-  if (!homeSys.isValidHome(game.save.home, cfg)) commit(home);
+  if (!homeSys.isValidHome(read(), cfg)) commit(home);
+  renderStatus();
   renderAll();
 }

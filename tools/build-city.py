@@ -89,11 +89,17 @@ places = [
     {"id": "friperie", "name": "Vintage Mania", "emoji": "🕶️", "c": 4, "r": 4, "width": 230, "minRank": 1},
     # la ville 2D de secours n'a pas d'image du salon : elle réutilise celle de la boutique
     {"id": "salon", "name": "Salon Bulle", "emoji": "💇‍♀️", "c": 6, "r": 2, "width": 250, "minRank": 1, "sprite": "assets/city/boutique.webp"},
+    # résidences où l'on achète des logements (data/estate.json) ; en 2D elles reprennent l'image de l'immeuble « Chez toi »
+    {"id": "res-lilas", "name": "Résidence des Lilas", "emoji": "🏢", "c": 1, "r": 4, "width": 260, "minRank": 1, "sprite": "assets/city/appart.webp"},
+    {"id": "res-voiles", "name": "Les Voiles", "emoji": "🏢", "c": 2, "r": 7, "width": 290, "minRank": 1, "sprite": "assets/city/appart.webp"},
+    {"id": "tour-azur", "name": "Tour Azur", "emoji": "🏢", "c": 6, "r": 1, "width": 240, "minRank": 1, "sprite": "assets/city/appart.webp"},
+    {"id": "villa", "name": "Villa des Hauteurs", "emoji": "🏡", "c": 2, "r": 1, "width": 300, "minRank": 1, "sprite": "assets/city/appart.webp"},
 ]
 for p in places:
     p.setdefault("sprite", f"assets/city/{p['id']}.webp")
     p["x"], p["y"] = mid_x(p["c"]), door_y(p["r"])
 place_blocks = {(p["c"], p["r"]) for p in places}
+estate_blocks = {(p["c"], p["r"]) for p in places if p["id"] in ("res-lilas", "res-voiles", "tour-azur", "villa")}
 
 # ---------- monuments à découvrir en se promenant ----------
 # solid = on ne passe pas à travers ; text = ce que l'on apprend en le découvrant
@@ -173,7 +179,14 @@ def row_of_buildings(x0, x1, y, district, count=3, tall=None):
 
 for r in range(1, ROWS):
     for c in range(COLS):
-        if in_park(c, r) or (c, r) in place_blocks or (c, r) in landmark_blocks:
+        if in_park(c, r) or (c, r) in landmark_blocks or ((c, r) in place_blocks and (c, r) not in estate_blocks):
+            continue
+        if (c, r) in estate_blocks:
+            # une résidence a remplacé les immeubles de ce pâté de maisons : on tire quand même
+            # les mêmes nombres au hasard, pour que le reste de la ville ne change pas
+            n = len(buildings)
+            row_of_buildings(bx(c), bx(c) + BW, by(r) + BH - 22, district_of(bx(c) + 10, by(r) + 10))
+            del buildings[n:]
             continue
         row_of_buildings(bx(c), bx(c) + BW, by(r) + BH - 22, district_of(bx(c) + 10, by(r) + 10))
 # rangée du nord : le quartier d'affaires et ses tours

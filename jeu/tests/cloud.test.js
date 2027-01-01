@@ -81,10 +81,21 @@ test("réglages : éteinte tant que l'adresse et la clé ne sont pas renseignée
   assert.ok(!cfg.anonKey.startsWith("sb_secret_"), "clé secrète interdite dans le jeu");
 });
 
-test("le script de la base protège la table et n'ouvre que deux fonctions", () => {
+test("le script de la base isole chaque partie par RLS et n'ouvre que deux fonctions", () => {
   assert.match(sql, /enable row level security/);
-  assert.ok(!/create policy/i.test(sql), "aucun accès direct à la table");
+  // trois règles (lire, créer, mettre à jour), toutes liées au code de la requête ; aucune pour supprimer
+  const policies = sql.match(/create policy [\s\S]*?;/g) || [];
+  assert.equal(policies.length, 3);
+  for (const policy of policies) assert.match(policy, /code_hash = current_setting\('nini\.code_hash', true\)/);
+  assert.ok(!/for (delete|all)\b/i.test(sql), "aucune règle ne permet de supprimer");
+  assert.match(sql, /revoke all on table public\.nini_saves from public, anon, authenticated/);
+  assert.match(sql, /grant select, insert, update on table public\.nini_saves to anon, authenticated/);
+  // les fonctions s'exécutent avec les droits du jeu : elles ne contournent pas RLS
+  assert.equal((sql.match(/^security invoker$/gm) || []).length, 2);
+  assert.ok(!/^security definer$/m.test(sql), "aucune fonction ne contourne RLS");
+  assert.equal((sql.match(/^set search_path = ''$/gm) || []).length, 2);
   assert.match(sql, /grant execute on function public\.nini_save\(text, jsonb, bigint\) to anon/);
   assert.match(sql, /grant execute on function public\.nini_load\(text\) to anon/);
-  assert.equal((sql.match(/security definer/g) || []).length, 2);
+  // relançable sans rien perdre
+  assert.ok(!/drop table|truncate|delete from/i.test(sql), "le script ne supprime aucune partie");
 });

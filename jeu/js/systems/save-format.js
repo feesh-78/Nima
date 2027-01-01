@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -28,6 +28,8 @@ const MIGRATIONS = {
   6: (s) => ({ ...s, version: 7, beauty: {}, achievements: [], explore: { ...s.explore, total: s.explore?.picked?.length || 0 } }),
   // v7 → v8 : arrivée de la marque de la joueuse (chapitre 5).
   7: (s) => ({ ...s, version: 8, brand: null }),
+  // v8 → v9 : arrivée de l'immobilier (logements achetés, locataires, loyers).
+  8: (s) => ({ ...s, version: 9, estate: { units: {}, tenants: 0, rent: 0 } }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -53,6 +55,7 @@ function startingCareer() {
     beauty: {}, // coiffure et maquillage choisis au salon (vide = apparence d'origine)
     achievements: [], // succès déjà débloqués
     brand: null, // sa marque : { name, emblem, color } (créée au chapitre 5)
+    estate: { units: {}, tenants: 0, rent: 0 }, // immobilier : logements achetés, locataires, loyers (voir estate.js)
   };
 }
 
@@ -104,6 +107,7 @@ export function validateSave(save) {
   if (!save.beauty || typeof save.beauty !== "object") errors.push("look invalide");
   if (!Array.isArray(save.achievements)) errors.push("succès invalides");
   if (save.brand !== null && (typeof save.brand !== "object" || typeof save.brand.name !== "string")) errors.push("marque invalide");
+  if (!save.estate || typeof save.estate.units !== "object" || !save.estate.units) errors.push("immobilier invalide");
   return errors;
 }
 
