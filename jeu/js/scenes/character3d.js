@@ -57,6 +57,28 @@ function profile(ctrl) {
   };
 }
 
+/* Comme profile(), mais en courbe continue (Catmull-Rom) : pas de palier à chaque point.
+   Sert à la tête, où le moindre palier se voit sur la joue. */
+function smoothProfile(ctrl) {
+  const at = (i) => ctrl[Math.max(0, Math.min(ctrl.length - 1, i))];
+  return (y) => {
+    if (y <= ctrl[0][0]) return ctrl[0][1];
+    for (let i = 1; i < ctrl.length; i++) {
+      if (y <= ctrl[i][0]) {
+        const [y1, r1] = ctrl[i - 1];
+        const [y2, r2] = ctrl[i];
+        const t = (y - y1) / (y2 - y1);
+        const m1 = ((r2 - at(i - 2)[1]) / (y2 - at(i - 2)[0] || 1)) * (y2 - y1);
+        const m2 = ((at(i + 1)[1] - r1) / (at(i + 1)[0] - y1 || 1)) * (y2 - y1);
+        const t2 = t * t;
+        const t3 = t2 * t;
+        return Math.max(0, (2 * t3 - 3 * t2 + 1) * r1 + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * r2 + (t3 - t2) * m2);
+      }
+    }
+    return ctrl[ctrl.length - 1][1];
+  };
+}
+
 /* Tranche d'un profil entre deux hauteurs, épaissie de « off » (pour un vêtement par-dessus). */
 function slice(fn, y0, y1, off = 0, n = 9, closed = false) {
   const pts = [];
@@ -89,20 +111,183 @@ const SHIN = profile([[-0.2, 0.024], [-0.17, 0.026], [-0.11, 0.034], [-0.05, 0.0
 const FLARE = profile([[-0.245, 0.086], [-0.19, 0.066], [-0.12, 0.046], [-0.06, 0.04], [0, 0.042]]);
 const UPPER_ARM = profile([[-0.13, 0.021], [-0.1, 0.023], [-0.04, 0.026], [0, 0.027], [0.014, 0.016]]);
 const FOREARM = profile([[-0.12, 0.016], [-0.09, 0.018], [-0.03, 0.023], [0, 0.022]]);
-const HEAD = profile([[-0.128, 0.0], [-0.122, 0.03], [-0.105, 0.058], [-0.075, 0.084], [-0.04, 0.104], [0, 0.118], [0.04, 0.121], [0.08, 0.11], [0.108, 0.088], [0.124, 0.055], [0.132, 0.0]]);
+// visage de poupée : menton fin, joues qui s'affinent vers le bas, front large et bombé
+const HEAD_DOLL = smoothProfile([[-0.128, 0.0], [-0.124, 0.02], [-0.114, 0.036], [-0.098, 0.052], [-0.078, 0.068], [-0.054, 0.085], [-0.026, 0.102], [0.004, 0.114], [0.04, 0.12], [0.078, 0.112], [0.106, 0.09], [0.124, 0.055], [0.132, 0.0]]);
+// garçons : mâchoire plus large
+const HEAD_BOY = smoothProfile([[-0.128, 0.0], [-0.122, 0.03], [-0.105, 0.058], [-0.075, 0.084], [-0.04, 0.104], [0, 0.118], [0.04, 0.121], [0.08, 0.11], [0.108, 0.088], [0.124, 0.055], [0.132, 0.0]]);
+const headOf = (look) => (look.build === "m" ? HEAD_BOY : HEAD_DOLL);
 const HEAD_Z = 0.96; // tête un peu moins profonde que large
 const HC = [0, 0.125, 0.008]; // centre de la tête, depuis la base du cou
 
 /* ---------- Visage dessiné (yeux, sourcils, joues) ---------- */
+
+/* Œil de poupée mannequin, comme sur les illustrations : en amande, relevé vers la tempe,
+   paupière lourde et maquillée, gros trait d'eye-liner ailé, longs cils, sourcil fin et arqué.
+   Dessiné autour de (0, 0), coin extérieur vers +x. a, h : demi-largeur et demi-hauteur. */
+function dollEye(g, look, a, h, closed) {
+  const liner = "#160a0a";
+  const upper = () => g.bezierCurveTo(-a * 0.55, -h * 1.1, a * 0.3, -h * 1.5, a, -9);
+  const lower = () => g.bezierCurveTo(a * 0.55, h * 0.95, -a * 0.35, h * 0.9, -a, 7);
+  const eyeShape = () => {
+    g.beginPath();
+    g.moveTo(-a, 7);
+    upper();
+    lower();
+    g.closePath();
+  };
+  g.rotate(-0.12); // regard de chat : le coin extérieur remonte
+
+  // paupière maquillée : du bord des cils jusqu'au creux, puis un voile qui s'estompe vers le sourcil
+  const veil = g.createLinearGradient(0, -h * 2.5, 0, -h * 0.6);
+  veil.addColorStop(0, "rgba(255,255,255,0)");
+  veil.addColorStop(1, look.shadow);
+  g.fillStyle = veil;
+  g.globalAlpha = 0.55;
+  g.beginPath();
+  g.ellipse(a * 0.12, -h * 1.1, a * 1.12, h * 1.45, -0.12, 0, PI * 2);
+  g.fill();
+  g.globalAlpha = 1;
+  g.beginPath();
+  g.moveTo(-a, 7);
+  upper();
+  g.bezierCurveTo(a * 0.5, -h * 2.25, -a * 0.6, -h * 2.0, -a, 7);
+  g.closePath();
+  g.fillStyle = look.shadow;
+  g.globalAlpha = 0.88;
+  g.fill();
+  g.globalAlpha = 1;
+  // reflet nacré sur la paupière, et pli marqué
+  g.fillStyle = "rgba(255,255,255,0.55)";
+  g.beginPath();
+  g.ellipse(-a * 0.08, -h * 1.42, a * 0.34, h * 0.24, -0.25, 0, PI * 2);
+  g.fill();
+  g.strokeStyle = "rgba(70,30,30,0.5)";
+  g.lineWidth = 3;
+  g.lineCap = "round";
+  g.beginPath();
+  g.moveTo(-a * 0.82, -h * 0.9);
+  g.bezierCurveTo(-a * 0.45, -h * 2.02, a * 0.45, -h * 2.26, a * 0.98, -h * 0.98);
+  g.stroke();
+
+  if (closed) {
+    // paupière baissée : peau maquillée, et la ligne des cils en bas
+    eyeShape();
+    g.fillStyle = mixColor(look.skin, look.shadow, 0.6);
+    g.fill();
+    g.strokeStyle = liner;
+    g.lineCap = "round";
+    g.lineWidth = 9;
+    g.beginPath();
+    g.moveTo(a + 26, -30);
+    g.quadraticCurveTo(a + 10, -14, a, -9);
+    lower();
+    g.stroke();
+    g.lineWidth = 5;
+    for (const [x1, y1, x2, y2] of [[a * 0.8, h * 0.3, a * 1.16, h * 0.86], [a * 0.5, h * 0.66, a * 0.72, h * 1.3], [a * 0.16, h * 0.84, a * 0.28, h * 1.42]]) {
+      g.beginPath();
+      g.moveTo(x1, y1);
+      g.lineTo(x2, y2);
+      g.stroke();
+    }
+    g.rotate(0.12);
+    dollBrow(g, look, a, h);
+    return;
+  }
+  {
+    eyeShape();
+    g.fillStyle = "#fffaf6";
+    g.fill();
+    g.save();
+    eyeShape();
+    g.clip();
+    // iris : grand, en partie caché par la paupière (regard langoureux)
+    const ir = h * 1.24;
+    const iy = -h * 0.16;
+    const iris = g.createRadialGradient(2, iy + 7, 2, 2, iy, ir);
+    iris.addColorStop(0, mixColor(look.eyes, "#ffe0a8", 0.6));
+    iris.addColorStop(0.5, look.eyes);
+    iris.addColorStop(0.86, mixColor(look.eyes, "#000000", 0.5));
+    iris.addColorStop(1, "#1a0d08");
+    g.fillStyle = iris;
+    g.beginPath();
+    g.arc(2, iy, ir, 0, PI * 2);
+    g.fill();
+    g.fillStyle = "#120806";
+    g.beginPath();
+    g.arc(2, iy, ir * 0.4, 0, PI * 2);
+    g.fill();
+    // ombre portée de la paupière et des cils
+    const lid = g.createLinearGradient(0, -h * 1.5, 0, -h * 0.1);
+    lid.addColorStop(0, "rgba(30,8,14,0.72)");
+    lid.addColorStop(1, "rgba(30,8,14,0)");
+    g.fillStyle = lid;
+    g.fillRect(-a, -h * 1.6, a * 2, h * 1.5);
+    // reflets
+    g.fillStyle = "#ffffff";
+    g.beginPath();
+    g.arc(-ir * 0.34, iy - ir * 0.2, ir * 0.22, 0, PI * 2);
+    g.fill();
+    g.globalAlpha = 0.8;
+    g.beginPath();
+    g.arc(ir * 0.36, iy + ir * 0.4, ir * 0.11, 0, PI * 2);
+    g.fill();
+    g.globalAlpha = 1;
+    g.restore();
+  }
+
+  // eye-liner : trait épais qui s'élargit vers l'extérieur, terminé par une aile
+  g.fillStyle = liner;
+  g.beginPath();
+  g.moveTo(-a - 4, 9);
+  g.bezierCurveTo(-a * 0.55, -h * 1.18, a * 0.3, -h * 1.66, a + 6, -16);
+  g.quadraticCurveTo(a + 24, -26, a + 44, -46);
+  g.quadraticCurveTo(a + 22, -10, a - 2, -2);
+  g.bezierCurveTo(a * 0.32, -h * 1.26, -a * 0.5, -h * 0.9, -a - 4, 9);
+  g.closePath();
+  g.fill();
+  // cils : trois mèches épaisses à la base, effilées et recourbées vers la tempe
+  g.fillStyle = liner;
+  for (const [x, y, dx, dy, w] of [[a * 0.98, -h * 0.72, a * 0.44, -h * 0.98, 9], [a * 0.7, -h * 1.12, a * 0.36, -h * 0.98, 8.5], [a * 0.38, -h * 1.36, a * 0.26, -h * 0.86, 7.5]]) {
+    g.beginPath();
+    g.moveTo(x - w, y + 2);
+    g.quadraticCurveTo(x + dx * 0.25, y + dy * 0.75, x + dx, y + dy);
+    g.quadraticCurveTo(x + dx * 0.55, y + dy * 0.45, x + w, y + 4);
+    g.closePath();
+    g.fill();
+  }
+  // bord du bas, tout fin
+  g.strokeStyle = "rgba(40,14,12,0.8)";
+  g.lineCap = "round";
+  g.lineWidth = 3.5;
+  g.beginPath();
+  g.moveTo(a, -9);
+  lower();
+  g.stroke();
+
+  g.rotate(0.12);
+  dollBrow(g, look, a, h);
+}
+
+/* Sourcil fin, haut et arqué, effilé vers la tempe. Presque à l'horizontale : le regard reste doux. */
+function dollBrow(g, look, a, h) {
+  g.fillStyle = look.brows || mixColor(look.hair, "#140806", 0.5);
+  g.rotate(-0.02);
+  g.beginPath();
+  g.moveTo(-a * 0.95, -h * 2.72);
+  g.bezierCurveTo(-a * 0.35, -h * 3.2, a * 0.4, -h * 3.5, a * 1.3, -h * 2.62);
+  g.bezierCurveTo(a * 0.45, -h * 3.1, -a * 0.3, -h * 2.86, -a * 0.9, -h * 2.34);
+  g.closePath();
+  g.fill();
+}
 
 function faceTexture(look, closed = false) {
   const c = document.createElement("canvas");
   c.width = c.height = 512;
   const g = c.getContext("2d");
   const male = look.build === "m";
-  const ey = 232;
-  const a = male ? 44 : 62; // demi-largeur de l'œil
-  const h = male ? 22 : 40; // demi-hauteur
+  const ey = male ? 232 : 246;
+  const a = male ? 44 : 66; // demi-largeur de l'œil
+  const h = male ? 22 : 31; // demi-hauteur
   const liner = "#1a0d0c";
   const eyeShape = () => {
     g.beginPath();
@@ -112,17 +297,27 @@ function faceTexture(look, closed = false) {
     g.closePath();
   };
   for (const s of [-1, 1]) {
-    const ex = 256 + s * (male ? 86 : 94);
-    // joue rosée
-    const blush = g.createRadialGradient(ex + s * 14, ey + 82, 2, ex + s * 14, ey + 82, 50);
-    blush.addColorStop(0, "rgba(255,95,120,0.32)");
+    const ex = 256 + s * (male ? 86 : 98);
+    // pommette : un voile rosé en biais, plus discret qu'une joue ronde
+    g.save();
+    g.translate(ex + s * 26, ey + 76);
+    g.rotate(-s * 0.5);
+    g.scale(1.7, 0.75);
+    const blush = g.createRadialGradient(0, 0, 2, 0, 0, 44);
+    blush.addColorStop(0, male ? "rgba(255,95,120,0.2)" : "rgba(255,105,130,0.26)");
     blush.addColorStop(1, "rgba(255,95,120,0)");
     g.fillStyle = blush;
-    g.fillRect(ex - 70, ey + 30, 170, 110);
+    g.fillRect(-50, -50, 100, 100);
+    g.restore();
 
     g.save();
     g.translate(ex, ey);
     g.scale(s, 1);
+    if (!male) {
+      dollEye(g, look, a, h, closed);
+      g.restore();
+      continue;
+    }
     // fard à paupières, en dégradé jusqu'au sourcil
     if (!male) {
       const sh = g.createLinearGradient(0, -h - 34, 0, 4);
@@ -240,7 +435,7 @@ function faceTexture(look, closed = false) {
   g.fillStyle = "rgba(110,50,30,0.35)";
   for (const s of [-1, 1]) {
     g.beginPath();
-    g.ellipse(256 + s * 9, 326, 4.5, 3, 0, 0, PI * 2);
+    g.ellipse(256 + s * (male ? 9 : 7), male ? 326 : 336, male ? 4.5 : 3.6, male ? 3 : 2.4, 0, 0, PI * 2);
     g.fill();
   }
   // barbe
@@ -304,7 +499,7 @@ function faceTexture(look, closed = false) {
 }
 
 /* La surface du visage : épouse la forme de la tête, juste devant la peau. */
-function faceGeometry() {
+function faceGeometry(HEAD) {
   const nx = 22;
   const ny = 20;
   const span = 1.05; // demi-angle couvert, en radians
@@ -463,7 +658,7 @@ export class Character {
     this.group = new THREE.Group();
     this.group.scale.setScalar(size);
     sharedMaterial ??= characterMaterial();
-    sharedFaceGeometry ??= faceGeometry();
+    sharedFaceGeometry ??= { f: faceGeometry(HEAD_DOLL), m: faceGeometry(HEAD_BOY) };
     this.material = sharedMaterial;
     this.lookUp = lookUp; // au repos, lève le visage vers une caméra placée en hauteur
     this.heading = 0;
@@ -514,7 +709,7 @@ export class Character {
     this.look = L;
     for (const m of this.meshes) {
       m.parent.remove(m);
-      if (m.geometry !== sharedFaceGeometry) m.geometry.dispose();
+      if (m.geometry !== sharedFaceGeometry.f && m.geometry !== sharedFaceGeometry.m) m.geometry.dispose();
     }
     this.faceTextures?.forEach((t) => t.dispose());
     this.faceMaterial?.dispose();
@@ -712,18 +907,22 @@ export class Character {
 
     // --- tête, traits du visage en relief, coiffure
     part(r.head, (b) => {
+      const HEAD = headOf(L);
       const pts = [];
-      for (const y of [-0.128, -0.124, -0.115, -0.1, -0.08, -0.055, -0.03, 0, 0.03, 0.06, 0.085, 0.105, 0.12, 0.129, 0.132]) pts.push([HEAD(y), y]);
-      b.lathe(pts, skin, HC[0], HC[1], HC[2], { sz: HEAD_Z, seg: 22, gloss: 0.1 });
+      for (const y of [-0.128, -0.126, -0.122, -0.116, -0.108, -0.098, -0.086, -0.072, -0.058, -0.044, -0.03, -0.015, 0, 0.015, 0.03, 0.045, 0.06, 0.074, 0.087, 0.098, 0.108, 0.116, 0.122, 0.127, 0.13, 0.132]) pts.push([HEAD(y), y]);
+      b.lathe(pts, skin, HC[0], HC[1], HC[2], { sz: HEAD_Z, seg: 28, gloss: 0.1 });
       const front = (y) => HC[2] + HEAD(y) * HEAD_Z;
-      // nez
-      b.sphere(0.011, skin, 0, HC[1] - 0.034, front(-0.034) - 0.002, { sx: 0.9, sy: 0.8, sz: 0.75, seg: 8, rings: 6 });
+      // nez : tout petit chez les poupées
+      if (male) b.sphere(0.011, skin, 0, HC[1] - 0.034, front(-0.034) - 0.002, { sx: 0.9, sy: 0.8, sz: 0.75, seg: 8, rings: 6 });
+      else b.sphere(0.0085, skin, 0, HC[1] - 0.04, front(-0.04) - 0.002, { sx: 0.9, sy: 0.75, sz: 0.8, seg: 8, rings: 6 });
       if (!male) {
-        // lèvres pulpeuses et brillantes
-        const lz = front(-0.07) - 0.005;
-        for (const s of [-1, 1]) b.sphere(0.0152, L.lips, s * 0.0108, HC[1] - 0.0605, lz, { sx: 1.3, sy: 0.8, sz: 0.8, seg: 10, rings: 8, gloss: 0.9 });
-        b.sphere(0.0198, L.lips, 0, HC[1] - 0.076, lz - 0.001, { sx: 1.36, sy: 0.74, sz: 0.76, seg: 12, rings: 8, gloss: 0.9 });
-        b.sphere(0.005, mixColor(L.lips, "#5a1020", 0.4), 0, HC[1] - 0.0675, lz + 0.009, { sx: 3.2, sy: 0.3, sz: 0.6, seg: 8, rings: 4 }); // commissure
+        // grande bouche en cœur, pulpeuse et brillante
+        const ly = HC[1] - 0.074;
+        const lz = front(-0.074) - 0.006;
+        for (const s of [-1, 1]) b.sphere(0.017, L.lips, s * 0.0125, ly + 0.0095, lz, { sx: 1.32, sy: 0.82, sz: 0.85, seg: 16, rings: 12, gloss: 0.95 });
+        b.sphere(0.0225, L.lips, 0, ly - 0.0075, lz - 0.001, { sx: 1.38, sy: 0.78, sz: 0.8, seg: 18, rings: 12, gloss: 0.95 });
+        b.sphere(0.0055, mixColor(L.lips, "#5a1020", 0.45), 0, ly + 0.0025, lz + 0.0105, { sx: 3.4, sy: 0.28, sz: 0.6, seg: 8, rings: 4 }); // commissure
+        b.sphere(0.0045, mixColor(L.lips, "#ffffff", 0.7), 0.006, ly - 0.0065, lz + 0.0165, { sx: 1.9, sy: 0.6, sz: 0.5, seg: 8, rings: 4, gloss: 1 }); // reflet
       }
       for (const s of [-1, 1]) {
         b.sphere(0.022, skin, s * 0.119, HC[1] + 0.0, HC[2] - 0.005, { sx: 0.55, sy: 1.2, seg: 8, rings: 6 });
@@ -766,7 +965,7 @@ export class Character {
     // --- visage (deux images : yeux ouverts, yeux fermés pour cligner)
     this.faceTextures = [faceTexture(L, false), faceTexture(L, true)];
     this.faceMaterial = new THREE.MeshBasicMaterial({ map: this.faceTextures[0], transparent: true, depthWrite: false });
-    const face = new THREE.Mesh(sharedFaceGeometry, this.faceMaterial);
+    const face = new THREE.Mesh(L.build === "m" ? sharedFaceGeometry.m : sharedFaceGeometry.f, this.faceMaterial);
     face.renderOrder = 5;
     r.head.add(face);
     this.meshes.push(face);
@@ -860,14 +1059,16 @@ export class Character {
     r.head.rotation.z = mix(Math.sin(t * 0.8) * 0.03, 0.02 * s);
     r.head.rotation.x = mix(0.02 - this.lookUp, -0.03 - this.lookUp * 0.25);
 
-    r.hair1.rotation.x = mix(0.03 + Math.sin(t * 1.2) * 0.015, 0.16 + 0.07 * Math.sin(p * 2 + 1));
+    // les longueurs restent à la verticale dans le dos quand le visage se lève vers la caméra
+    // (sinon, attachées à la tête, elles basculent vers l'avant et traversent le buste)
+    r.hair1.rotation.x = mix(0.03 + Math.sin(t * 1.2) * 0.015 + this.lookUp, 0.16 + 0.07 * Math.sin(p * 2 + 1) + this.lookUp * 0.25);
     r.hair1.rotation.z = mix(0, 0.06 * Math.sin(p + 0.6));
     r.hair2.rotation.x = mix(0.02, 0.1 + 0.1 * Math.sin(p * 2 + 0.2));
     r.hair2.rotation.z = mix(0, 0.08 * Math.sin(p + 0.1));
   }
 
   dispose() {
-    for (const m of this.meshes) if (m.geometry !== sharedFaceGeometry) m.geometry.dispose();
+    for (const m of this.meshes) if (m.geometry !== sharedFaceGeometry.f && m.geometry !== sharedFaceGeometry.m) m.geometry.dispose();
     this.faceTextures?.forEach((t) => t.dispose());
     this.faceMaterial?.dispose();
   }
