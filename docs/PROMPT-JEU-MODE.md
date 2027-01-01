@@ -417,6 +417,14 @@ Mission de l'agent, dans l'ordre :
         puis un loyer par jour réel (accumulé sur 3 jours au plus). À la fin du bail le locataire
         part avec un mot et des paillettes ; le logement et ses meubles restent : rien n'est perdu.
       - 7 nouveaux succès (`estates`, `tenants`, `rent`). Sauvegarde en version 9 (`estate`).
+- [x] **v1.7.1 : visage de poupée pour les personnages 3D** (`js/scenes/character3d.js`).
+      - Le visage suit les illustrations : menton fin (`HEAD_DOLL`, profil lissé), yeux en amande
+        relevés vers la tempe, paupière maquillée, eye-liner ailé et cils (`dollEye`), sourcils fins
+        et arqués, petit nez, grande bouche en cœur avec reflet. Les garçons gardent la mâchoire
+        large (`HEAD_BOY`) et leurs yeux d'origine.
+      - Correction : en ville, le visage se lève vers la caméra (`lookUp`) ; les cheveux longs,
+        attachés à la tête, basculaient vers l'avant et recouvraient le buste. Ils restent
+        maintenant à la verticale dans le dos.
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
