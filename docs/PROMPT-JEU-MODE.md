@@ -394,6 +394,16 @@ Mission de l'agent, dans l'ordre :
       Trois nouveaux types d'objectif dans `js/systems/story.js` : `reach` (s'approcher d'un
       monument), `beauty` (valider un look au salon), `pickups` (ramasser des trésors, comptés
       depuis le début de l'étape). Le monument visé porte une étoile en ville et sur le plan.
+- [x] **v1.6.0 : chapitre 5 « Ma propre marque ».** 12 étapes.
+      - La joueuse crée sa marque à l'Agence : nom (nettoyé, 18 caractères), emblème, couleur
+        (`data/brand.json`, `js/systems/brand.js`, `js/ui/brand.js`). L'Atelier porte ensuite
+        son nom en ville, l'étiquette apparaît dans le profil, et les dialogues l'utilisent
+        avec `{brand}`.
+      - Nouveaux types d'objectif : `brand` (marque créée) et `found` (nombre de lieux découverts).
+      - Une récompense peut offrir des tenues (`reward.outfits`). Deux tenues « signature »
+        (`gift` dans `outfits.json`, jamais en boutique) sont offertes à la fin du chapitre.
+        Recettes de recoloration dans `tools/recolor-variants.json`.
+      - Sauvegarde en version 8 (`brand`).
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),

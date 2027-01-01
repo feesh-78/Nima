@@ -6,7 +6,16 @@ import { game } from "../../game.js";
 import { dayKey, wearOutfit, missionBest, recordMission } from "../../systems/save-format.js";
 import { scoreOutfit, missionCoins, dailyMissions, missionHint } from "../../systems/style.js";
 import { delegate, stars, escapeHtml } from "../dom.js";
+import { showBrandEditor, brandBadge } from "../brand.js";
 import { showResult } from "../overlays.js";
+
+/* La marque de la joueuse : à créer quand l'histoire le propose, modifiable ensuite. */
+function brandCard() {
+  const brand = game.save.brand;
+  return brand
+    ? `<button class="brand-card" data-action="brand">${brandBadge(brand, game.content.brand)}<span>Modifier ma marque ›</span></button>`
+    : `<button class="brand-card is-new" data-action="brand"><b>🏷️ Crée ta marque</b><span>Un nom, un emblème, une couleur ›</span></button>`;
+}
 
 function storyMission() {
   const goal = game.step()?.goal;
@@ -45,6 +54,7 @@ function renderList(view) {
   view.body.innerHTML = `
     <p class="place-intro">Choisis une mission, puis la tenue de ton dressing qui colle au thème.</p>
     ${waiting ? `<p class="place-note">Madame Colette t'attend dans une tenue classe. File chez Glam & Co ! 🛍️</p>` : ""}
+    ${game.brandUnlocked() ? brandCard() : ""}
     <div class="mission-list">
       ${story ? missionCard(story, true) : ""}
       ${daily.map((m) => missionCard(m, false)).join("")}
@@ -119,6 +129,11 @@ export const agencyPlace = {
       open: (el) => renderMission(view, game.content.missions.missions.find((m) => m.id === el.dataset.mission), game.save.outfit),
       select: (el) => renderMission(view, game.content.missions.missions.find((m) => m.id === view.body.dataset.mission), el.dataset.outfit),
       submit: () => submit(view),
+      brand: async () => {
+        await showBrandEditor();
+        view.refreshHud();
+        if (view.body.isConnected) renderList(view);
+      },
     });
   },
 };

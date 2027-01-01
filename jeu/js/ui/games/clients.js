@@ -9,7 +9,8 @@ import { finishGame, gameRoot } from "./common.js";
 
 export function playClients(view, onClose) {
   const cfg = game.content.minigames.clients;
-  const { outfits, missions } = game.content;
+  const { missions } = game.content;
+  const outfits = game.content.outfits.filter((o) => !o.gift); // les tenues offertes par l'histoire ne se vendent pas
   const names = { styles: cfg.styleHints, colors: missions.colorNames };
   const styles = [...new Set(outfits.map((o) => o.style))];
   let alive = true;

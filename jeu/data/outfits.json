@@ -584,6 +584,72 @@
           "hoops": "#e0b354"
         }
       }
+    },
+    {
+      "id": "signature-or",
+      "name": "Robe signature dorée",
+      "style": "Soirée",
+      "tags": [
+        "soiree"
+      ],
+      "colors": [
+        "or"
+      ],
+      "price": 0,
+      "gift": "Collection signature",
+      "image": "assets/outfits/signature-or.webp",
+      "look": {
+        "top": {
+          "type": "bustier",
+          "color": "#e8b23a"
+        },
+        "bottom": {
+          "type": "gown",
+          "color": "#e8b23a"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#e0b354"
+        },
+        "extras": {
+          "clutch": "#e0b354",
+          "hoops": "#e0b354"
+        }
+      }
+    },
+    {
+      "id": "signature-ivoire",
+      "name": "Trench signature ivoire",
+      "style": "Classe",
+      "tags": [
+        "classe",
+        "chic"
+      ],
+      "colors": [
+        "blanc",
+        "noir"
+      ],
+      "price": 0,
+      "gift": "Collection signature",
+      "image": "assets/outfits/signature-ivoire.webp",
+      "look": {
+        "top": {
+          "type": "blouse",
+          "color": "#ffffff"
+        },
+        "coat": "#f3ecdf",
+        "bottom": {
+          "type": "slim",
+          "color": "#1c1420"
+        },
+        "shoes": {
+          "type": "heels",
+          "color": "#1c1420"
+        },
+        "extras": {
+          "bag": "#1c1420"
+        }
+      }
     }
   ]
 }

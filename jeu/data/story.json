@@ -15,6 +15,10 @@
     {
       "id": 4,
       "title": "Chapitre 4 · La Fashion Week"
+    },
+    {
+      "id": 5,
+      "title": "Chapitre 5 · Ma propre marque"
     }
   ],
   "steps": [
@@ -581,6 +585,187 @@
       "reward": {
         "coins": 300,
         "sparkles": 10
+      }
+    },
+    {
+      "id": "m-annonce",
+      "chapter": 5,
+      "label": "Va parler à Madame Colette (en ville ou à l'Agence)",
+      "emoji": "📣",
+      "goal": {
+        "type": "talk",
+        "who": "colette"
+      },
+      "outro": "c5-annonce",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "m-marque",
+      "chapter": 5,
+      "label": "À l'Agence, crée ta marque : un nom, un emblème, une couleur",
+      "emoji": "🏷️",
+      "goal": {
+        "type": "brand"
+      },
+      "outro": "c5-marque",
+      "reward": {
+        "coins": 60,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-universite",
+      "chapter": 5,
+      "label": "Trouve l'Université de la Mode, au Campus (tout au nord-ouest)",
+      "emoji": "🎓",
+      "goal": {
+        "type": "reach",
+        "landmark": "universite"
+      },
+      "outro": "c5-universite",
+      "reward": {
+        "coins": 40,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-inspiration",
+      "chapter": 5,
+      "label": "Cherche l'inspiration : découvre 7 lieux de Nini City (les « ? » du plan)",
+      "emoji": "🧭",
+      "goal": {
+        "type": "found",
+        "count": 7
+      },
+      "outro": "c5-inspiration",
+      "reward": {
+        "coins": 80,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-prototype",
+      "chapter": 5,
+      "label": "À l'Atelier, livre une commande : la première pièce de ta collection",
+      "emoji": "🪡",
+      "goal": {
+        "type": "deliver"
+      },
+      "outro": "c5-prototype",
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "m-potin",
+      "chapter": 5,
+      "label": "Au Café Paillettes, réussis le Memory des potins avec 2 étoiles",
+      "emoji": "☕",
+      "goal": {
+        "type": "minigame",
+        "game": "memory",
+        "minStars": 2
+      },
+      "outro": "c5-potin",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "m-tour",
+      "chapter": 5,
+      "label": "Va voir la Tour Miroir, au Quartier d'affaires (tout au nord-est)",
+      "emoji": "🏙️",
+      "goal": {
+        "type": "reach",
+        "landmark": "tour-miroir"
+      },
+      "outro": "c5-tour",
+      "reward": {
+        "sparkles": 2,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-sacha",
+      "chapter": 5,
+      "label": "Va parler à Sacha (en ville ou au Studio Flash)",
+      "emoji": "📸",
+      "goal": {
+        "type": "talk",
+        "who": "sacha"
+      },
+      "outro": "c5-sacha",
+      "reward": {
+        "coins": 40
+      }
+    },
+    {
+      "id": "m-lookbook",
+      "chapter": 5,
+      "label": "Au Studio Flash, réussis le Shooting photo avec 2 étoiles",
+      "emoji": "✨",
+      "goal": {
+        "type": "minigame",
+        "game": "shooting",
+        "minStars": 2
+      },
+      "outro": "c5-lookbook",
+      "reward": {
+        "coins": 60,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-duel",
+      "chapter": 5,
+      "label": "Au Palais, remporte un Duel de style contre Victoire (2 étoiles)",
+      "emoji": "⚔️",
+      "goal": {
+        "type": "minigame",
+        "game": "duel",
+        "minStars": 2
+      },
+      "outro": "c5-duel",
+      "reward": {
+        "coins": 80,
+        "xp": 1
+      }
+    },
+    {
+      "id": "m-rush",
+      "chapter": 5,
+      "label": "Chez Glam & Co, réussis le Rush des soldes avec 2 étoiles",
+      "emoji": "🛍️",
+      "goal": {
+        "type": "minigame",
+        "game": "rush",
+        "minStars": 2
+      },
+      "outro": "c5-rush",
+      "reward": {
+        "coins": 60
+      }
+    },
+    {
+      "id": "m-lancement",
+      "chapter": 5,
+      "label": "Inaugure ta boutique éphémère à la Marina (La Plage, tout à l'ouest)",
+      "emoji": "⛵",
+      "goal": {
+        "type": "reach",
+        "landmark": "marina"
+      },
+      "outro": "fin-chapitre-5",
+      "reward": {
+        "coins": 400,
+        "sparkles": 12,
+        "outfits": [
+          "signature-or",
+          "signature-ivoire"
+        ]
       }
     }
   ],
@@ -1507,6 +1692,262 @@
       {
         "who": "narrateur",
         "text": "Une collection à ton nom. Ta propre marque… La suite de l'histoire arrive bientôt ! 💕"
+      }
+    ],
+    "c5-annonce": [
+      {
+        "who": "colette",
+        "text": "{name}. Le comité de la Fashion Week m'a rappelée ce matin. Trois fois."
+      },
+      {
+        "who": "colette",
+        "text": "Ils veulent une collection complète, pour la saison prochaine. Et pas sous le nom de l'Agence Étoile : sous le VÔTRE."
+      },
+      {
+        "who": "nima",
+        "text": "Ma propre marque… Mais je n'ai même pas de nom !"
+      },
+      {
+        "who": "colette",
+        "text": "Alors commençons par là. Une marque, c'est trois choses : un nom qu'on retient, un emblème qu'on reconnaît, une couleur qu'on n'oublie pas."
+      },
+      {
+        "who": "colette",
+        "text": "Le dossier est sur mon bureau, à l'Agence. Prenez votre temps : une étiquette, ça se porte toute une vie."
+      }
+    ],
+    "c5-marque": [
+      {
+        "who": "narrateur",
+        "text": "Tu signes en bas de la page. L'encre n'est pas encore sèche que Madame Colette tamponne déjà le dossier."
+      },
+      {
+        "who": "colette",
+        "text": "« {brand} ». Hmm. Oui. Ça sonne juste."
+      },
+      {
+        "who": "ines",
+        "text": "ATTENDEZ ! J'ai couru depuis le café ! Dis-le encore une fois, pour voir ?"
+      },
+      {
+        "who": "nima",
+        "text": "{brand}."
+      },
+      {
+        "who": "ines",
+        "text": "J'en ai des frissons. Je veux le tote bag. Et la casquette. Et le mug."
+      },
+      {
+        "who": "colette",
+        "text": "Une marque sans équipe, c'est un carnet de croquis. Allez à l'Université de la Mode, au Campus : les meilleures petites mains de demain y étudient."
+      }
+    ],
+    "c5-universite": [
+      {
+        "who": "narrateur",
+        "text": "Des briques roses, une horloge, et des étudiantes qui dessinent assises dans l'herbe."
+      },
+      {
+        "who": "narrateur",
+        "text": "Quand tu passes la grille, les crayons s'arrêtent. Quelqu'un chuchote : « C'est elle. Celle du Phare. »"
+      },
+      {
+        "who": "nima",
+        "text": "Bonjour ! Je monte ma marque, {brand}, et je cherche des…"
+      },
+      {
+        "who": "narrateur",
+        "text": "Tu n'as pas fini ta phrase : quinze mains sont déjà levées."
+      },
+      {
+        "who": "sacha",
+        "text": "Je te suis depuis l'entrée, c'était trop beau à photographier. Un conseil : avant de dessiner, va te promener. Une collection, ça raconte une ville."
+      }
+    ],
+    "c5-inspiration": [
+      {
+        "who": "narrateur",
+        "text": "Le rose du Phare. Les miroirs du Carrousel. Le vert du Lac des Cygnes. Ton carnet est plein."
+      },
+      {
+        "who": "nima",
+        "text": "Ça y est. Je la vois, ma collection. Chaque pièce, un lieu de Nini City."
+      },
+      {
+        "who": "ines",
+        "text": "Et il y aura une robe « Café Paillettes » ? Dis-moi qu'il y aura une robe « Café Paillettes »."
+      },
+      {
+        "who": "nima",
+        "text": "Il y aura une robe « Café Paillettes »."
+      },
+      {
+        "who": "ines",
+        "text": "JE LE SAVAIS. Allez, file à l'Atelier, avant que l'idée refroidisse !"
+      }
+    ],
+    "c5-prototype": [
+      {
+        "who": "narrateur",
+        "text": "La première pièce sort de la machine. Dans le col, une petite étiquette : « {brand} »."
+      },
+      {
+        "who": "nima",
+        "text": "C'est… c'est mon nom. Sur un vrai vêtement."
+      },
+      {
+        "who": "colette",
+        "text": "On s'y fait. Vingt ans après, je regarde encore les miennes."
+      },
+      {
+        "who": "colette",
+        "text": "Passez voir Inès. Elle m'a appelée, elle avait sa voix des mauvais potins."
+      }
+    ],
+    "c5-potin": [
+      {
+        "who": "ines",
+        "text": "Bon. Tu es assise ? Une cliente m'a montré ça sur son téléphone."
+      },
+      {
+        "who": "narrateur",
+        "text": "Une affiche géante : « Maison Mirage · Collection Ville Rose ». Une robe rose Phare. Un manteau vert Lac."
+      },
+      {
+        "who": "nima",
+        "text": "Mais… ce sont MES croquis !"
+      },
+      {
+        "who": "ines",
+        "text": "L'affiche est accrochée sur la Tour Miroir, au Quartier d'affaires. Tout au nord-est. Vas-y, et respire avant d'entrer."
+      }
+    ],
+    "c5-tour": [
+      {
+        "who": "narrateur",
+        "text": "La Tour Miroir monte jusqu'aux nuages. Et sur toute la façade, l'affiche : tes idées, un autre nom."
+      },
+      {
+        "who": "victoire",
+        "text": "Avant que tu poses la question : non, ce n'est pas moi."
+      },
+      {
+        "who": "nima",
+        "text": "Victoire ? Qu'est-ce que tu fais là ?"
+      },
+      {
+        "who": "victoire",
+        "text": "La même chose que toi. Je suis furieuse. Personne ne copie ma rivale à part moi."
+      },
+      {
+        "who": "victoire",
+        "text": "Réfléchis. Qui a vu tes croquis ? Ils étaient épinglés quelque part. Sur un mur. Derrière quelqu'un qu'on photographiait…"
+      },
+      {
+        "who": "nima",
+        "text": "… Le studio de Sacha."
+      }
+    ],
+    "c5-sacha": [
+      {
+        "who": "sacha",
+        "text": "Je sais. Je sais ! J'ai vu l'affiche. C'est ma faute."
+      },
+      {
+        "who": "sacha",
+        "text": "J'ai posté une photo des coulisses. Tes croquis étaient au mur, derrière. Nets comme tout. Je suis photographe, je fais tout net !"
+      },
+      {
+        "who": "nima",
+        "text": "Sacha, respire. Ce n'est pas toi qui as copié."
+      },
+      {
+        "who": "sacha",
+        "text": "Non, mais je vais réparer. Mirage a tes dessins, pas ta signature. Faisons le lookbook officiel de {brand}, aujourd'hui. Que tout le monde voie qui a eu l'idée."
+      }
+    ],
+    "c5-lookbook": [
+      {
+        "who": "sacha",
+        "text": "Dernière pose… Parfait. On publie !"
+      },
+      {
+        "who": "narrateur",
+        "text": "En une heure, le lookbook de {brand} fait le tour de Nini City. Sous l'affiche de la Tour Miroir, les gens commencent à parler."
+      },
+      {
+        "who": "victoire",
+        "text": "Joli. Mais une photo ne suffit pas : il faut qu'on te voie créer, en vrai, devant tout le monde. Viens au Palais."
+      },
+      {
+        "who": "victoire",
+        "text": "Un duel. Toi contre moi. Le public comprendra tout seul qui a du style et qui a une photocopieuse."
+      }
+    ],
+    "c5-duel": [
+      {
+        "who": "narrateur",
+        "text": "Le public est debout. Même le jury applaudit."
+      },
+      {
+        "who": "victoire",
+        "text": "Voilà. Maintenant, tout Nini City sait que {brand}, c'est toi. Inutile de me remercier."
+      },
+      {
+        "who": "nima",
+        "text": "Merci, Victoire."
+      },
+      {
+        "who": "victoire",
+        "text": "J'ai dit inutile. Bon. Il te reste à vendre : ouvre une boutique éphémère. Et entraîne-toi, le jour du lancement ce sera la cohue."
+      }
+    ],
+    "c5-rush": [
+      {
+        "who": "narrateur",
+        "text": "Tu plies, tu encaisses, tu souris. Pas une seule cliente ne repart les mains vides."
+      },
+      {
+        "who": "colette",
+        "text": "Vous êtes prête. J'ai loué le ponton de la Marina pour ce soir. Des lampions, des voiliers, et votre nom en lettres lumineuses."
+      },
+      {
+        "who": "ines",
+        "text": "J'apporte les cupcakes ! Avec l'emblème dessus ! J'ai fait des essais toute la nuit !"
+      }
+    ],
+    "fin-chapitre-5": [
+      {
+        "who": "narrateur",
+        "text": "Le ponton brille sous les lampions. Au-dessus de la petite boutique, une enseigne s'allume : « {brand} »."
+      },
+      {
+        "who": "narrateur",
+        "text": "Une jeune femme attend à l'écart, un carton à dessin serré contre elle."
+      },
+      {
+        "who": "narrateur",
+        "text": "« C'est moi, Maison Mirage. Je suis en première année à l'Université. Je voulais seulement savoir si j'étais capable de faire aussi beau que vous… »"
+      },
+      {
+        "who": "nima",
+        "text": "Tu as redessiné toute ma collection, seule, en une semaine ?"
+      },
+      {
+        "who": "nima",
+        "text": "Alors arrête de copier, et viens créer. {brand} a besoin d'une première stagiaire."
+      },
+      {
+        "who": "ines",
+        "text": "Je pleure dans les cupcakes. Ne me regardez pas."
+      },
+      {
+        "who": "colette",
+        "text": "Un dernier mot, {name}. Cette lettre est arrivée pour vous. Le timbre vient de très loin…"
+      },
+      {
+        "who": "narrateur",
+        "text": "Deux tenues de la Collection signature rejoignent ton dressing. Et la lettre ? La suite de l'histoire arrive bientôt ! 💕"
       }
     ]
   }

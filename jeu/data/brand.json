@@ -1,0 +1,62 @@
+{
+  "emblems": [
+    "💎",
+    "👑",
+    "🌙",
+    "🌸",
+    "⭐",
+    "🦋",
+    "🔥",
+    "🍒",
+    "🕊️",
+    "⚡"
+  ],
+  "colors": [
+    {
+      "id": "rose",
+      "name": "Rose Nini",
+      "hex": "#ff2e93"
+    },
+    {
+      "id": "or",
+      "name": "Or",
+      "hex": "#e0a526"
+    },
+    {
+      "id": "noir",
+      "name": "Noir couture",
+      "hex": "#2a0b3d"
+    },
+    {
+      "id": "lilas",
+      "name": "Lilas",
+      "hex": "#9a63e0"
+    },
+    {
+      "id": "rouge",
+      "name": "Rouge glamour",
+      "hex": "#d11f3f"
+    },
+    {
+      "id": "emeraude",
+      "name": "Émeraude",
+      "hex": "#149a6c"
+    },
+    {
+      "id": "nuit",
+      "name": "Bleu nuit",
+      "hex": "#27409e"
+    },
+    {
+      "id": "corail",
+      "name": "Corail",
+      "hex": "#ff6f4f"
+    }
+  ],
+  "suggestions": [
+    "Maison {name}",
+    "{name} Paris",
+    "Atelier {name}",
+    "Studio {name}"
+  ]
+}

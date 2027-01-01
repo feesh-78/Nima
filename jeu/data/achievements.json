@@ -56,6 +56,20 @@
       }
     },
     {
+      "id": "chapitre-5",
+      "emoji": "🏷️",
+      "title": "Créatrice",
+      "text": "Termine le chapitre 5.",
+      "check": {
+        "type": "story",
+        "goal": 5
+      },
+      "reward": {
+        "coins": 300,
+        "sparkles": 6
+      }
+    },
+    {
       "id": "grade-3",
       "emoji": "🌟",
       "title": "Styliste",
@@ -127,7 +141,7 @@
       "id": "dressing-18",
       "emoji": "💎",
       "title": "Collectionneuse",
-      "text": "Possède les 18 tenues.",
+      "text": "Possède 18 tenues.",
       "check": {
         "type": "outfits",
         "goal": 18
@@ -135,6 +149,20 @@
       "reward": {
         "coins": 400,
         "sparkles": 8
+      }
+    },
+    {
+      "id": "dressing-20",
+      "emoji": "🌈",
+      "title": "Dressing complet",
+      "text": "Possède les 20 tenues, y compris la Collection signature.",
+      "check": {
+        "type": "outfits",
+        "goal": 20
+      },
+      "reward": {
+        "coins": 500,
+        "sparkles": 10
       }
     },
     {
@@ -386,6 +414,19 @@
       },
       "reward": {
         "sparkles": 3
+      }
+    },
+    {
+      "id": "marque",
+      "emoji": "🏷️",
+      "title": "Mon nom sur l'étiquette",
+      "text": "Crée ta marque.",
+      "check": {
+        "type": "brand",
+        "goal": 1
+      },
+      "reward": {
+        "coins": 100
       }
     }
   ]

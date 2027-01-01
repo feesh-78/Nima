@@ -117,6 +117,7 @@ function rewardChips(reward) {
   if (reward?.coins) chips.push(`<span class="chip">💰 +${reward.coins}</span>`);
   if (reward?.sparkles) chips.push(`<span class="chip">💎 +${reward.sparkles}</span>`);
   if (reward?.xp) chips.push(`<span class="chip">⭐ +${reward.xp}</span>`);
+  if (reward?.outfits?.length) chips.push(`<span class="chip">👗 +${reward.outfits.length} tenue${reward.outfits.length > 1 ? "s" : ""}</span>`);
   return chips.length ? `<div class="reward-row">${chips.join("")}</div>` : "";
 }
 

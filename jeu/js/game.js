@@ -15,13 +15,14 @@ import { validPickups, pickupsLeft, collect, discover, isFound, REWARDS } from "
 import { currentBeauty, lookOf } from "./systems/beauty.js";
 import { newlyDone, claim } from "./systems/achievements.js";
 import { rankFor } from "./systems/career.js";
-import { currentStep, completedStep, advance, markIntroSeen, fillName } from "./systems/story.js";
+import { currentStep, completedStep, advance, markIntroSeen, fillName, fillBrand } from "./systems/story.js";
+import { setBrand } from "./systems/brand.js";
 import { playDialogue, showModal, showReward } from "./ui/overlays.js";
 import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
 import { City3D } from "./scenes/City3D.js";
 
-const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends", "beauty", "achievements"];
+const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends", "beauty", "achievements", "brand"];
 
 async function fetchJson(name) {
   const res = await fetch(`data/${name}.json`);
@@ -52,6 +53,7 @@ export const game = {
       friends: c.friends,
       beauty: c.beauty,
       achievements: c.achievements.achievements,
+      brand: c.brand,
     };
     return this.content;
   },
@@ -110,6 +112,7 @@ export const game = {
     if (goal.type === "deliver") return "atelier";
     if (goal.type === "talk") return this.content.friends.people[goal.who]?.home || null;
     if (goal.type === "beauty") return "salon";
+    if (goal.type === "brand") return "agence";
     return null;
   },
 
@@ -125,6 +128,19 @@ export const game = {
     const beauty = lookOf(currentBeauty(this.save, this.content.beauty), this.content.beauty);
     const outfit = this.outfit(this.save.outfit)?.look || {};
     return { ...this.content.characters.nima?.look, ...beauty, ...outfit, extras: { ...beauty.extras, ...(outfit.extras || {}) } };
+  },
+
+  /* ---------- Sa marque ---------- */
+
+  /* On peut créer sa marque dès que l'histoire le propose (et la modifier ensuite). */
+  brandUnlocked() {
+    return !!this.save.brand || this.step()?.goal.type === "brand";
+  },
+
+  async setBrand(brand) {
+    this.update((s) => setBrand(s, brand));
+    this.syncCity();
+    await this.notify({ type: "state" });
   },
 
   /* ---------- Succès ---------- */
@@ -158,6 +174,8 @@ export const game = {
       rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook(),
       talkTarget: goal?.type === "talk" ? goal.who : null,
       targetLandmark: goal?.type === "reach" ? goal.landmark : null,
+      // une fois la marque créée, l'Atelier porte son nom
+      placeLabels: this.save.brand ? { atelier: `${this.save.brand.emblem} ${this.save.brand.name}` } : {},
       found: this.save.explore.found,
       pickups: pickupsLeft(this.save, this.pickupSpots(), dayKey()),
     };
@@ -238,7 +256,7 @@ export const game = {
   dialogue(id) {
     const lines = this.content.story.dialogues[id] || this.content.friends.dialogues[id];
     if (!lines) return Promise.resolve();
-    return playDialogue(lines, this.content.characters, this.save.player.name);
+    return playDialogue(fillBrand(lines, this.save.brand?.name || "ta marque"), this.content.characters, this.save.player.name);
   },
 
   async playIntroIfNeeded() {

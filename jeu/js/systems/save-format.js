@@ -9,7 +9,7 @@
      3) ajouter un test dans tests/save-format.test.js.
    ======================================================================= */
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 /* Une entrée par version : MIGRATIONS[n] transforme une sauvegarde v(n) en v(n+1). */
 const MIGRATIONS = {
@@ -26,6 +26,8 @@ const MIGRATIONS = {
   5: (s) => ({ ...s, version: 6, pos: null, explore: { found: [], day: null, picked: [] } }),
   // v6 → v7 : arrivée du salon de beauté et des succès.
   6: (s) => ({ ...s, version: 7, beauty: {}, achievements: [], explore: { ...s.explore, total: s.explore?.picked?.length || 0 } }),
+  // v7 → v8 : arrivée de la marque de la joueuse (chapitre 5).
+  7: (s) => ({ ...s, version: 8, brand: null }),
 };
 
 export const STARTING_WALLET = { coins: 100, sparkles: 5 };
@@ -50,6 +52,7 @@ function startingCareer() {
     explore: { found: [], day: null, picked: [], total: 0 }, // monuments découverts, trésors du jour, total ramassé
     beauty: {}, // coiffure et maquillage choisis au salon (vide = apparence d'origine)
     achievements: [], // succès déjà débloqués
+    brand: null, // sa marque : { name, emblem, color } (créée au chapitre 5)
   };
 }
 
@@ -100,6 +103,7 @@ export function validateSave(save) {
   if (!Array.isArray(save.explore?.found) || !Array.isArray(save.explore?.picked)) errors.push("exploration invalide");
   if (!save.beauty || typeof save.beauty !== "object") errors.push("look invalide");
   if (!Array.isArray(save.achievements)) errors.push("succès invalides");
+  if (save.brand !== null && (typeof save.brand !== "object" || typeof save.brand.name !== "string")) errors.push("marque invalide");
   return errors;
 }
 
@@ -191,9 +195,12 @@ export function claimDailyGift(save, today = dayKey()) {
 /* ---------- Récompenses, mini-jeux et missions ---------- */
 
 /* Ajoute une récompense { coins, sparkles, xp } (chaque champ est optionnel). */
+/* reward : { coins, sparkles, xp, outfits: ["id", ...] } (les tenues offertes rejoignent le dressing) */
 export function applyReward(save, reward = {}) {
+  const gifts = (reward.outfits || []).filter((id) => !save.wardrobe.includes(id));
   return {
     ...save,
+    wardrobe: gifts.length ? [...save.wardrobe, ...gifts] : save.wardrobe,
     xp: save.xp + (reward.xp || 0),
     wallet: {
       coins: save.wallet.coins + (reward.coins || 0),

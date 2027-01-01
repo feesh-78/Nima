@@ -777,7 +777,8 @@ export class City3D {
       v.model.userData.lit.material.color.set(locked ? 0x9488b3 : 0xffffff);
       v.model.userData.glow?.material.color.set(locked ? 0x5f5480 : 0xffffff);
       v.model.children.forEach((c) => { if (c.isSprite) c.visible = !locked; });
-      v.name.textContent = locked ? `🔒 ${v.place.name}` : `${v.place.emoji} ${v.place.name}`;
+      const custom = this.state.placeLabels?.[v.place.id];
+      v.name.textContent = locked ? `🔒 ${v.place.name}` : custom || `${v.place.emoji} ${v.place.name}`;
       v.label.classList.toggle("is-locked", locked);
       v.star.hidden = !target;
       v.ring.visible = !locked;
