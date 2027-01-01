@@ -1648,7 +1648,7 @@ body {
   display: flex; flex-direction: column; gap: 6px; text-align: center;
   box-shadow: 0 4px 0 rgba(20, 5, 50, 0.35);
 }
-.duel-verdict b { font: 400 22px var(--font-title); color: var(--hot); }
+.duel-verdict b { font: 900 21px var(--font-display); color: var(--hot); }
 .duel-verdict.is-win b { color: #19a868; }
 .duel-verdict.is-lose b { color: #c2385c; }
 .duel-verdict p { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -1833,3 +1833,52 @@ body {
 @keyframes brand-glow { 50% { box-shadow: 0 0 0 6px rgba(255, 216, 77, 0.45); } }
 .brand-card b { font-size: 17px; color: var(--magenta); }
 .brand-card span:last-child { color: var(--ink-soft); flex: 0 0 auto; }
+
+/* =======================================================================
+   Immobilier : résidences, logements, locataires (js/ui/places/estate.js)
+   ======================================================================= */
+.screen--place[data-place="res-lilas"] { background: linear-gradient(180deg, #4b2a7a 0%, #b58ee8 55%, #ffd1ea 130%); }
+.screen--place[data-place="res-voiles"] { background: linear-gradient(180deg, #0f4c7a 0%, #58c3e6 55%, #ffe2b0 130%); }
+.screen--place[data-place="tour-azur"] { background: linear-gradient(180deg, #0b1440 0%, #2f5fd0 55%, #9fe6ff 140%); }
+.screen--place[data-place="villa"] { background: linear-gradient(180deg, #7a2b4f 0%, #f08a6c 55%, #ffe38a 135%); }
+
+.estate-count { margin: 0; color: #fff; font: 900 12.5px var(--font-body); text-align: center; letter-spacing: 0.3px; text-shadow: 0 2px 6px rgba(40, 0, 50, 0.6); }
+.estate-list { flex: 0 0 auto; width: 100%; display: flex; flex-direction: column; gap: 9px; }
+.estate-card {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+  border: 0; border-radius: 18px; background: #fff; color: var(--ink); text-align: left;
+  font-family: var(--font-body); box-shadow: 0 4px 0 rgba(60, 0, 50, 0.25);
+}
+.estate-card:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(60, 0, 50, 0.25); }
+.estate-card.is-owned { background: linear-gradient(180deg, #fff 0%, #fff1f9 100%); outline: 2px solid #ff9fd0; }
+.estate-card-icon { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: #ffe3f3; font-size: 24px; }
+.estate-card-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.estate-card-main b { font-size: 15px; font-weight: 900; }
+.estate-card-main small { font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--ink-soft); }
+.estate-card-price { flex: 0 0 auto; padding: 6px 10px; border-radius: 99px; background: linear-gradient(180deg, #ff6fb7, var(--hot)); color: #fff; font: 900 12.5px var(--font-body); white-space: nowrap; }
+.estate-card-price.is-locked { background: #eee3ea; color: #9b7f91; }
+.estate-card-price.is-owned { background: #f1e6ff; color: #7a2bd1; }
+.estate-card-price.is-due { background: linear-gradient(180deg, #ffe38a, #f2b630); color: #5a3a00; }
+.estate-stars { color: #f2a200; letter-spacing: 1px; font-size: 1.05em; }
+
+.estate-hero { width: 100%; padding: 14px 14px 12px; border-radius: 22px; background: rgba(255, 255, 255, 0.94); color: var(--ink); text-align: center; flex: 0 0 auto; }
+.estate-hero.is-owned { outline: 2px solid #ff9fd0; }
+.estate-hero-icon { font-size: 34px; line-height: 1; }
+.estate-hero h3 { margin: 4px 0 2px; font: 900 21px var(--font-display); color: var(--magenta); }
+.estate-hero p { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.estate-facts { width: 100%; margin: 0; padding: 12px 14px; list-style: none; display: flex; flex-direction: column; gap: 7px; border-radius: 18px; background: rgba(255, 255, 255, 0.94); color: var(--ink); font-size: 13.5px; font-weight: 700; text-align: left; flex: 0 0 auto; }
+.estate-tenant, .estate-candidate { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 12px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; font-size: 13.5px; font-weight: 800; flex: 0 0 auto; }
+.estate-tenant.is-empty { background: rgba(255, 255, 255, 0.85); }
+.estate-tenant small, .estate-candidate small { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.estate-candidate small.is-ok { color: #d6006e; }
+.estate-candidate p { margin: 4px 0 2px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); }
+.estate-candidate-main { flex: 1 1 auto; min-width: 0; }
+.estate-candidate .btn { margin-top: 8px; }
+.estate-tenant-face { flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #ffe3f3; border: 2px solid #ff9fd0; font-size: 24px; }
+.estate-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: #fff; }
+.estate-row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.estate-row-main b { font-size: 14px; font-weight: 900; color: var(--ink); }
+.estate-row-main small { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* bandeau de confort au-dessus de la pièce, quand on décore un logement à louer */
+.deco-status { flex: 0 0 auto; padding: 5px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.94); color: var(--ink); font: 800 12.5px var(--font-body); text-align: center; }

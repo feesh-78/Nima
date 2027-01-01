@@ -428,6 +428,101 @@
       "reward": {
         "coins": 100
       }
+    },
+    {
+      "id": "premier-bien",
+      "emoji": "🔑",
+      "title": "Propriétaire !",
+      "text": "Achète ton premier logement.",
+      "check": {
+        "type": "estates",
+        "goal": 1
+      },
+      "reward": {
+        "coins": 100
+      }
+    },
+    {
+      "id": "trois-biens",
+      "emoji": "🏘️",
+      "title": "Petit empire",
+      "text": "Possède 3 logements.",
+      "check": {
+        "type": "estates",
+        "goal": 3
+      },
+      "reward": {
+        "coins": 200,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "tous-les-biens",
+      "emoji": "🏙️",
+      "title": "Reine de l'immobilier",
+      "text": "Possède les 10 logements de la ville.",
+      "check": {
+        "type": "estates",
+        "goal": 10
+      },
+      "reward": {
+        "coins": 500,
+        "sparkles": 10
+      }
+    },
+    {
+      "id": "premier-locataire",
+      "emoji": "🛎️",
+      "title": "Bienvenue chez moi",
+      "text": "Installe ton premier locataire.",
+      "check": {
+        "type": "tenants",
+        "goal": 1
+      },
+      "reward": {
+        "coins": 50
+      }
+    },
+    {
+      "id": "dix-locataires",
+      "emoji": "🧳",
+      "title": "Toujours complet",
+      "text": "Loge 10 locataires.",
+      "check": {
+        "type": "tenants",
+        "goal": 10
+      },
+      "reward": {
+        "coins": 200,
+        "sparkles": 3
+      }
+    },
+    {
+      "id": "loyers-1000",
+      "emoji": "🧾",
+      "title": "Les loyers tombent",
+      "text": "Encaisse 1 000 pièces de loyers.",
+      "check": {
+        "type": "rent",
+        "goal": 1000
+      },
+      "reward": {
+        "coins": 150
+      }
+    },
+    {
+      "id": "loyers-5000",
+      "emoji": "💼",
+      "title": "Rentière stylée",
+      "text": "Encaisse 5 000 pièces de loyers.",
+      "check": {
+        "type": "rent",
+        "goal": 5000
+      },
+      "reward": {
+        "coins": 300,
+        "sparkles": 5
+      }
     }
   ]
 }

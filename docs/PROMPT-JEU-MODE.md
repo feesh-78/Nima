@@ -404,6 +404,19 @@ Mission de l'agent, dans l'ordre :
         (`gift` dans `outfits.json`, jamais en boutique) sont offertes à la fin du chapitre.
         Recettes de recoloration dans `tools/recolor-variants.json`.
       - Sauvegarde en version 8 (`brand`).
+- [x] **v1.7.0 : l'immobilier, façon mini Sims.**
+      - Quatre résidences en ville où l'on entre (`res-lilas`, `res-voiles`, `tour-azur`, `villa` dans
+        `tools/build-city.py`, modèles 3D `residence()` dans `buildings3d.js`), 10 logements à acheter.
+      - Contenu dans `data/estate.json` (résidences, logements, 12 locataires), règles dans
+        `js/systems/estate.js`, écrans dans `js/ui/places/estate.js`, menu ☰ → « Mes biens ».
+      - Un logement acheté est livré vide ; on le décore avec l'éditeur de l'appartement
+        (`openDeco` accepte maintenant une autre pièce : taille, catalogue, lecture et écriture).
+        Chaque meuble posé donne des points de confort, d'où 0 à 3 étoiles.
+      - Pour louer : un lit posé et au moins 1 étoile. Trois candidats par jour, chacun avec un
+        souhait (un meuble) : souhait comblé = loyer +20 %. Premier loyer versé à la signature,
+        puis un loyer par jour réel (accumulé sur 3 jours au plus). À la fin du bail le locataire
+        part avec un mot et des paillettes ; le logement et ses meubles restent : rien n'est perdu.
+      - 7 nouveaux succès (`estates`, `tenants`, `rent`). Sauvegarde en version 9 (`estate`).
 - [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
@@ -425,13 +438,14 @@ Mission de l'agent, dans l'ordre :
         `tests/cloud-rls.test.js` (règles RLS dans la base) ; `tools/cloud-local/e2e-cloud.cjs`
         rejoue le tout dans le jeu avec trois téléphones simulés. Sans ces variables, ces
         tests sont passés et le reste tourne comme avant.
-      - Reste : le compte Supabase gratuit a déjà ses 2 projets actifs, donc le projet « Nima »
-        n'a pas pu être créé (aucun autre projet n'a été modifié). Quand une place est libre :
-        créer le projet, y exécuter `docs/supabase-nini-city.sql`, remplir `jeu/data/cloud.json`
-        avec l'adresse du projet et sa clé publique (« anon » ou « publishable », jamais une clé
-        secrète), relancer les tests contre le vrai projet, puis publier. Tant que ce fichier
-        est vide, la fonction est invisible dans le jeu.
-      - Vérifié contre la mini Supabase locale seulement, pas encore contre le vrai Supabase.
+      - Projet Supabase « Nima » créé (gratuit, région Paris) après mise en pause de l'ancien
+        projet `mywishlist`, avec l'accord du commanditaire. `docs/supabase-nini-city.sql` y est
+        installé. Vérifié sur le vrai projet : règles RLS dans la base, puis envoi, restauration
+        et isolation par l'API avec la clé publique, et accès depuis le site du jeu (CORS).
+        L'avis de sécurité de Supabase ne signale rien.
+      - Reste : remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique
+        (jamais une clé secrète), puis publier. Tant que ce fichier est vide, la fonction est
+        invisible dans le jeu.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
 
 Idées pour la suite (non commencées) : chapitre 2 de l'histoire, Palais des Défilés

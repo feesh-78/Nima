@@ -22,7 +22,7 @@ import { TitleScene } from "./scenes/TitleScene.js";
 import { CityScene } from "./scenes/CityScene.js";
 import { City3D } from "./scenes/City3D.js";
 
-const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends", "beauty", "achievements", "brand"];
+const FILES = ["outfits", "characters", "career", "city", "missions", "minigames", "story", "home", "friends", "beauty", "achievements", "brand", "estate"];
 
 async function fetchJson(name) {
   const res = await fetch(`data/${name}.json`);
@@ -54,6 +54,7 @@ export const game = {
       beauty: c.beauty,
       achievements: c.achievements.achievements,
       brand: c.brand,
+      estate: c.estate,
     };
     return this.content;
   },
@@ -174,8 +175,13 @@ export const game = {
       rankId: this.rank().rank.id, target: this.targetPlace(), pos: this.save.pos, look: this.heroLook(),
       talkTarget: goal?.type === "talk" ? goal.who : null,
       targetLandmark: goal?.type === "reach" ? goal.landmark : null,
-      // une fois la marque créée, l'Atelier porte son nom
-      placeLabels: this.save.brand ? { atelier: `${this.save.brand.emblem} ${this.save.brand.name}` } : {},
+      // une fois la marque créée, l'Atelier porte son nom ; une clé signale les résidences où elle a un logement
+      placeLabels: {
+        ...(this.save.brand ? { atelier: `${this.save.brand.emblem} ${this.save.brand.name}` } : {}),
+        ...Object.fromEntries(this.content.estate.buildings
+          .filter((b) => b.units.some((u) => this.save.estate?.units?.[u.id]))
+          .map((b) => [b.place, `🔑 ${b.name}`])),
+      },
       found: this.save.explore.found,
       pickups: pickupsLeft(this.save, this.pickupSpots(), dayKey()),
     };

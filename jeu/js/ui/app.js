@@ -22,6 +22,8 @@ import { atelierPlace } from "./places/atelier.js";
 import { studioPlace } from "./places/studio.js";
 import { defilePlace } from "./places/defile.js";
 import { salonPlace } from "./places/salon.js";
+import { estatePlace, showEstate } from "./places/estate.js";
+import { pending as estatePending } from "../systems/estate.js";
 import { progressOf } from "../systems/achievements.js";
 
 const PLACES = {
@@ -35,6 +37,10 @@ const PLACES = {
   studio: studioPlace,
   defile: defilePlace,
   salon: salonPlace,
+  "res-lilas": estatePlace,
+  "res-voiles": estatePlace,
+  "tour-azur": estatePlace,
+  villa: estatePlace,
 };
 
 /* ---------- Accueil ---------- */
@@ -252,6 +258,7 @@ async function showMenu() {
     buttons: [
       { label: "Continuer à jouer", value: "play", primary: true },
       { label: "💗 Mes relations", value: "friends" },
+      { label: "🏢 Mes biens", value: "estate" },
       { label: "🏆 Mes succès", value: "achievements" },
       ...(cloudSync.enabled ? [{ label: "☁️ Sauvegarde en ligne", value: "cloud" }] : []),
       { label: "Retour à l'écran d'accueil", value: "title" },
@@ -259,6 +266,7 @@ async function showMenu() {
   });
   if (choice === "friends") await showFriends();
   if (choice === "achievements") await showAchievements();
+  if (choice === "estate") { await showEstate(); renderHud(); }
   if (choice === "cloud") await showCloud();
   if (choice === "title") {
     await saveManager.flush().catch(showError);
@@ -344,6 +352,22 @@ async function enterGame() {
       setTimeout(() => toast("👆 Astuce : pose ton doigt et glisse-le pour te promener. Plus tu glisses loin, plus elle court !"), 1500);
     }
   } catch { /* rien */ }
+  // annonce affichée une seule fois aux parties déjà commencées : l'immobilier vient d'arriver
+  try {
+    if (game.save.story.step > 0 && !localStorage.getItem("nini-city:annonce-immo")) {
+      localStorage.setItem("nini-city:annonce-immo", "1");
+      await showModal({
+        emoji: "🏢",
+        title: "Nouveau : l'immobilier !",
+        html: `<p>Quatre résidences vendent des logements en ville. Achète-en un, décore-le, puis installe un locataire : il te verse un loyer chaque jour.</p>
+          <p class="modal-sub">La moins chère est la Résidence des Lilas, juste à l'ouest de chez toi. Cherche les 🏢 sur le plan.</p>`,
+        buttons: [{ label: "J'y vais !", value: true, primary: true }],
+      });
+    }
+  } catch { /* rien */ }
+  // des loyers attendent : on le rappelle en arrivant
+  const rents = estatePending(game.save, game.content.estate, dayKey());
+  if (rents.coins || rents.ended) setTimeout(() => toast(rents.coins ? `🏢 ${rents.coins} pièces de loyers t'attendent : ☰ → Mes biens` : "🏢 Un bail est terminé : ☰ → Mes biens"), 3200);
 }
 
 export function initApp() {

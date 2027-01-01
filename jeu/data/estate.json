@@ -1,0 +1,97 @@
+{
+  "requiredItem": "lit",
+  "maxRentDays": 3,
+  "candidates": 3,
+  "wishBonus": 0.2,
+  "starFactor": { "0": 0, "1": 0.75, "2": 1, "3": 1.25 },
+  "farewell": { "normal": 1, "happy": 2 },
+  "basePrices": { "lit": 40, "tapis-coeur": 25, "plante": 15, "default": 20 },
+  "buyXp": 3,
+  "leaseXp": 1,
+  "buildings": [
+    {
+      "place": "res-lilas", "name": "Résidence des Lilas", "kind": "Immeuble",
+      "blurb": "Un petit immeuble calme, à deux pas de chez toi. Parfait pour un premier achat.",
+      "units": [
+        { "id": "lilas-1", "name": "Studio du jardin", "floor": "Rez-de-chaussée", "room": { "cols": 5, "rows": 5 }, "price": 350, "rent": 30, "comfort": 8 },
+        { "id": "lilas-2", "name": "Deux-pièces cosy", "floor": "1er étage", "room": { "cols": 6, "rows": 5 }, "price": 600, "rent": 50, "comfort": 10 },
+        { "id": "lilas-3", "name": "Nid sous les toits", "floor": "2e étage", "room": { "cols": 6, "rows": 6 }, "price": 900, "rent": 72, "comfort": 12 }
+      ]
+    },
+    {
+      "place": "res-voiles", "name": "Les Voiles", "kind": "Résidence",
+      "blurb": "Face à la mer : on entend les vagues depuis le balcon.",
+      "units": [
+        { "id": "voiles-1", "name": "Studio vue mer", "floor": "1er étage", "room": { "cols": 5, "rows": 6 }, "price": 800, "rent": 62, "comfort": 11 },
+        { "id": "voiles-2", "name": "Appartement des vagues", "floor": "2e étage", "room": { "cols": 6, "rows": 6 }, "price": 1300, "rent": 98, "comfort": 13 },
+        { "id": "voiles-3", "name": "Duplex du front de mer", "floor": "Dernier étage", "room": { "cols": 7, "rows": 6 }, "price": 1900, "rent": 140, "comfort": 15 }
+      ]
+    },
+    {
+      "place": "tour-azur", "name": "Tour Azur", "kind": "Building",
+      "blurb": "La tour la plus chic du quartier d'affaires. Ici, tout se voit de haut.",
+      "units": [
+        { "id": "azur-1", "name": "Loft du 12e", "floor": "12e étage", "room": { "cols": 6, "rows": 6 }, "price": 1600, "rent": 118, "comfort": 14 },
+        { "id": "azur-2", "name": "Loft panoramique", "floor": "20e étage", "room": { "cols": 7, "rows": 6 }, "price": 2400, "rent": 172, "comfort": 16 },
+        { "id": "azur-3", "name": "Penthouse", "floor": "Dernier étage", "room": { "cols": 7, "rows": 7 }, "price": 3500, "rent": 245, "comfort": 18 }
+      ]
+    },
+    {
+      "place": "villa", "name": "Villa des Hauteurs", "kind": "Maison",
+      "blurb": "Une maison entière sur la colline, avec piscine. Le rêve.",
+      "units": [
+        { "id": "villa-1", "name": "La villa", "floor": "Maison avec piscine", "room": { "cols": 7, "rows": 7 }, "price": 5000, "rent": 340, "comfort": 20 }
+      ]
+    }
+  ],
+  "tenants": [
+    { "id": "lou", "name": "Lou", "emoji": "🎨", "job": "Illustratrice", "days": 5, "generosity": 1,
+      "line": "Je dessine toute la journée. Il me faut un endroit pour poser mes carnets.",
+      "wish": { "label": "un coin pour travailler", "items": ["bureau", "bibliotheque"] },
+      "thanks": "J'ai rempli trois carnets ici. Merci pour tout !" },
+    { "id": "marius", "name": "Marius", "emoji": "🧁", "job": "Pâtissier", "days": 6, "generosity": 1.05,
+      "line": "Je rentre tard de la pâtisserie, avec des éclairs pour les voisins.",
+      "wish": { "label": "de quoi garder ses gâteaux au frais", "items": ["frigo", "table-basse"] },
+      "thanks": "Je te laisse une boîte d'éclairs. Ne dis rien à Inès !" },
+    { "id": "jade", "name": "Jade", "emoji": "💃", "job": "Danseuse", "days": 4, "generosity": 1.1,
+      "line": "Je répète mes chorégraphies à la maison. J'espère que le plancher tient bon.",
+      "wish": { "label": "un miroir ou un tapis pour répéter", "items": ["miroir", "tapis-zebre", "tapis-coeur"] },
+      "thanks": "Mon spectacle est prêt, et c'est un peu grâce à ton appartement." },
+    { "id": "oscar", "name": "Oscar", "emoji": "🎸", "job": "Musicien", "days": 5, "generosity": 0.95,
+      "line": "Promis, je joue en sourdine après vingt-deux heures.",
+      "wish": { "label": "un endroit confortable où s'affaler", "items": ["canape", "fauteuil-oeuf", "pouf"] },
+      "thanks": "J'ai écrit une chanson ici. Le refrain parle de ton canapé." },
+    { "id": "yasmine", "name": "Yasmine", "emoji": "🩺", "job": "Infirmière", "days": 7, "generosity": 1,
+      "line": "Je travaille de nuit. Je cherche surtout un endroit calme et doux.",
+      "wish": { "label": "un peu de verdure et une lumière douce", "items": ["plante", "lampadaire"] },
+      "thanks": "Je n'avais jamais aussi bien dormi. Merci." },
+    { "id": "tom", "name": "Tom", "emoji": "🎮", "job": "Streamer", "days": 4, "generosity": 1.1,
+      "line": "Je fais des lives de jeux vidéo. Un beau décor derrière moi, c'est la moitié du succès.",
+      "wish": { "label": "un écran ou un néon pour ses lives", "items": ["tele", "neon-coeur"] },
+      "thanks": "Mes abonnés demandent tous où j'habitais. Je leur ai dit : secret !" },
+    { "id": "apolline", "name": "Apolline", "emoji": "🧵", "job": "Étudiante en mode", "days": 6, "generosity": 0.95,
+      "line": "Je prépare mon défilé de fin d'année. J'ai des robes partout, désolée d'avance.",
+      "wish": { "label": "de quoi ranger ses créations", "items": ["portant", "mannequin"] },
+      "thanks": "Mon défilé est passé ! Tu auras une invitation au prochain." },
+    { "id": "rose", "name": "Mamie Rose", "emoji": "🌹", "job": "Retraitée très chic", "days": 7, "generosity": 1.05,
+      "line": "À mon âge, ma chérie, on veut un bon fauteuil et de quoi lire.",
+      "wish": { "label": "un bon fauteuil ou des livres", "items": ["fauteuil-oeuf", "bibliotheque"] },
+      "thanks": "Je vous ai tricoté une écharpe. Rose, évidemment." },
+    { "id": "noa", "name": "Noa", "emoji": "📷", "job": "Photographe", "days": 5, "generosity": 1,
+      "line": "Je photographie des intérieurs. Si le tien est beau, il finira dans un magazine.",
+      "wish": { "label": "une belle lumière pour ses photos", "items": ["neon-coeur", "lampadaire", "miroir"] },
+      "thanks": "Ton appartement est en page douze du magazine. Regarde !" },
+    { "id": "celeste", "name": "Céleste", "emoji": "✨", "job": "Influenceuse", "days": 4, "generosity": 1.1,
+      "line": "Je me filme en train de me préparer tous les matins. Il me faut LE coin beauté.",
+      "wish": { "label": "un vrai coin beauté", "items": ["coiffeuse", "miroir"] },
+      "thanks": "Ma vidéo chez toi a fait un million de vues. Un MILLION." },
+    { "id": "hugo", "name": "Hugo", "emoji": "🌷", "job": "Fleuriste", "days": 6, "generosity": 1,
+      "line": "Je rapporte les bouquets invendus du marché aux fleurs. Ça sentira toujours bon.",
+      "wish": { "label": "une plante ou une table pour ses bouquets", "items": ["plante", "table-basse"] },
+      "thanks": "Je te laisse un bouquet sur la table. Change l'eau tous les deux jours !" },
+    { "id": "maya", "name": "Maya", "emoji": "📚", "job": "Libraire", "days": 7, "generosity": 1.05,
+      "line": "J'arrive avec douze cartons de romans. Oui, douze.",
+      "wish": { "label": "des étagères et une lampe pour lire", "items": ["bibliotheque", "lampadaire"] },
+      "thanks": "J'ai glissé un roman dans ta boîte aux lettres. Tu vas l'adorer." }
+  ]
+}
