@@ -185,7 +185,8 @@ async function showCloud() {
       <p class="modal-sub">${status}</p>
       <p>Ton code de sauvegarde :</p>
       <p class="cloud-code" id="cloud-code">${escapeHtml(code)}</p>
-      <p class="modal-sub">Note-le quelque part : il permet de retrouver ta partie sur un autre téléphone. Ne le donne à personne.</p>`,
+      <p class="modal-sub">Note-le quelque part : il permet de retrouver ta partie sur un autre téléphone. Ne le donne à personne.</p>
+      ${cloudSync.oldCodes.length ? `<p class="modal-sub">Codes de tes parties précédentes sur ce téléphone :<br>${cloudSync.oldCodes.map(escapeHtml).join("<br>")}</p>` : ""}`,
     buttons: [
       { label: "Copier le code", value: "copy", primary: true },
       { label: "Fermer", value: "close" },
@@ -216,8 +217,23 @@ async function restoreFromCode() {
     ],
   });
   if (choice !== "go") return;
+  const typed = $("#cloud-input").value;
+  const existing = await saveManager.peek();
+  if (existing) {
+    const sure = await showModal({
+      className: "is-sheet",
+      emoji: "💾",
+      title: "Remplacer la partie de ce téléphone ?",
+      html: `<p class="modal-sub">La partie de ${escapeHtml(existing.player.name)} qui est sur ce téléphone sera mise de côté, pas effacée : son code restera noté dans ☰ → Sauvegarde en ligne.</p>`,
+      buttons: [
+        { label: "Oui, retrouver l'autre partie", value: "go", primary: true },
+        { label: "Annuler", value: "cancel" },
+      ],
+    });
+    if (sure !== "go") return;
+  }
   try {
-    const save = await cloudSync.restore($("#cloud-input").value);
+    const save = await cloudSync.restore(typed);
     toast(`☁️ Partie de ${save.player.name} retrouvée !`);
     await renderTitle();
   } catch (err) {

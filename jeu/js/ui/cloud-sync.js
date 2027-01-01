@@ -14,6 +14,8 @@ import { migrateSave } from "../systems/save-format.js";
 import { createCloud, isEnabled, newCode, normalizeCode, decide, stampOf } from "../systems/cloud.js";
 
 const KEY = "nini-city:cloud-code";
+const OLD_KEY = "nini-city:cloud-codes-old";
+const MAX_OLD_CODES = 5;
 const PUSH_EVERY_MS = 25_000;
 
 const readCode = () => {
@@ -21,6 +23,22 @@ const readCode = () => {
 };
 const writeCode = (code) => {
   try { localStorage.setItem(KEY, code); } catch { /* rien */ }
+};
+
+/* Les codes des parties précédentes de ce téléphone restent notés (les 5 derniers) :
+   une partie remplacée peut ainsi toujours être retrouvée en ligne. */
+const readOldCodes = () => {
+  try {
+    const list = JSON.parse(localStorage.getItem(OLD_KEY) || "[]");
+    return Array.isArray(list) ? list.filter((code) => normalizeCode(code) === code) : [];
+  } catch { return []; }
+};
+const rememberCode = (code, current) => {
+  if (!code || normalizeCode(code) !== code || code === current) return;
+  try {
+    const list = [code, ...readOldCodes().filter((c) => c !== code && c !== current)].slice(0, MAX_OLD_CODES);
+    localStorage.setItem(OLD_KEY, JSON.stringify(list));
+  } catch { /* rien */ }
 };
 
 export const cloudSync = {
@@ -52,6 +70,11 @@ export const cloudSync = {
     return readCode();
   },
 
+  /* Codes des parties précédentes de ce téléphone, du plus récent au plus ancien. */
+  get oldCodes() {
+    return readOldCodes().filter((code) => code !== readCode());
+  },
+
   ensureCode() {
     let code = readCode();
     if (!normalizeCode(code)) {
@@ -64,7 +87,9 @@ export const cloudSync = {
   /* Nouvelle partie : elle reçoit son propre code, pour ne pas être écrasée par l'ancienne. */
   startFresh() {
     if (!this.enabled) return;
-    writeCode(newCode());
+    const fresh = newCode();
+    rememberCode(readCode(), fresh);
+    writeCode(fresh);
     this.lastPushed = 0;
   },
 
@@ -118,7 +143,9 @@ export const cloudSync = {
     }
   },
 
-  /* Sur un nouveau téléphone : retrouve une partie grâce à son code. */
+  /* Retrouve une partie grâce à son code (nouveau téléphone, ou ancienne partie).
+     La partie déjà présente sur le téléphone n'est jamais perdue : elle est mise en copie
+     de secours, envoyée en ligne sous son propre code si possible, et ce code reste noté. */
   async restore(text) {
     const code = normalizeCode(text);
     if (!code) throw new Error("Ce code n'a pas la bonne forme (NINI-XXXX-XXXX-XXXX-XXXX)");
@@ -126,8 +153,20 @@ export const cloudSync = {
     if (!remote) throw new Error("Aucune partie trouvée avec ce code");
     const save = migrateSave(remote.data);
     const previous = await storage.loadCurrent();
-    if (previous) await storage.pushBackup(previous);
+    const currentCode = readCode();
+    if (previous && code === currentCode && decide(previous, remote) !== "pull") {
+      // c'est déjà la partie de ce téléphone, et elle est au moins aussi avancée : on la garde
+      this.lastSync = Date.now();
+      return migrateSave(previous);
+    }
+    if (previous) {
+      await storage.pushBackup(previous);
+      if (currentCode && code !== currentCode && normalizeCode(currentCode) === currentCode) {
+        await this.cloud.push(currentCode, previous).catch(() => {}); // au mieux : la copie de secours existe déjà
+      }
+    }
     await storage.writeCurrent(save);
+    rememberCode(currentCode, code);
     writeCode(code);
     this.lastPushed = stampOf(save);
     this.lastSync = Date.now();

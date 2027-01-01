@@ -410,11 +410,28 @@ Mission de l'agent, dans l'ordre :
         écran d'accueil → « Retrouver ma partie avec un code ». Pas de compte ni de mot de passe.
         Entre deux téléphones, on garde la partie dont le dernier vrai changement (`changedAt`)
         est le plus récent ; hors connexion rien ne bloque, l'envoi se fait plus tard.
-      - Reste : créer le projet Supabase, y exécuter `docs/supabase-nini-city.sql`, puis
-        remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique (« anon »,
-        jamais la clé « service_role »). Tant que ce fichier est vide, la fonction est invisible.
-      - Vérifié seulement avec un faux serveur local, pas encore avec le vrai Supabase. : à faire avec le commanditaire, il
-      faut l'URL du projet et la clé publique.
+      - Sécurité (janvier 2027) : `docs/supabase-nini-city.sql` isole chaque partie par RLS
+        (sécurité au niveau des lignes). Une requête ne voit que la ligne dont l'empreinte
+        correspond au code secret fourni ; sans code, la table paraît vide. Les deux fonctions
+        `nini_save` / `nini_load` s'exécutent avec les droits du jeu (`security invoker`) et
+        ne contournent donc pas ces règles. Supprimer une ligne est interdit.
+      - Sauvegardes locales : « Retrouver ma partie » demande confirmation s'il y a déjà une
+        partie sur le téléphone, la met en copie de secours, l'envoie en ligne sous son propre
+        code et garde ce code noté (menu ☰ → Sauvegarde en ligne). Retaper son propre code ne
+        fait jamais revenir la partie en arrière.
+      - Tests : `tools/cloud-local/start.sh` monte une « mini Supabase » locale (PostgreSQL +
+        PostgREST, le moteur d'API de Supabase). Avec les variables qu'il affiche, `npm test`
+        lance en plus `tests/cloud-live.test.js` (envoi, restauration, isolation par l'API) et
+        `tests/cloud-rls.test.js` (règles RLS dans la base) ; `tools/cloud-local/e2e-cloud.cjs`
+        rejoue le tout dans le jeu avec trois téléphones simulés. Sans ces variables, ces
+        tests sont passés et le reste tourne comme avant.
+      - Reste : le compte Supabase gratuit a déjà ses 2 projets actifs, donc le projet « Nima »
+        n'a pas pu être créé (aucun autre projet n'a été modifié). Quand une place est libre :
+        créer le projet, y exécuter `docs/supabase-nini-city.sql`, remplir `jeu/data/cloud.json`
+        avec l'adresse du projet et sa clé publique (« anon » ou « publishable », jamais une clé
+        secrète), relancer les tests contre le vrai projet, puis publier. Tant que ce fichier
+        est vide, la fonction est invisible dans le jeu.
+      - Vérifié contre la mini Supabase locale seulement, pas encore contre le vrai Supabase.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
 
 Idées pour la suite (non commencées) : chapitre 2 de l'histoire, Palais des Défilés
