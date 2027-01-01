@@ -425,7 +425,7 @@ Mission de l'agent, dans l'ordre :
       - Correction : en ville, le visage se lève vers la caméra (`lookUp`) ; les cheveux longs,
         attachés à la tête, basculaient vers l'avant et recouvraient le buste. Ils restent
         maintenant à la verticale dans le dos.
-- [~] **Phase 7 : sauvegarde en ligne** (v1.1.0) : le jeu est prêt, il reste à brancher Supabase.
+- [x] **Phase 7 : sauvegarde en ligne** (préparée en v1.1.0, activée en v1.7.2).
       - Fait : `js/systems/cloud.js` (règles), `js/ui/cloud-sync.js` (synchronisation),
         menu ☰ → « Sauvegarde en ligne » (code secret NINI-XXXX-XXXX-XXXX-XXXX à noter),
         écran d'accueil → « Retrouver ma partie avec un code ». Pas de compte ni de mot de passe.
@@ -451,9 +451,11 @@ Mission de l'agent, dans l'ordre :
         installé. Vérifié sur le vrai projet : règles RLS dans la base, puis envoi, restauration
         et isolation par l'API avec la clé publique, et accès depuis le site du jeu (CORS).
         L'avis de sécurité de Supabase ne signale rien.
-      - Reste : remplir `jeu/data/cloud.json` avec l'adresse du projet et sa clé publique
-        (jamais une clé secrète), puis publier. Tant que ce fichier est vide, la fonction est
-        invisible dans le jeu.
+      - Activée en v1.7.2 : `jeu/data/cloud.json` contient l'adresse du projet et sa clé publique
+        (« publishable »). Vérifié dans le jeu contre le vrai projet : envoi, code affiché,
+        restauration sur un second téléphone, reprise de la partie la plus récente, isolation.
+        Pour relancer les tests sur le vrai projet depuis cette machine : `NODE_USE_ENV_PROXY=1`
+        devant `node --test tests/cloud-live.test.js`, puis supprimer les lignes de test.
 - [ ] **Phase 8 : bouton avis et agent de nuit** : après la phase 7.
 
 Idées pour la suite (non commencées) : chapitre 2 de l'histoire, Palais des Défilés

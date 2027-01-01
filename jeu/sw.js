@@ -8,7 +8,7 @@
    Les tests vérifient ces deux points.
    ======================================================================= */
 
-const VERSION = "1.7.1";
+const VERSION = "1.7.2";
 const CACHE = `nini-city-${VERSION}`;
 const RUNTIME = "nini-city-runtime";
 
